@@ -1681,6 +1681,455 @@
     };
   }
 
+  function highlightPartialNameMatch(value, query) {
+    const original = String(value ?? '');
+    const normalizedQuery = normalizeSearchText(query);
+    if (!original || !normalizedQuery) {
+      return escapeHtml(original);
+    }
+
+    const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+    if (!tokens.length) {
+      return escapeHtml(original);
+    }
+
+    const mapped = buildPersonNameCharMap(original);
+    if (!mapped.normalized) {
+      return escapeHtml(original);
+    }
+
+    const ranges = [];
+    tokens.forEach((token) => {
+      const startIndex = mapped.normalized.indexOf(token);
+      if (startIndex < 0) {
+        return;
+      }
+
+      const endIndex = startIndex + token.length - 1;
+      const origStart = mapped.indexMap[startIndex];
+      const origEnd = (mapped.indexMap[endIndex] ?? origStart) + 1;
+      if (typeof origStart === 'number' && origEnd > origStart) {
+        ranges.push([origStart, origEnd]);
+      }
+    });
+
+    if (!ranges.length) {
+      return escapeHtml(original);
+    }
+
+    ranges.sort((a, b) => a[0] - b[0]);
+    const merged = [];
+    ranges.forEach(([start, end]) => {
+      const previous = merged[merged.length - 1];
+      if (previous && start <= previous[1]) {
+        previous[1] = Math.max(previous[1], end);
+      } else {
+        merged.push([start, end]);
+      }
+    });
+
+    let cursor = 0;
+    let html = '';
+    merged.forEach(([start, end]) => {
+      if (start > cursor) {
+        html += escapeHtml(original.slice(cursor, start));
+      }
+      html += `<mark class="search-highlight">${escapeHtml(original.slice(start, end))}</mark>`;
+      cursor = end;
+    });
+
+    if (cursor < original.length) {
+      html += escapeHtml(original.slice(cursor));
+    }
+
+    return html;
+  }
+
+  function setupLocalPatientSelector(options = {}) {
+    const container = options.container instanceof HTMLElement
+      ? options.container
+      : document.getElementById(String(options.container || ''));
+    const selectId = String(options.selectId || 'sharing-patient-select');
+    const labelText = String(options.label || 'Paciente');
+    const placeholder = String(options.placeholder || 'Buscar paciente por nome...');
+    const helperText = String(options.helperText || '');
+    const emptyListMessage = String(options.emptyListMessage || 'Nenhum paciente disponível para compartilhamento.');
+    const emptySearchMessage = typeof options.emptySearchMessage === 'function'
+      ? options.emptySearchMessage
+      : (query) => `Nenhum paciente encontrado para "${query}".`;
+    const onSelect = typeof options.onSelect === 'function' ? options.onSelect : () => {};
+
+    let rows = Array.isArray(options.rows) ? options.rows.slice() : [];
+    let selectedId = normalizeEntityId(options.selectedId);
+    let query = '';
+    let activeIndex = -1;
+
+    if (!container) {
+      return {
+        getSelectedId: () => selectedId,
+        setSelectedId: () => {},
+        setRows: () => {},
+        focus: () => {},
+      };
+    }
+
+    const inputId = `${selectId}-search`;
+    const listboxId = `${selectId}-listbox`;
+    const statusId = `${selectId}-status`;
+    const maxVisibleResults = Number(options.maxVisibleResults || 20);
+
+    container.innerHTML = `
+      <div class="sharing-patient-picker">
+        <label class="sharing-patient-picker-label" for="${escapeHtml(inputId)}">${escapeHtml(labelText)}</label>
+        <select id="${escapeHtml(selectId)}" class="visually-hidden" tabindex="-1" aria-hidden="true"></select>
+        <div class="sharing-patient-picker-search">
+          <span class="sharing-patient-picker-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+            </svg>
+          </span>
+          <input
+            id="${escapeHtml(inputId)}"
+            type="text"
+            class="sharing-patient-picker-input"
+            autocomplete="off"
+            placeholder="${escapeHtml(placeholder)}"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="${escapeHtml(listboxId)}"
+          >
+          <button
+            type="button"
+            class="sharing-patient-picker-clear"
+            aria-label="Limpar busca"
+            title="Limpar busca"
+            hidden
+          >&times;</button>
+        </div>
+        <div id="${escapeHtml(statusId)}" class="sharing-patient-picker-status" aria-live="polite" hidden></div>
+        <div
+          id="${escapeHtml(listboxId)}"
+          class="sharing-patient-picker-list"
+          role="listbox"
+          aria-label="${escapeHtml(labelText)}"
+          hidden
+        ></div>
+        <div class="sharing-patient-picker-selected" hidden></div>
+        ${helperText ? `<small class="sharing-patient-picker-helper">${escapeHtml(helperText)}</small>` : ''}
+      </div>
+    `;
+
+    const selectEl = container.querySelector(`#${CSS.escape(selectId)}`);
+    const inputEl = container.querySelector(`#${CSS.escape(inputId)}`);
+    const clearBtn = container.querySelector('.sharing-patient-picker-clear');
+    const statusEl = container.querySelector(`#${CSS.escape(statusId)}`);
+    const listEl = container.querySelector(`#${CSS.escape(listboxId)}`);
+    const selectedEl = container.querySelector('.sharing-patient-picker-selected');
+
+    const buildDuplicateNameSet = () => {
+      const counts = new Map();
+      rows.forEach((row) => {
+        const key = normalizeSearchText(row && row.full_name);
+        if (!key) return;
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      const duplicates = new Set();
+      counts.forEach((count, key) => {
+        if (count > 1) duplicates.add(key);
+      });
+      return duplicates;
+    };
+
+    const formatMeta = (row, duplicateNames) => {
+      const parts = [];
+      const cpf = String((row && row.cpf) || '').trim();
+      const team = formatTeamName(row && row.team_ref);
+      const ubs = String((row && row.ubs_ref) || '').trim();
+
+      if (cpf) {
+        parts.push(`CPF ${cpf}`);
+      }
+      if (team && team !== 'Sem equipe') {
+        parts.push(team);
+      } else if (ubs) {
+        parts.push(ubs);
+      }
+
+      const nameKey = normalizeSearchText(row && row.full_name);
+      if (!parts.length && duplicateNames.has(nameKey) && row && row.id) {
+        parts.push(`Cadastro #${row.id}`);
+      }
+
+      return parts.join(' · ');
+    };
+
+    const getFilteredRows = () => {
+      const trimmed = String(query || '').trim();
+      if (!trimmed) {
+        return rows;
+      }
+
+      const normalizedQuery = normalizeSearchText(trimmed);
+      const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+      const queryDigits = digitsOnly(trimmed);
+      const hasLetters = /[a-z]/.test(normalizedQuery);
+      const hasDigits = queryDigits.length > 0;
+
+      return rows.filter((row) => {
+        const normalizedName = normalizeSearchText(row && row.full_name);
+        const matchesName = tokens.length > 0 && tokens.every((token) => normalizedName.includes(token));
+        const matchesCpf = hasDigits && digitsOnly(row && row.cpf).includes(queryDigits);
+
+        if (hasLetters && hasDigits) {
+          return matchesName || matchesCpf;
+        }
+        if (hasDigits) {
+          return matchesCpf;
+        }
+        return matchesName;
+      });
+    };
+
+    const syncHiddenSelect = () => {
+      if (!(selectEl instanceof HTMLSelectElement)) return;
+      selectEl.innerHTML = '<option value="">Selecione um paciente...</option>' + rows.map((row) => `
+        <option value="${escapeHtml(row.id)}" ${String(row.id) === String(selectedId) ? 'selected' : ''}>
+          ${escapeHtml(row.full_name || '-')}
+        </option>
+      `).join('');
+      selectEl.value = selectedId || '';
+    };
+
+    const updateActiveOptionVisual = (filtered) => {
+      const buttons = listEl ? Array.from(listEl.querySelectorAll('[role="option"]')) : [];
+      buttons.forEach((button, index) => {
+        button.classList.toggle('is-active', index === activeIndex);
+      });
+      if (activeIndex >= 0 && filtered[activeIndex] && buttons[activeIndex]) {
+        const optionId = buttons[activeIndex].id;
+        inputEl.setAttribute('aria-activedescendant', optionId);
+        buttons[activeIndex].scrollIntoView({ block: 'nearest' });
+      } else {
+        inputEl.removeAttribute('aria-activedescendant');
+      }
+    };
+
+    const renderSelectedSummary = (duplicateNames) => {
+      if (!selectedEl) return;
+      const selectedPatient = rows.find((row) => String(row.id) === String(selectedId)) || null;
+      if (!selectedPatient) {
+        selectedEl.hidden = true;
+        selectedEl.innerHTML = '';
+        return;
+      }
+
+      const meta = formatMeta(selectedPatient, duplicateNames);
+      selectedEl.hidden = false;
+      selectedEl.innerHTML = `
+        <span class="sharing-patient-picker-selected-kicker">Paciente selecionado</span>
+        <strong class="sharing-patient-picker-selected-name">${escapeHtml(selectedPatient.full_name || '-')}</strong>
+        ${meta ? `<span class="sharing-patient-picker-selected-meta">${escapeHtml(meta)}</span>` : ''}
+      `;
+    };
+
+    const selectPatientById = (patientId, { notify = true, closeSearch = false } = {}) => {
+      const nextId = normalizeEntityId(patientId);
+      const patient = rows.find((row) => String(row.id) === String(nextId)) || null;
+      selectedId = patient ? normalizeEntityId(patient.id) : '';
+      if (closeSearch) {
+        query = '';
+        inputEl.value = '';
+        activeIndex = -1;
+      }
+      syncHiddenSelect();
+      renderList();
+      if (notify) {
+        onSelect(patient);
+      }
+    };
+
+    const renderList = () => {
+      if (!listEl || !statusEl) return;
+
+      const trimmedQuery = String(query || '').trim();
+      const duplicateNames = buildDuplicateNameSet();
+
+      renderSelectedSummary(duplicateNames);
+
+      if (clearBtn instanceof HTMLButtonElement) {
+        clearBtn.hidden = trimmedQuery.length === 0;
+      }
+
+      if (!trimmedQuery) {
+        activeIndex = -1;
+        inputEl.setAttribute('aria-expanded', 'false');
+        inputEl.removeAttribute('aria-activedescendant');
+        statusEl.hidden = true;
+        statusEl.textContent = '';
+        listEl.hidden = true;
+        listEl.innerHTML = '';
+        return;
+      }
+
+      const filtered = getFilteredRows();
+      const visible = filtered.slice(0, maxVisibleResults);
+
+      inputEl.setAttribute('aria-expanded', 'true');
+      statusEl.hidden = false;
+      listEl.hidden = false;
+
+      if (!rows.length) {
+        activeIndex = -1;
+        inputEl.removeAttribute('aria-activedescendant');
+        statusEl.textContent = '0 pacientes';
+        listEl.innerHTML = `<div class="sharing-patient-picker-empty"><p>${escapeHtml(emptyListMessage)}</p></div>`;
+        return;
+      }
+
+      if (!filtered.length) {
+        activeIndex = -1;
+        inputEl.removeAttribute('aria-activedescendant');
+        statusEl.textContent = 'Nenhum resultado';
+        listEl.innerHTML = `
+          <div class="sharing-patient-picker-empty">
+            <p>${escapeHtml(emptySearchMessage(trimmedQuery))}</p>
+            <button type="button" class="sharing-patient-picker-reset">Limpar busca</button>
+          </div>
+        `;
+        listEl.querySelector('.sharing-patient-picker-reset')?.addEventListener('click', () => {
+          query = '';
+          inputEl.value = '';
+          activeIndex = -1;
+          renderList();
+          inputEl.focus();
+        });
+        return;
+      }
+
+      statusEl.textContent = filtered.length > maxVisibleResults
+        ? `Mostrando ${maxVisibleResults} de ${filtered.length} — continue digitando para refinar`
+        : `${filtered.length} ${filtered.length === 1 ? 'resultado' : 'resultados'}`;
+
+      if (activeIndex >= visible.length) {
+        activeIndex = visible.length - 1;
+      }
+
+      listEl.innerHTML = visible.map((row, index) => {
+        const isSelected = String(row.id) === String(selectedId);
+        const isActive = index === activeIndex;
+        const meta = formatMeta(row, duplicateNames);
+        const optionId = `${selectId}-opt-${row.id}`;
+        const nameHtml = highlightPartialNameMatch(row.full_name || '-', trimmedQuery);
+
+        return `
+          <button
+            type="button"
+            id="${escapeHtml(optionId)}"
+            class="sharing-patient-picker-option${isSelected ? ' is-selected' : ''}${isActive ? ' is-active' : ''}"
+            role="option"
+            aria-selected="${isSelected ? 'true' : 'false'}"
+            data-patient-id="${escapeHtml(row.id)}"
+          >
+            <span class="sharing-patient-picker-option-name">${nameHtml}</span>
+            ${meta ? `<span class="sharing-patient-picker-option-meta">${escapeHtml(meta)}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-patient-id]').forEach((button, index) => {
+        button.addEventListener('click', () => {
+          activeIndex = index;
+          selectPatientById(button.dataset.patientId, { notify: true, closeSearch: true });
+        });
+      });
+
+      updateActiveOptionVisual(visible);
+    };
+
+    inputEl.addEventListener('input', () => {
+      query = inputEl.value;
+      activeIndex = -1;
+      renderList();
+    });
+
+    inputEl.addEventListener('keydown', (event) => {
+      if (listEl.hidden) {
+        if (event.key === 'Escape' && inputEl.value) {
+          event.preventDefault();
+          query = '';
+          inputEl.value = '';
+          activeIndex = -1;
+          renderList();
+        }
+        return;
+      }
+
+      const visible = getFilteredRows().slice(0, maxVisibleResults);
+
+      if (event.key === 'ArrowDown') {
+        if (!visible.length) return;
+        event.preventDefault();
+        activeIndex = activeIndex < visible.length - 1 ? activeIndex + 1 : 0;
+        updateActiveOptionVisual(visible);
+        return;
+      }
+
+      if (event.key === 'ArrowUp') {
+        if (!visible.length) return;
+        event.preventDefault();
+        activeIndex = activeIndex > 0 ? activeIndex - 1 : visible.length - 1;
+        updateActiveOptionVisual(visible);
+        return;
+      }
+
+      if (event.key === 'Enter') {
+        if (!visible.length) return;
+        event.preventDefault();
+        const picked = activeIndex >= 0 && visible[activeIndex]
+          ? visible[activeIndex]
+          : (visible.length === 1 ? visible[0] : null);
+        if (picked) {
+          selectPatientById(picked.id, { notify: true, closeSearch: true });
+        }
+        return;
+      }
+
+      if (event.key === 'Escape' && inputEl.value) {
+        event.preventDefault();
+        query = '';
+        inputEl.value = '';
+        activeIndex = -1;
+        renderList();
+      }
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      query = '';
+      inputEl.value = '';
+      activeIndex = -1;
+      renderList();
+      inputEl.focus();
+    });
+
+    syncHiddenSelect();
+    renderList();
+
+    return {
+      getSelectedId: () => selectedId,
+      setSelectedId(nextId, { notify = false } = {}) {
+        selectPatientById(nextId, { notify });
+      },
+      setRows(nextRows) {
+        rows = Array.isArray(nextRows) ? nextRows.slice() : [];
+        syncHiddenSelect();
+        renderList();
+      },
+      focus: () => inputEl.focus(),
+    };
+  }
+
   function getTeamKey(value) {
     const raw = String(value || '').trim();
     if (!raw) {
@@ -4372,6 +4821,7 @@
     showAlert,
     ui: SiseloUI,
     bindFieldGuidanceTooltips,
+    setupLocalPatientSelector,
     setupPatientFieldPicker,
     setupPatientSearchAutocomplete,
     setupTeamFieldPicker,

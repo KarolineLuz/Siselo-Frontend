@@ -22611,3 +22611,308 @@ body[data-page="care-plans-trash"] .care-plans-empty p {
     width: 100%;
   }
 }
+
+/* [VAL-05] Seletor local com busca por nome no Compartilhamento UBS/CADH */
+.ubs-sharing-selector {
+  display: grid;
+  align-content: start;
+  padding: 12px;
+  border: 1px solid #ccd8e3;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.cadh-sharing-selector {
+  margin-bottom: 10px;
+}
+
+.sharing-patient-picker {
+  display: grid;
+  gap: 8px;
+}
+
+.sharing-patient-picker-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.sharing-patient-picker-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sharing-patient-picker-icon {
+  position: absolute;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #667a8e;
+  pointer-events: none;
+}
+
+.sharing-patient-picker-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sharing-patient-picker-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 34px 8px 32px;
+  border: 1px solid #c5d2df;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b3a;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sharing-patient-picker-input:focus {
+  outline: none;
+  border-color: #12836e;
+  box-shadow: 0 0 0 3px rgba(18, 131, 110, 0.15);
+}
+
+.sharing-patient-picker-clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5b7085;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sharing-patient-picker-clear:hover,
+.sharing-patient-picker-clear:focus-visible {
+  background: #eef4f8;
+  color: #172b3a;
+}
+
+.sharing-patient-picker-status {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5f7488;
+}
+
+.sharing-patient-picker-list[hidden],
+.sharing-patient-picker-status[hidden],
+.sharing-patient-picker-selected[hidden] {
+  display: none;
+}
+
+.sharing-patient-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid #d7e2ec;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.sharing-patient-picker-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #fff;
+  color: #172b3a;
+  text-align: left;
+  white-space: normal;
+  overflow: visible;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.sharing-patient-picker-option:hover,
+.sharing-patient-picker-option.is-active {
+  background: #eef7f5;
+  border-color: #b7ded5;
+}
+
+.sharing-patient-picker-option.is-selected {
+  background: #e6f5f1;
+  border-color: #12836e;
+}
+
+.sharing-patient-picker-option:focus-visible {
+  outline: 2px solid #12836e;
+  outline-offset: -2px;
+}
+
+.sharing-patient-picker-option-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #172b3a;
+  line-height: 1.3;
+}
+
+.sharing-patient-picker-option-meta {
+  font-size: 11px;
+  color: #5f7488;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.sharing-patient-picker-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border: 1px solid #b7ded5;
+  border-radius: 8px;
+  background: #eef7f5;
+}
+
+.sharing-patient-picker-selected-kicker {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #12836e;
+}
+
+.sharing-patient-picker-selected-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #172b3a;
+  line-height: 1.3;
+}
+
+.sharing-patient-picker-selected-meta {
+  font-size: 11px;
+  color: #556a7e;
+  line-height: 1.35;
+}
+
+.sharing-patient-picker-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 12px 10px;
+  color: #556a7e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sharing-patient-picker-empty p {
+  margin: 0;
+}
+
+.sharing-patient-picker-reset {
+  padding: 5px 10px;
+  border: 1px solid #c5d2df;
+  border-radius: 6px;
+  background: #fff;
+  color: #12836e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sharing-patient-picker-reset:hover,
+.sharing-patient-picker-reset:focus-visible {
+  background: #eef7f5;
+  border-color: #12836e;
+}
+
+.sharing-patient-picker-helper {
+  color: #667a8e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+:root[data-theme="dark"] .ubs-sharing-selector {
+  background: #16222e;
+  border-color: #2a3b4d;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-label,
+:root[data-theme="dark"] .sharing-patient-picker-option-name {
+  color: #e6eef5;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-input {
+  background: #0f1922;
+  border-color: #2c4054;
+  color: #edf4fa;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-list {
+  background: #0f1922;
+  border-color: #2a3b4d;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option {
+  background: #16222e;
+  color: #e6eef5;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option:hover,
+:root[data-theme="dark"] .sharing-patient-picker-option.is-active {
+  background: #1a3330;
+  border-color: #2a6a5e;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option.is-selected {
+  background: #163b34;
+  border-color: #27a58c;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option-meta,
+:root[data-theme="dark"] .sharing-patient-picker-status,
+:root[data-theme="dark"] .sharing-patient-picker-empty,
+:root[data-theme="dark"] .sharing-patient-picker-helper {
+  color: #9cb0c3;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-reset {
+  background: #16222e;
+  border-color: #2c4054;
+  color: #4bd1b7;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected {
+  background: #163b34;
+  border-color: #27a58c;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected-kicker {
+  color: #4bd1b7;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected-name {
+  color: #e6eef5;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected-meta {
+  color: #9cb0c3;
+}

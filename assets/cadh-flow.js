@@ -592,13 +592,7 @@ function renderCadhSharing(panel) {
   panel.innerHTML = `
     <div class="cadh-sharing-layout">
       <aside>
-        <label>
-          <span>Paciente</span>
-          <select id="cadh-sharing-patient">
-            <option value="">Selecione um paciente...</option>
-            ${cadhFlowRows.map((row) => `<option value="${row.id}" ${selected && String(selected.id) === String(row.id) ? 'selected' : ''}>${SISELO.escapeHtml(row.full_name || '-')}</option>`).join('')}
-          </select>
-        </label>
+        <div id="cadh-sharing-selector" class="cadh-sharing-selector"></div>
         <p>Toda informação registrada no CADH compõe o histórico compartilhado e o Plano de Cuidado.</p>
       </aside>
       <div id="cadh-sharing-detail">
@@ -606,17 +600,39 @@ function renderCadhSharing(panel) {
       </div>
     </div>
   `;
-  panel.querySelector('#cadh-sharing-patient')?.addEventListener('change', (event) => {
-    cadhFlowSharingPatientId = event.currentTarget.value;
-    const url = new URL(window.location.href);
-    if (cadhFlowSharingPatientId) {
-      url.searchParams.set('patient_id', cadhFlowSharingPatientId);
-    } else {
-      url.searchParams.delete('patient_id');
-    }
-    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-    renderCadhSharing(panel);
+
+  SISELO.setupLocalPatientSelector({
+    container: panel.querySelector('#cadh-sharing-selector'),
+    selectId: 'cadh-sharing-patient',
+    label: 'Paciente',
+    placeholder: 'Buscar paciente por nome...',
+    rows: cadhFlowRows,
+    selectedId: selected ? selected.id : '',
+    onSelect: (patient) => {
+      cadhFlowSharingPatientId = patient ? SISELO.normalizeEntityId(patient.id) : '';
+      const url = new URL(window.location.href);
+      if (cadhFlowSharingPatientId) {
+        url.searchParams.set('patient_id', cadhFlowSharingPatientId);
+      } else {
+        url.searchParams.delete('patient_id');
+      }
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+
+      const target = document.getElementById('cadh-sharing-detail');
+      if (!patient) {
+        if (target) {
+          target.innerHTML = renderCadhFlowEmpty('Selecione um paciente para consultar o Plano de Cuidado e o histórico CADH/UBS.');
+        }
+        return;
+      }
+
+      if (target) {
+        target.innerHTML = '<div class="cadh-inline-loading">Carregando compartilhamento...</div>';
+      }
+      loadCadhSharingDetail(patient);
+    },
   });
+
   if (selected) {
     loadCadhSharingDetail(selected);
   }
