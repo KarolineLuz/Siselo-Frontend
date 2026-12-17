@@ -43,7 +43,7 @@ async function setupSocialPage() {
     container: "social_patient_search",
     rows: socialState.patients,
     currentValue: socialState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (socialState.activePatientId) {
         const scopedPatient = getActiveSocialPatient();
@@ -200,7 +200,7 @@ function applySocialPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -398,7 +398,7 @@ function saveSocialRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("social-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("social-alert", "Selecione o usuário.", "error");
     if (socialState.patientPicker) {
       socialState.patientPicker.focus();
     }
@@ -414,7 +414,7 @@ function saveSocialRecord() {
   }
 
   if (hasDuplicateInitialSocialConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("social-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("social-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateSocialConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -713,7 +713,7 @@ function renderSocialViewRecord(record) {
 
   return `
     ${renderSocialViewSection("Identificação da consulta", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatSocialRace(item.race)],
@@ -778,7 +778,7 @@ function renderSocialTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Serviço Social encontrado para este paciente."
+      ? "Nenhum registro de Serviço Social encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Serviço Social.";
     tbody.innerHTML = `
       <tr>

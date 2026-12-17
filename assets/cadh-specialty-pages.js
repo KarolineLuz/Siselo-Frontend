@@ -453,7 +453,7 @@
         return { appointment: null, error: "O agendamento informado não foi encontrado." };
       }
       if (!patient || String(appointment.patient_id) !== String(patient.id)) {
-        return { appointment: null, error: "O agendamento não pertence ao paciente selecionado." };
+        return { appointment: null, error: "O agendamento não pertence ao usuário selecionado." };
       }
       if (!["agendado", "atendido"].includes(String(appointment.status || ""))) {
         return { appointment: null, error: "Este agendamento foi encerrado sem atendimento e não aceita registro clínico." };
@@ -516,14 +516,14 @@
           <span class="clinical-appointment-status">Agendado</span>
         </header>
         <div class="clinical-appointment-context-grid">
-          <div><span>Paciente</span><strong>${SISELO.escapeHtml(appointment.full_name || "Não informado")}</strong></div>
+          <div><span>Usuário</span><strong>${SISELO.escapeHtml(appointment.full_name || "Não informado")}</strong></div>
           <div><span>Módulo clínico</span><strong>${SISELO.escapeHtml(appointment.specialty || "Não informado")}</strong></div>
           <div><span>Profissional</span><strong>${SISELO.escapeHtml(appointment.professional || "Não informado")}</strong></div>
           <div><span>Data</span><strong>${SISELO.escapeHtml(scheduled.dateLabel)}</strong></div>
           <div><span>Horário</span><strong>${SISELO.escapeHtml(scheduled.timeLabel)}</strong></div>
           <div><span>Equipe</span><strong>${SISELO.escapeHtml(SISELO.formatTeamName(appointment.team) || "Não informada")}</strong></div>
         </div>
-        <p>Paciente, módulo, profissional, data e horário vêm do agendamento e serão vinculados automaticamente a este registro.</p>
+        <p>Usuário, módulo, profissional, data e horário vêm do agendamento e serão vinculados automaticamente a este registro.</p>
       </section>
     `;
   }
@@ -754,7 +754,7 @@
 
   function renderSpecialtyRecordView(config, record) {
     const identification = [
-      ["Paciente", record.full_name || "-"],
+      ["Usuário", record.full_name || "-"],
       ["CPF", record.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(record.team_ref) || "-"],
       ["Data de nascimento", formatSpecialtyDate(record.birth_date)],
@@ -1070,7 +1070,7 @@
     }
 
     if (hasDuplicateInitial(config.storageKey, patient.id, values.record_id || "", consultationNumber)) {
-      SISELO.showAlert("clinical-specialty-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+      SISELO.showAlert("clinical-specialty-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
       return;
     }
 
@@ -1297,7 +1297,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.2 2.2 4.8-5.4"/></svg>
         </span>
         <h1>Atendimento registrado!</h1>
-        <p>O registro de ${SISELO.escapeHtml(config.title)} foi vinculado ao agendamento e o paciente foi movido automaticamente para Atendidos.${followUpScheduled ? " A consulta subsequente foi adicionada em Agendados." : ""}</p>
+        <p>O registro de ${SISELO.escapeHtml(config.title)} foi vinculado ao agendamento e o usuário foi movido automaticamente para Atendidos.${followUpScheduled ? " A consulta subsequente foi adicionada em Agendados." : ""}</p>
         <a class="btn btn-primary" href="${SISELO.escapeHtml(getSpecialtyReturnHref(patient))}">Voltar aos Agendamentos</a>
       </section>
     `;

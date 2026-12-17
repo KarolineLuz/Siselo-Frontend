@@ -348,7 +348,7 @@ async function setupPatientFormPage() {
     String(user.user_type || "").toUpperCase() !== "UBS" &&
     !SISELO.getUiPermissions(user).has("admin.manage")
   ) {
-    SISELO.setFlashAlert("O cadastro de pacientes é exclusivo da UBS.", "error");
+    SISELO.setFlashAlert("O cadastro de usuários é exclusivo da UBS.", "error");
     location.href = "/cadh/index.html";
     return;
   }
@@ -370,8 +370,8 @@ async function setupPatientFormPage() {
   const row = normalizePatientFormRow(data.row || getEmptyPatientFormContext().row, options);
 
   document.getElementById("form-title").textContent = data.editing
-    ? "Editar Paciente"
-    : "Cadastro de Paciente pela UBS";
+    ? "Editar Usuário"
+    : "Cadastro de Usuário pela UBS";
 
   fillSelect("gender", options.gender_options, row.sex, true, "Selecione...");
   fillSelect("race", options.race_options, row.race, true, "Selecione...");

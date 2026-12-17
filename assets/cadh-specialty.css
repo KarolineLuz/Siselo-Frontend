@@ -1,0 +1,5338 @@
+/* ==========================================================================
+   SISELO — Estilos Consolidados das Especialidades do CADH
+   Extraído dos blocos <style> inline das 10 páginas de especialidades
+   com normalização de tipografia WCAG 2.1 AA (>= 0.75rem / 12px) e
+   padronização de espaçamento, títulos e controles.
+   ========================================================================== */
+
+/* --- Especialidade: cardiologia --- */
+.cardiologia-page {
+  --cardio-accent: #3f7191;
+  --cardio-title: #17364b;
+  --cardio-band: #82b8d8;
+  --cardio-soft: #e7f3fa;
+  --cardio-border: #d6e7f0;
+  padding: 34px;
+  background:
+    radial-gradient(circle at top right, rgba(63, 113, 145, 0.1), transparent 28%),
+    linear-gradient(180deg, #f3f9fc, #eef3f5);
+}
+
+body[data-page="cadh-cardiologia"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.cardiologia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.cardiologia-title {
+  margin: 14px 0 0;
+  color: var(--cardio-title);
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+.cardiologia-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cardiologia-page .btn,
+.cardiologia-page button,
+.cardiologia-modal .btn,
+.cardiologia-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.cardiologia-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--cardio-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.cardiologia-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.cardiologia-col-date {
+  width: 138px;
+}
+
+.cardiologia-col-patient {
+  width: 230px;
+}
+
+.cardiologia-col-consult {
+  width: 170px;
+}
+
+.cardiologia-col-plan {
+  width: auto;
+}
+
+.cardiologia-col-ldl {
+  width: 150px;
+}
+
+.cardiologia-col-mapa {
+  width: 160px;
+}
+
+.cardiologia-col-cerebro {
+  width: 190px;
+}
+
+.cardiologia-col-coronary {
+  width: 260px;
+}
+
+.cardiologia-col-renal {
+  width: 180px;
+}
+
+.cardiologia-col-actions {
+  width: 210px;
+}
+
+.cardiologia-table th,
+.cardiologia-table td {
+  border-color: #e7eef3;
+  padding: 20px 16px;
+  color: var(--cardio-title);
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.cardiologia-table tbody tr {
+  background: #fff;
+}
+
+.cardiologia-table-group th {
+  border-top: 0;
+  color: var(--cardio-title);
+  font-size: 1.18rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cardiologia-table-group .is-transition {
+  background: var(--cardio-band);
+  color: #102a3c;
+  text-align: left;
+}
+
+.cardiologia-table-group .is-specialty,
+.cardiologia-table-fields th {
+  background: var(--cardio-soft);
+  color: var(--cardio-title);
+}
+
+.cardiologia-table-group .is-actions,
+.cardiologia-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--cardio-border);
+}
+
+.cardiologia-table-fields th {
+  font-size: 1.08rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.cardiologia-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.cardiologia-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.cardiologia-table td:nth-child(2) {
+  font-weight: 800;
+  color: #0e2435;
+}
+
+.cardiologia-table th:last-child,
+.cardiologia-table td:last-child {
+  border-left: 1px solid var(--cardio-border);
+  text-align: center;
+}
+
+.cardiologia-table td:last-child {
+  padding: 14px 10px;
+  background: #fbfcfd;
+}
+
+.cardiologia-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-height: 50px;
+}
+
+.cardiologia-table .icon-btn {
+  inline-size: 42px;
+  block-size: 42px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e0ebf1;
+  background: #f7fafc;
+  color: #70899a;
+}
+
+.cardiologia-table .icon-btn svg {
+  inline-size: 20px;
+  block-size: 20px;
+  display: block;
+}
+
+.cardiologia-table .icon-btn:hover,
+.cardiologia-table .icon-btn:focus-visible {
+  background: #eef7fb;
+  color: var(--cardio-accent);
+  box-shadow: 0 0 0 3px rgba(63, 113, 145, 0.1);
+  transform: none;
+}
+
+.cardiologia-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #61798a;
+  text-align: center;
+}
+
+.cardiologia-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.cardiologia-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.cardiologia-modal-overlay[hidden] {
+  display: none;
+}
+
+.cardiologia-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(63, 113, 145, 0.22);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 26px 70px rgba(15, 37, 65, 0.24);
+}
+
+.cardiologia-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e6eef4;
+  background: linear-gradient(180deg, #f5fbfe, #ffffff);
+}
+
+.cardiologia-modal-title {
+  margin: 0;
+  color: var(--cardio-title);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.cardiologia-close {
+  --clinical-close-border: #d7e7ef;
+  --clinical-close-color: var(--cardio-title);
+  --clinical-close-hover-bg: #eef7fb;
+  --clinical-close-hover-color: var(--cardio-accent);
+}
+
+.cardiologia-form-body {
+  overflow-y: auto;
+  padding: 28px 32px 30px;
+  background: #fbfdfe;
+}
+
+.cardiologia-form-section {
+  margin-bottom: 20px;
+}
+
+.cardiologia-form-section[hidden],
+.cardiologia-event-detail[hidden] {
+  display: none;
+}
+
+.cardiologia-section-title {
+  margin: 0 0 14px;
+  color: var(--cardio-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cardiologia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.cardiologia-grid .field,
+.cardiologia-grid .field-full {
+  min-width: 0;
+}
+
+.cardiologia-grid .field {
+  display: grid;
+  grid-template-rows: minmax(48px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.cardiologia-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.cardiologia-grid .field label,
+.cardiologia-grid .field-full label {
+  display: block;
+  color: #33556b;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.cardiologia-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 48px;
+}
+
+.cardiologia-modal input,
+.cardiologia-modal select,
+.cardiologia-modal textarea {
+  min-height: 56px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.cardiologia-modal textarea {
+  min-height: 118px;
+}
+
+.cardiologia-coronary-detail {
+  grid-column: 1 / -1;
+}
+
+.cardiologia-field-guidance {
+  margin: 6px 0 0;
+  color: #64798a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.cardiologia-coronary-instability-hint {
+  margin-top: 12px;
+  padding: 18px 20px;
+  border: 2px solid #f0c95c;
+  border-left: 8px solid #b48716;
+  border-radius: 12px;
+  background: #fff8df;
+  color: #563b08;
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.cardiologia-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #536b7a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.cardiologia-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #c9dfeb;
+  border-radius: 12px;
+  background: #eef7fb;
+}
+
+.cardiologia-patient-summary[hidden] {
+  display: none;
+}
+
+.cardiologia-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #456f87;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.cardiologia-patient-summary strong {
+  overflow: hidden;
+  color: var(--cardio-title);
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.cardiologia-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #e6eef4;
+  background: #fff;
+}
+
+.cardiologia-form-actions .btn,
+.cardiologia-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.cardiologia-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: currentColor;
+  vertical-align: -3px;
+}
+
+.cardiologia-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.cardiologia-view-section {
+  padding: 14px;
+  border: 1px solid #dce9f1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cardiologia-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cardiologia-view-item {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f6fafc;
+}
+
+.cardiologia-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.cardiologia-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #64798a;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cardiologia-view-value {
+  color: var(--cardio-title);
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+  .cardiologia-page {
+    padding: 20px;
+  }
+
+  .cardiologia-actions {
+    width: 100%;
+  }
+
+  .cardiologia-actions .btn,
+  .cardiologia-actions button {
+    flex: 1 1 180px;
+  }
+
+  .cardiologia-grid,
+  .cardiologia-view-grid,
+  .cardiologia-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .cardiologia-modal-header,
+  .cardiologia-form-body,
+  .cardiologia-form-actions {
+    padding-inline: 16px;
+  }
+
+  .cardiologia-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cardiologia-form-actions .btn,
+  .cardiologia-form-actions button {
+    width: 100%;
+  }
+}
+
+/* --- Especialidade: endocrino --- */
+.endocrino-page {
+  --endocrino-accent: #775e8c;
+  --endocrino-title: #27063f;
+  --endocrino-band: #c7b3d6;
+  --endocrino-soft: #f1e9f6;
+  --endocrino-border: #dccfe7;
+  padding: 34px;
+  background:
+    radial-gradient(circle at top right, rgba(119, 94, 140, 0.08), transparent 28%),
+    linear-gradient(180deg, #f7f4fa, #eef3f5);
+}
+
+body[data-page="cadh-endocrino"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.endocrino-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.endocrino-title {
+  margin: 14px 0 0;
+  color: var(--endocrino-title);
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+.endocrino-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.endocrino-page .btn,
+.endocrino-page button,
+.endocrino-modal .btn,
+.endocrino-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.endocrino-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--endocrino-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.endocrino-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.endocrino-col-date {
+  width: 138px;
+}
+
+.endocrino-col-patient {
+  width: 230px;
+}
+
+.endocrino-col-consult {
+  width: 170px;
+}
+
+.endocrino-col-plan {
+  width: auto;
+}
+
+.endocrino-col-hba1c {
+  width: 150px;
+}
+
+.endocrino-col-target {
+  width: 180px;
+}
+
+.endocrino-col-complication {
+  width: 180px;
+}
+
+.endocrino-col-renal {
+  width: 180px;
+}
+
+.endocrino-col-actions {
+  width: 210px;
+}
+
+.endocrino-table th,
+.endocrino-table td {
+  border-color: #e8edf2;
+  padding: 20px 16px;
+  color: var(--endocrino-title);
+  font-size: 1.08rem;
+  line-height: 1.45;
+}
+
+.endocrino-table tbody tr {
+  background: #fff;
+}
+
+.endocrino-table-group th {
+  border-top: 0;
+  color: var(--endocrino-title);
+  font-size: 1.18rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.endocrino-table-group .is-transition {
+  background: var(--endocrino-band);
+  color: var(--endocrino-title);
+  text-align: left;
+}
+
+.endocrino-table-group .is-specialty,
+.endocrino-table-fields th {
+  background: var(--endocrino-soft);
+  color: var(--endocrino-title);
+}
+
+.endocrino-table-group .is-actions,
+.endocrino-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--endocrino-border);
+}
+
+.endocrino-table-fields th {
+  font-size: 1.08rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.endocrino-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.endocrino-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.endocrino-table td:nth-child(2) {
+  font-weight: 800;
+  color: #13031f;
+}
+
+.endocrino-table th:last-child,
+.endocrino-table td:last-child {
+  border-left: 1px solid var(--endocrino-border);
+  text-align: center;
+}
+
+.endocrino-table td:last-child {
+  padding: 14px 10px;
+  background: #fbfcfd;
+}
+
+.endocrino-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  min-height: 50px;
+}
+
+.endocrino-table .icon-btn {
+  inline-size: 42px;
+  block-size: 42px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e3ebf0;
+  background: #f7fafb;
+  color: #718395;
+}
+
+.endocrino-table .icon-btn svg {
+  inline-size: 20px;
+  block-size: 20px;
+  display: block;
+}
+
+.endocrino-table .icon-btn:hover,
+.endocrino-table .icon-btn:focus-visible {
+  background: #f5f0f8;
+  color: var(--endocrino-accent);
+  box-shadow: 0 0 0 3px rgba(119, 94, 140, 0.1);
+  transform: none;
+}
+
+.endocrino-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #8a7a99;
+  text-align: center;
+}
+
+.endocrino-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.endocrino-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.endocrino-modal-overlay[hidden] {
+  display: none;
+}
+
+.endocrino-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(119, 94, 140, 0.22);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 26px 70px rgba(43, 16, 65, 0.24);
+}
+
+.endocrino-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #ece3f2;
+  background: linear-gradient(180deg, #faf7fc, #ffffff);
+}
+
+.endocrino-modal-title {
+  margin: 0;
+  color: var(--endocrino-title);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.endocrino-close {
+  --clinical-close-border: var(--endocrino-border);
+  --clinical-close-color: var(--endocrino-title);
+  --clinical-close-hover-bg: #f5f1f8;
+  --clinical-close-hover-color: var(--endocrino-accent);
+}
+
+.endocrino-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px 32px 30px;
+  background: #fdfbfe;
+}
+
+.endocrino-form-section {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.endocrino-section-title {
+  margin: 0;
+  color: var(--endocrino-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.endocrino-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.endocrino-grid .field,
+.endocrino-grid .field-full {
+  min-width: 0;
+}
+
+.endocrino-grid .field {
+  display: grid;
+  grid-template-rows: minmax(48px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.endocrino-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.endocrino-grid .field label,
+.endocrino-grid .field-full label {
+  display: block;
+  color: #18324d;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.endocrino-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 48px;
+}
+
+.endocrino-modal input,
+.endocrino-modal select,
+.endocrino-modal textarea {
+  min-height: 56px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.endocrino-modal textarea {
+  min-height: 118px;
+}
+
+.endocrino-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #53657a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.endocrino-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--endocrino-border);
+  border-radius: 12px;
+  background: #f5f0f8;
+}
+
+.endocrino-patient-summary[hidden] {
+  display: none;
+}
+
+.endocrino-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #6f5e83;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.endocrino-patient-summary strong {
+  overflow: hidden;
+  color: var(--endocrino-title);
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.endocrino-grid .field,
+.endocrino-grid .field-full {
+  position: relative;
+}
+
+.endocrino-field-guidance {
+  display: none;
+}
+
+.endocrino-native-select-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.endocrino-select-proxy {
+  position: relative;
+}
+
+.endocrino-select-trigger {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #d8e1e8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #1f2937;
+  font: inherit;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.endocrino-select-trigger::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #111827;
+  border-bottom: 2px solid #111827;
+  transform: rotate(45deg);
+  margin-top: -4px;
+  flex: 0 0 auto;
+}
+
+.endocrino-select-trigger:hover,
+.endocrino-select-trigger:focus-visible {
+  outline: none;
+  border-color: #bfaad1;
+  box-shadow: 0 0 0 4px rgba(119, 94, 140, 0.14);
+}
+
+.endocrino-select-menu {
+  position: absolute;
+  z-index: 1400;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 8px;
+  max-height: 310px;
+  overflow: auto;
+  border: 1px solid #d8e1e8;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 8px;
+  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.18);
+}
+
+.endocrino-select-menu[hidden] {
+  display: none;
+}
+
+.endocrino-tooltip {
+  position: fixed;
+  z-index: 1800;
+  max-width: min(320px, calc(100vw - 28px));
+  border: 1px solid #d8e1e8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #27364a;
+  font-size: 1rem;
+  line-height: 1.45;
+  padding: 10px 12px;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.18);
+  pointer-events: none;
+}
+
+.endocrino-tooltip[hidden] {
+  display: none;
+}
+
+.endocrino-select-option {
+  width: 100%;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #1f2937;
+  font: inherit;
+  font-size: 1.08rem;
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.endocrino-select-option:hover,
+.endocrino-select-option:focus-visible,
+.endocrino-select-option.is-selected {
+  outline: none;
+  background: #eee7f2;
+  color: #27063f;
+}
+
+.endocrino-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #ece3f2;
+  background: #ffffff;
+}
+
+.endocrino-form-actions .btn,
+.endocrino-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.endocrino-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.endocrino-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.endocrino-view-section {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #eadff1;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.endocrino-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.endocrino-view-item {
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f8f4fb;
+}
+
+.endocrino-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.endocrino-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7a8a9b;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.endocrino-view-value {
+  color: var(--endocrino-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .endocrino-page {
+    padding: 20px;
+  }
+
+  .endocrino-actions {
+    width: 100%;
+  }
+
+  .endocrino-actions .btn,
+  .endocrino-actions button {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
+  .endocrino-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .endocrino-view-grid,
+  .endocrino-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .endocrino-modal-header,
+  .endocrino-form-body,
+  .endocrino-form-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .endocrino-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .endocrino-form-actions .btn,
+  .endocrino-form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Especialidade: enfermagem --- */
+.enfermagem-page {
+  --enf-accent: #5f8870;
+  --enf-title: #18362a;
+  --enf-band: #b8dcc9;
+  --enf-soft: #edf8f2;
+  --enf-border: #c7e3d3;
+  padding: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(95, 136, 112, 0.11), transparent 28%),
+    linear-gradient(180deg, #f5fbf7, #eef3f5);
+}
+
+body[data-page="cadh-enfermagem"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.enfermagem-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.enfermagem-title {
+  margin: 14px 0 0;
+  color: var(--enf-title);
+  font-size: 1.9rem;
+  line-height: 1.25;
+}
+
+.enfermagem-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.enfermagem-page .btn,
+.enfermagem-page button,
+.enfermagem-modal .btn,
+.enfermagem-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.enfermagem-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--enf-border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.enfermagem-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.enfermagem-col-date { width: 118px; }
+.enfermagem-col-patient { width: 220px; }
+.enfermagem-col-consult { width: 145px; }
+.enfermagem-col-diagnosis { width: 170px; }
+.enfermagem-col-treatment { width: 210px; }
+.enfermagem-col-foot { width: 210px; }
+.enfermagem-col-risk { width: 150px; }
+.enfermagem-col-plan { width: auto; }
+.enfermagem-col-actions { width: 210px; }
+
+.enfermagem-table th,
+.enfermagem-table td {
+  border-color: #e3efe8;
+  padding: 14px 12px;
+  color: var(--enf-title);
+  font-size: 1rem;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.enfermagem-table tbody tr {
+  background: #fff;
+}
+
+.enfermagem-table-group th {
+  border-top: 0;
+  color: var(--enf-title);
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.enfermagem-table-group .is-transition {
+  background: var(--enf-band);
+  color: var(--enf-title);
+  text-align: left;
+}
+
+.enfermagem-table-group .is-specialty,
+.enfermagem-table-fields th {
+  background: var(--enf-soft);
+  color: var(--enf-title);
+}
+
+.enfermagem-table-group .is-actions,
+.enfermagem-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--enf-border);
+}
+
+.enfermagem-table-fields th {
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.enfermagem-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.enfermagem-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.enfermagem-table td:nth-child(2) {
+  font-weight: 800;
+  color: #102a20;
+}
+
+.enfermagem-table th:last-child,
+.enfermagem-table td:last-child {
+  border-left: 1px solid var(--enf-border);
+  text-align: center;
+}
+
+.enfermagem-table td:last-child {
+  padding: 10px 8px;
+  background: #fbfcfd;
+}
+
+.enfermagem-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.enfermagem-table .icon-btn {
+  inline-size: 38px;
+  block-size: 38px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d9e9e0;
+  background: #f8fcfa;
+  color: #6e8b7a;
+}
+
+.enfermagem-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.enfermagem-table .icon-btn:hover,
+.enfermagem-table .icon-btn:focus-visible {
+  background: #edf8f2;
+  color: var(--enf-accent);
+  box-shadow: 0 0 0 3px rgba(95, 136, 112, 0.12);
+  transform: none;
+}
+
+.enfermagem-empty {
+  min-height: 126px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: #557061;
+  text-align: center;
+}
+
+.enfermagem-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.enfermagem-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.enfermagem-modal-overlay[hidden] {
+  display: none;
+}
+
+.enfermagem-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(95, 136, 112, 0.24);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 26px 70px rgba(20, 55, 38, 0.22);
+}
+
+.enfermagem-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #dcece3;
+  background: linear-gradient(180deg, #f4fbf7, #fff);
+}
+
+.enfermagem-modal-title {
+  margin: 0;
+  color: var(--enf-title);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.enfermagem-close {
+  inline-size: 42px;
+  block-size: 42px;
+  min-block-size: 42px !important;
+  display: inline-grid !important;
+  place-items: center;
+  position: relative;
+  padding: 0 !important;
+  border: 1px solid var(--enf-border);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--enf-title);
+  font-size: 0 !important;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.enfermagem-close::before,
+.enfermagem-close::after {
+  content: "";
+  position: absolute;
+  inline-size: 17px;
+  block-size: 2.5px;
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.enfermagem-close::before {
+  transform: rotate(45deg);
+}
+
+.enfermagem-close::after {
+  transform: rotate(-45deg);
+}
+
+.enfermagem-close:hover,
+.enfermagem-close:focus-visible {
+  outline: none;
+  background: #edf8f2;
+  color: var(--enf-accent);
+  box-shadow: none;
+  transform: none;
+}
+
+.enfermagem-form-body {
+  overflow-y: auto;
+  padding: 28px 32px 30px;
+  background: #fcfefd;
+}
+
+.enfermagem-form-section {
+  margin-bottom: 20px;
+}
+
+.enfermagem-form-section[hidden] {
+  display: none;
+}
+
+.enfermagem-section-title {
+  margin: 0 0 14px;
+  color: var(--enf-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.enfermagem-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.enfermagem-grid .field,
+.enfermagem-grid .field-full {
+  min-width: 0;
+}
+
+.enfermagem-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.enfermagem-grid .field label,
+.enfermagem-grid .field-full label {
+  display: block;
+  color: #335f47;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+#enfermagem-foot-section .enfermagem-grid .field {
+  display: grid;
+  grid-template-rows: minmax(48px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+#enfermagem-foot-section .enfermagem-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 48px;
+}
+
+.enfermagem-modal input,
+.enfermagem-modal select,
+.enfermagem-modal textarea {
+  min-height: 56px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.enfermagem-modal textarea {
+  min-height: 118px;
+}
+
+.enfermagem-field-guidance,
+.enfermagem-age-guidance {
+  margin: 6px 0 0;
+  color: #557061;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.enfermagem-age-guidance {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.enfermagem-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--enf-border);
+  border-radius: 12px;
+  background: #edf8f2;
+}
+
+.enfermagem-patient-summary[hidden] {
+  display: none;
+}
+
+.enfermagem-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #557061;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.enfermagem-patient-summary strong {
+  overflow: hidden;
+  color: var(--enf-title);
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.enfermagem-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #dcece3;
+  background: #fff;
+}
+
+.enfermagem-form-actions .btn,
+.enfermagem-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.enfermagem-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: currentColor;
+  vertical-align: -3px;
+}
+
+.enfermagem-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.enfermagem-view-section {
+  padding: 14px;
+  border: 1px solid #dcece3;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.enfermagem-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.enfermagem-view-item {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f5fbf7;
+}
+
+.enfermagem-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.enfermagem-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #557061;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.enfermagem-view-value {
+  color: var(--enf-title);
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .enfermagem-page {
+    padding: 20px;
+  }
+
+  .enfermagem-actions {
+    width: 100%;
+  }
+
+  .enfermagem-actions .btn,
+  .enfermagem-actions button {
+    flex: 1 1 180px;
+  }
+
+  .enfermagem-grid,
+  .enfermagem-view-grid,
+  .enfermagem-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .enfermagem-modal-header,
+  .enfermagem-form-body,
+  .enfermagem-form-actions {
+    padding-inline: 16px;
+  }
+
+  .enfermagem-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .enfermagem-form-actions .btn,
+  .enfermagem-form-actions button {
+    width: 100%;
+  }
+}
+
+/* --- Especialidade: farmacia --- */
+.farmacia-page {
+  --farmacia-accent: #966943;
+  --farmacia-title: #3f2510;
+  --farmacia-band: #f4c9a5;
+  --farmacia-soft: #fff1e5;
+  --farmacia-border: #efd0b5;
+  padding: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(150, 105, 67, 0.12), transparent 28%),
+    linear-gradient(180deg, #fff8f1, #eef5f3);
+}
+
+body[data-page="cadh-farmacia"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.farmacia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.farmacia-title {
+  margin: 14px 0 0;
+  color: var(--farmacia-title);
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.farmacia-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.farmacia-page .btn,
+.farmacia-page button,
+.farmacia-modal .btn,
+.farmacia-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.farmacia-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--farmacia-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.farmacia-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.farmacia-col-date { width: 8%; }
+.farmacia-col-patient { width: 13%; }
+.farmacia-col-consult { width: 10%; }
+.farmacia-col-treatment { width: 18%; }
+.farmacia-col-interaction { width: 14%; }
+.farmacia-col-plan { width: auto; }
+.farmacia-col-actions { width: 210px; }
+
+.farmacia-table th,
+.farmacia-table td {
+  border-color: #efe1d5;
+  padding: 12px 9px;
+  color: var(--farmacia-title);
+  font-size: 0.92rem;
+  line-height: 1.34;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.farmacia-table tbody tr {
+  background: #fff;
+}
+
+.farmacia-table-group th {
+  border-top: 0;
+  color: var(--farmacia-title);
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.farmacia-table-group .is-specialist {
+  background: var(--farmacia-band);
+  text-align: left;
+}
+
+.farmacia-table-group .is-medication,
+.farmacia-table-fields th {
+  background: var(--farmacia-soft);
+}
+
+.farmacia-table-group .is-plan {
+  background: #fff6ef;
+}
+
+.farmacia-table-group .is-actions,
+.farmacia-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--farmacia-border);
+}
+
+.farmacia-table-fields th {
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.farmacia-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.farmacia-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.farmacia-table td:nth-child(2) {
+  font-weight: 800;
+  color: #2b1708;
+}
+
+.farmacia-table th:last-child,
+.farmacia-table td:last-child {
+  width: 142px;
+  border-left: 1px solid var(--farmacia-border);
+  text-align: center;
+}
+
+.farmacia-table td:last-child {
+  padding: 12px 8px;
+  background: #fbfcfd;
+}
+
+.farmacia-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.farmacia-table .icon-btn {
+  inline-size: 34px;
+  block-size: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ead9ca;
+  background: #fffaf6;
+  color: #7d6958;
+}
+
+.farmacia-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.farmacia-table .icon-btn:hover,
+.farmacia-table .icon-btn:focus-visible {
+  background: #fff1e5;
+  color: var(--farmacia-accent);
+  box-shadow: 0 0 0 3px rgba(150, 105, 67, 0.12);
+  transform: none;
+}
+
+.farmacia-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #7d6958;
+  text-align: center;
+}
+
+.farmacia-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.farmacia-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.farmacia-modal-overlay[hidden] {
+  display: none;
+}
+
+.farmacia-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(150, 105, 67, 0.24);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 26px 70px rgba(63, 37, 16, 0.22);
+}
+
+.farmacia-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #efd9c5;
+  background: linear-gradient(180deg, #fff8f1, #ffffff);
+}
+
+.farmacia-modal-title {
+  margin: 0;
+  color: var(--farmacia-title);
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.farmacia-close {
+  --clinical-close-border: var(--farmacia-border);
+  --clinical-close-color: var(--farmacia-title);
+  --clinical-close-hover-bg: #fff1e5;
+  --clinical-close-hover-color: var(--farmacia-accent);
+}
+
+.farmacia-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  background: #fffdfb;
+}
+
+.farmacia-form-section {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-top: 2px;
+  border-top: 1px solid #efd9c5;
+}
+
+.farmacia-form-section:first-of-type {
+  border-top: 0;
+}
+
+.farmacia-section-title {
+  margin: 0;
+  color: var(--farmacia-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.farmacia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.farmacia-grid .field,
+.farmacia-grid .field-full {
+  position: relative;
+  min-width: 0;
+}
+
+.farmacia-grid .field {
+  display: grid;
+  grid-template-rows: minmax(40px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.farmacia-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.farmacia-grid .field label,
+.farmacia-grid .field-full label {
+  display: block;
+  color: #18324d;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.farmacia-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+}
+
+.farmacia-modal input,
+.farmacia-modal select,
+.farmacia-modal textarea {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.farmacia-modal textarea {
+  min-height: 124px;
+  resize: none;
+}
+
+.farmacia-field-guidance {
+  display: none;
+}
+
+.farmacia-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #53657a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.farmacia-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--farmacia-border);
+  border-radius: 12px;
+  background: #fff1e5;
+}
+
+.farmacia-patient-summary[hidden] {
+  display: none;
+}
+
+.farmacia-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #7d5b40;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.farmacia-patient-summary strong {
+  overflow: hidden;
+  color: var(--farmacia-title);
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.farmacia-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #efd9c5;
+  background: #ffffff;
+}
+
+.farmacia-form-actions .btn,
+.farmacia-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.farmacia-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.farmacia-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.farmacia-view-section {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #efd9c5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.farmacia-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.farmacia-view-item {
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff8f1;
+}
+
+.farmacia-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.farmacia-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7d6958;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.farmacia-view-value {
+  color: var(--farmacia-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .farmacia-page {
+    padding: 20px;
+  }
+
+  .farmacia-actions {
+    width: 100%;
+  }
+
+  .farmacia-actions .btn,
+  .farmacia-actions button {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
+  .farmacia-grid,
+  .farmacia-view-grid,
+  .farmacia-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .farmacia-modal-header,
+  .farmacia-form-body,
+  .farmacia-form-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .farmacia-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .farmacia-form-actions .btn,
+  .farmacia-form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Especialidade: fisioterapia --- */
+.fisioterapia-page {
+  --fisio-accent: #5d789f;
+  --fisio-title: #1a2f44;
+  --fisio-band: #bfd2ef;
+  --fisio-soft: #eaf1f9;
+  --fisio-border: #c8d8ed;
+  padding: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(93, 120, 159, 0.12), transparent 28%),
+    linear-gradient(180deg, #f4f8fd, #eef5f3);
+}
+
+body[data-page="cadh-fisioterapia"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.fisioterapia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.fisioterapia-title {
+  margin: 14px 0 0;
+  color: var(--fisio-title);
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.fisioterapia-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fisioterapia-page .btn,
+.fisioterapia-page button,
+.fisioterapia-modal .btn,
+.fisioterapia-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.fisioterapia-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--fisio-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.fisioterapia-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.fisioterapia-col-date { width: 7%; }
+.fisioterapia-col-patient { width: 12%; }
+.fisioterapia-col-consult { width: 8%; }
+.fisioterapia-col-yesno { width: 7%; }
+.fisioterapia-col-prosthesis { width: 11%; }
+.fisioterapia-col-modality { width: 11%; }
+.fisioterapia-col-intensity { width: 8%; }
+.fisioterapia-col-time { width: 9%; }
+.fisioterapia-col-plan { width: auto; }
+.fisioterapia-col-actions { width: 210px; }
+
+.fisioterapia-table th,
+.fisioterapia-table td {
+  border-color: #e7eef3;
+  padding: 12px 9px;
+  color: var(--fisio-title);
+  font-size: 0.88rem;
+  line-height: 1.32;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.fisioterapia-table tbody tr {
+  background: #fff;
+}
+
+.fisioterapia-table-group th {
+  border-top: 0;
+  color: var(--fisio-title);
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fisioterapia-table-group .is-specialist {
+  background: var(--fisio-band);
+  text-align: left;
+}
+
+.fisioterapia-table-group .is-functional {
+  background: #d6e4f6;
+}
+
+.fisioterapia-table-group .is-activity,
+.fisioterapia-table-fields th {
+  background: var(--fisio-soft);
+}
+
+.fisioterapia-table-group .is-plan {
+  background: #edf5fb;
+}
+
+.fisioterapia-table-group .is-actions,
+.fisioterapia-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--fisio-border);
+}
+
+.fisioterapia-table-fields th {
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.fisioterapia-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.fisioterapia-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.fisioterapia-table td:nth-child(2) {
+  font-weight: 800;
+  color: #0e2435;
+}
+
+.fisioterapia-table th:last-child,
+.fisioterapia-table td:last-child {
+  width: 142px;
+  border-left: 1px solid var(--fisio-border);
+  text-align: center;
+}
+
+.fisioterapia-table td:last-child {
+  padding: 12px 8px;
+  background: #fbfcfd;
+}
+
+.fisioterapia-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.fisioterapia-table .icon-btn {
+  inline-size: 34px;
+  block-size: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #dce7f2;
+  background: #f8fbfe;
+  color: #61798a;
+}
+
+.fisioterapia-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.fisioterapia-table .icon-btn:hover,
+.fisioterapia-table .icon-btn:focus-visible {
+  background: #eaf1f9;
+  color: var(--fisio-accent);
+  box-shadow: 0 0 0 3px rgba(93, 120, 159, 0.14);
+  transform: none;
+}
+
+.fisioterapia-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #61798a;
+  text-align: center;
+}
+
+.fisioterapia-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.fisioterapia-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.fisioterapia-modal-overlay[hidden] {
+  display: none;
+}
+
+.fisioterapia-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(93, 120, 159, 0.24);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 26px 70px rgba(15, 37, 65, 0.24);
+}
+
+.fisioterapia-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #dce8f5;
+  background: linear-gradient(180deg, #f4f8fd, #ffffff);
+}
+
+.fisioterapia-modal-title {
+  margin: 0;
+  color: var(--fisio-title);
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.fisioterapia-close {
+  --clinical-close-border: var(--fisio-border);
+  --clinical-close-color: var(--fisio-title);
+  --clinical-close-hover-bg: #eaf1f9;
+  --clinical-close-hover-color: var(--fisio-accent);
+}
+
+.fisioterapia-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  background: #fbfdff;
+}
+
+.fisioterapia-form-section {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-top: 2px;
+  border-top: 1px solid #dce8f5;
+}
+
+.fisioterapia-form-section:first-of-type {
+  border-top: 0;
+}
+
+.fisioterapia-section-title {
+  margin: 0;
+  color: var(--fisio-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.fisioterapia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fisioterapia-grid .field,
+.fisioterapia-grid .field-full {
+  position: relative;
+  min-width: 0;
+}
+
+.fisioterapia-grid .field {
+  display: grid;
+  grid-template-rows: minmax(40px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.fisioterapia-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.fisioterapia-grid .field label,
+.fisioterapia-grid .field-full label {
+  display: block;
+  color: #18324d;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.fisioterapia-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+}
+
+.fisioterapia-modal input,
+.fisioterapia-modal select,
+.fisioterapia-modal textarea {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.fisioterapia-modal textarea {
+  min-height: 124px;
+  resize: none;
+}
+
+.fisioterapia-field-guidance {
+  display: none;
+}
+
+.fisioterapia-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #53657a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.fisioterapia-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--fisio-border);
+  border-radius: 12px;
+  background: #eaf1f9;
+}
+
+.fisioterapia-patient-summary[hidden] {
+  display: none;
+}
+
+.fisioterapia-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #456f87;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.fisioterapia-patient-summary strong {
+  overflow: hidden;
+  color: var(--fisio-title);
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.fisioterapia-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #dce8f5;
+  background: #ffffff;
+}
+
+.fisioterapia-form-actions .btn,
+.fisioterapia-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.fisioterapia-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fisioterapia-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.fisioterapia-view-section {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #dce8f5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.fisioterapia-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fisioterapia-view-item {
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #f4f8fd;
+}
+
+.fisioterapia-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.fisioterapia-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #64798a;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fisioterapia-view-value {
+  color: var(--fisio-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .fisioterapia-page {
+    padding: 20px;
+  }
+
+  .fisioterapia-actions {
+    width: 100%;
+  }
+
+  .fisioterapia-actions .btn,
+  .fisioterapia-actions button {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
+  .fisioterapia-grid,
+  .fisioterapia-view-grid,
+  .fisioterapia-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .fisioterapia-modal-header,
+  .fisioterapia-form-body,
+  .fisioterapia-form-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .fisioterapia-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .fisioterapia-form-actions .btn,
+  .fisioterapia-form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Especialidade: nutricao --- */
+.nutricao-page {
+  --nutricao-accent: #9b8122;
+  --nutricao-title: #3a2b05;
+  --nutricao-band: #f7df80;
+  --nutricao-soft: #fff6d5;
+  --nutricao-border: #eadb9a;
+  padding: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(155, 129, 34, 0.12), transparent 28%),
+    linear-gradient(180deg, #fffaf0, #eef5f3);
+}
+
+body[data-page="cadh-nutricao"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.nutricao-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.nutricao-title {
+  margin: 14px 0 0;
+  color: var(--nutricao-title);
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.nutricao-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.nutricao-page .btn,
+.nutricao-page button,
+.nutricao-modal .btn,
+.nutricao-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.nutricao-table-shell {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--nutricao-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.nutricao-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.nutricao-col-date { width: 138px; }
+.nutricao-col-patient { width: 230px; }
+.nutricao-col-consult { width: 170px; }
+.nutricao-col-modality { width: 260px; }
+.nutricao-col-duration { width: 230px; }
+.nutricao-col-frequency { width: 180px; }
+.nutricao-col-consumption { width: 165px; }
+.nutricao-col-routine { width: 190px; }
+.nutricao-col-plan { width: auto; }
+.nutricao-col-actions { width: 210px; }
+
+.nutricao-table th,
+.nutricao-table td {
+  border-color: #e8edf2;
+  padding: 14px 12px;
+  color: var(--nutricao-title);
+  font-size: 0.96rem;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+
+.nutricao-table tbody tr {
+  background: #fff;
+}
+
+.nutricao-table-group th {
+  border-top: 0;
+  color: var(--nutricao-title);
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.nutricao-table-group .is-specialist {
+  background: var(--nutricao-band);
+  color: var(--nutricao-title);
+  text-align: left;
+}
+
+.nutricao-table-group .is-activity {
+  background: #f5e9b0;
+}
+
+.nutricao-table-group .is-food,
+.nutricao-table-fields th {
+  background: var(--nutricao-soft);
+  color: var(--nutricao-title);
+}
+
+.nutricao-table-group .is-routine {
+  background: #f8f0c2;
+}
+
+.nutricao-table-group .is-actions,
+.nutricao-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--nutricao-border);
+}
+
+.nutricao-table-fields th {
+  font-size: 0.94rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.nutricao-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.nutricao-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.nutricao-table td:nth-child(2) {
+  font-weight: 800;
+  color: #1c1503;
+}
+
+.nutricao-table th:last-child,
+.nutricao-table td:last-child {
+  border-left: 1px solid var(--nutricao-border);
+  text-align: center;
+}
+
+.nutricao-table td:last-child {
+  padding: 14px 10px;
+  background: #fbfcfd;
+}
+
+.nutricao-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  min-height: 42px;
+}
+
+.nutricao-table .icon-btn {
+  inline-size: 36px;
+  block-size: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #e3ebf0;
+  background: #f8faf8;
+  color: #738293;
+}
+
+.nutricao-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.nutricao-table .icon-btn:hover,
+.nutricao-table .icon-btn:focus-visible {
+  background: #fff8df;
+  color: var(--nutricao-accent);
+  box-shadow: 0 0 0 3px rgba(155, 129, 34, 0.12);
+  transform: none;
+}
+
+.nutricao-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #8a7d57;
+  text-align: center;
+}
+
+.nutricao-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.nutricao-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.nutricao-modal-overlay[hidden] {
+  display: none;
+}
+
+.nutricao-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(155, 129, 34, 0.24);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 26px 70px rgba(58, 43, 5, 0.22);
+}
+
+.nutricao-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee2aa;
+  background: linear-gradient(180deg, #fffbef, #ffffff);
+}
+
+.nutricao-modal-title {
+  margin: 0;
+  color: var(--nutricao-title);
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.nutricao-close {
+  --clinical-close-border: var(--nutricao-border);
+  --clinical-close-color: var(--nutricao-title);
+  --clinical-close-hover-bg: #fff8df;
+  --clinical-close-hover-color: var(--nutricao-accent);
+}
+
+.nutricao-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  background: #fffdf7;
+}
+
+.nutricao-form-section {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-top: 2px;
+  border-top: 1px solid #eadfbc;
+}
+
+.nutricao-form-section:first-of-type {
+  border-top: 0;
+}
+
+.nutricao-section-title {
+  margin: 0;
+  color: var(--nutricao-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.nutricao-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.nutricao-grid .field,
+.nutricao-grid .field-full {
+  position: relative;
+  min-width: 0;
+}
+
+.nutricao-grid .field {
+  display: grid;
+  grid-template-rows: minmax(40px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.nutricao-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.nutricao-grid .field label,
+.nutricao-grid .field-full label {
+  display: block;
+  color: #18324d;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.nutricao-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+}
+
+.nutricao-modal input,
+.nutricao-modal select,
+.nutricao-modal textarea {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.nutricao-modal textarea {
+  min-height: 124px;
+  resize: none;
+}
+
+.nutricao-field-guidance {
+  display: none;
+}
+
+.nutricao-tooltip {
+  position: fixed;
+  z-index: 1800;
+  max-width: min(360px, calc(100vw - 28px));
+  border: 1px solid #eadb9a;
+  border-radius: 8px;
+  background: #fffdf7;
+  color: #49370a;
+  font-size: 1rem;
+  line-height: 1.45;
+  padding: 10px 12px;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.16);
+  pointer-events: none;
+}
+
+.nutricao-tooltip[hidden] {
+  display: none;
+}
+
+.nutricao-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #53657a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.nutricao-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--nutricao-border);
+  border-radius: 12px;
+  background: #fff8df;
+}
+
+.nutricao-patient-summary[hidden] {
+  display: none;
+}
+
+.nutricao-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #7f6d35;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.nutricao-patient-summary strong {
+  overflow: hidden;
+  color: var(--nutricao-title);
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.nutricao-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #eee2aa;
+  background: #ffffff;
+}
+
+.nutricao-form-actions .btn,
+.nutricao-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.nutricao-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nutricao-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.nutricao-view-section {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #eee2aa;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.nutricao-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nutricao-view-item {
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff8df;
+}
+
+.nutricao-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.nutricao-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7a8a9b;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nutricao-view-value {
+  color: var(--nutricao-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .nutricao-page {
+    padding: 20px;
+  }
+
+  .nutricao-actions {
+    width: 100%;
+  }
+
+  .nutricao-actions .btn,
+  .nutricao-actions button {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
+  .nutricao-grid,
+  .nutricao-view-grid,
+  .nutricao-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .nutricao-modal-header,
+  .nutricao-form-body,
+  .nutricao-form-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .nutricao-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .nutricao-form-actions .btn,
+  .nutricao-form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Especialidade: oftalmologia --- */
+.oftalmo-page {
+  --oftalmo-accent: #5a8584;
+  --oftalmo-title: #173f40;
+  --oftalmo-band: #b4d9d8;
+  --oftalmo-soft: #e6f5f4;
+  --oftalmo-border: #c6dfde;
+  padding: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(90, 133, 132, 0.14), transparent 28%),
+    linear-gradient(180deg, #f1fbfa, #eef5f3);
+}
+
+body[data-page="cadh-oftalmologia"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.oftalmo-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.oftalmo-title {
+  margin: 14px 0 0;
+  color: var(--oftalmo-title);
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.oftalmo-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.oftalmo-page .btn,
+.oftalmo-page button,
+.oftalmo-modal .btn,
+.oftalmo-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.oftalmo-table-shell {
+  width: 100%;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  border: 1px solid var(--oftalmo-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.oftalmo-table {
+  width: 1980px !important;
+  min-width: 1980px !important;
+  max-width: none;
+  table-layout: fixed;
+  border: 0;
+}
+
+.oftalmo-col-date { width: 112px !important; }
+.oftalmo-col-patient { width: 150px !important; }
+.oftalmo-col-consult { width: 140px !important; }
+.oftalmo-col-visual { width: 138px !important; }
+.oftalmo-col-exam { width: 132px !important; }
+.oftalmo-col-referral-specialty { width: 150px !important; }
+.oftalmo-col-referral-date { width: 150px !important; }
+.oftalmo-col-plan { width: auto !important; }
+.oftalmo-col-actions { width: 210px !important; }
+
+body[data-page="cadh-oftalmologia"] .oftalmo-table-shell {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+body[data-page="cadh-oftalmologia"] .oftalmo-table {
+  width: 1980px !important;
+  min-width: 1980px !important;
+  max-width: none !important;
+}
+
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-date { width: 112px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-patient { width: 150px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-consult { width: 140px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-visual { width: 138px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-exam { width: 132px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-referral-specialty { width: 150px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-referral-date { width: 150px !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-plan { width: auto !important; }
+body[data-page="cadh-oftalmologia"] .oftalmo-table .oftalmo-col-actions { width: 210px !important; }
+
+.oftalmo-table th,
+.oftalmo-table td {
+  border-color: #e0eeee;
+  padding: 12px 9px;
+  color: var(--oftalmo-title);
+  font-size: 0.92rem;
+  line-height: 1.34;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+}
+
+.oftalmo-table tbody tr {
+  background: #fff;
+}
+
+.oftalmo-table-group th {
+  border-top: 0;
+  color: var(--oftalmo-title);
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.oftalmo-table-group .is-specialist {
+  background: var(--oftalmo-band);
+  text-align: left;
+}
+
+.oftalmo-table-group .is-visual,
+.oftalmo-table-group .is-exams,
+.oftalmo-table-group .is-referral,
+.oftalmo-table-fields th {
+  background: var(--oftalmo-soft);
+}
+
+.oftalmo-table-group .is-plan {
+  background: #f2fbfb;
+}
+
+.oftalmo-table-group .is-actions,
+.oftalmo-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--oftalmo-border);
+}
+
+.oftalmo-table-fields th {
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-align: left;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.oftalmo-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.oftalmo-table td:nth-child(1),
+.oftalmo-table td:nth-child(10),
+.oftalmo-table td:nth-child(11) {
+  white-space: nowrap;
+}
+
+.oftalmo-table td:nth-child(2) {
+  font-weight: 800;
+  color: var(--oftalmo-title);
+}
+
+.oftalmo-referral-cell,
+.oftalmo-list-cell {
+  display: grid;
+  gap: 4px;
+  line-height: 1.34;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.oftalmo-referral-cell:last-child {
+  margin-bottom: 0;
+}
+
+.oftalmo-referral-line {
+  display: block;
+}
+
+.oftalmo-referral-date,
+.oftalmo-list-cell.is-date span {
+  white-space: nowrap;
+}
+
+.oftalmo-summary-cell {
+  display: grid;
+  gap: 4px;
+  line-height: 1.32;
+}
+
+.oftalmo-summary-line {
+  display: block;
+}
+
+.oftalmo-summary-line strong {
+  font-weight: 900;
+}
+
+.oftalmo-table th:last-child,
+.oftalmo-table td:last-child {
+  width: 142px;
+  border-left: 1px solid var(--oftalmo-border);
+  text-align: center;
+}
+
+.oftalmo-table td:last-child {
+  padding: 12px 8px;
+  background: #fbfcfd;
+}
+
+.oftalmo-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.oftalmo-table .icon-btn {
+  inline-size: 34px;
+  block-size: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d8ebe9;
+  background: #f8fcfc;
+  color: #527877;
+}
+
+.oftalmo-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.oftalmo-table .icon-btn:hover,
+.oftalmo-table .icon-btn:focus-visible {
+  background: #e6f5f4;
+  color: var(--oftalmo-accent);
+  box-shadow: 0 0 0 3px rgba(90, 133, 132, 0.14);
+  transform: none;
+}
+
+.oftalmo-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #527877;
+  text-align: center;
+}
+
+.oftalmo-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.oftalmo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.oftalmo-modal-overlay[hidden] {
+  display: none;
+}
+
+.oftalmo-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(150, 105, 67, 0.24);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 26px 70px rgba(63, 37, 16, 0.22);
+}
+
+.oftalmo-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #efd9c5;
+  background: linear-gradient(180deg, #fff8f1, #ffffff);
+}
+
+.oftalmo-modal-title {
+  margin: 0;
+  color: var(--oftalmo-title);
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.oftalmo-close {
+  --clinical-close-border: var(--oftalmo-border);
+  --clinical-close-color: var(--oftalmo-title);
+  --clinical-close-hover-bg: #fff1e5;
+  --clinical-close-hover-color: var(--oftalmo-accent);
+}
+
+.oftalmo-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  background: #fffdfb;
+}
+
+.oftalmo-form-section {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-top: 2px;
+  border-top: 1px solid #efd9c5;
+}
+
+.oftalmo-form-section:first-of-type {
+  border-top: 0;
+}
+
+.oftalmo-section-title {
+  margin: 0;
+  color: var(--oftalmo-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.oftalmo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.oftalmo-grid .field,
+.oftalmo-grid .field-full {
+  position: relative;
+  min-width: 0;
+}
+
+.oftalmo-grid .field {
+  display: grid;
+  grid-template-rows: minmax(40px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.oftalmo-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.oftalmo-referrals {
+  display: grid;
+  gap: 14px;
+}
+
+.oftalmo-referral-list {
+  display: grid;
+  gap: 14px;
+}
+
+.oftalmo-referral-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+
+.oftalmo-grid .field label,
+.oftalmo-grid .field-full label {
+  display: block;
+  color: #18324d;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.oftalmo-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+}
+
+.oftalmo-modal input,
+.oftalmo-modal select,
+.oftalmo-modal textarea {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.oftalmo-modal textarea {
+  min-height: 124px;
+  resize: none;
+}
+
+.oftalmo-field-guidance {
+  display: none;
+}
+
+.oftalmo-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #53657a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.oftalmo-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--oftalmo-border);
+  border-radius: 12px;
+  background: #fff1e5;
+}
+
+.oftalmo-patient-summary[hidden] {
+  display: none;
+}
+
+.oftalmo-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #7d5b40;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.oftalmo-patient-summary strong {
+  overflow: hidden;
+  color: var(--oftalmo-title);
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.oftalmo-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #efd9c5;
+  background: #ffffff;
+}
+
+.oftalmo-form-actions .btn,
+.oftalmo-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.oftalmo-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.oftalmo-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.oftalmo-view-section {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #efd9c5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.oftalmo-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.oftalmo-view-item {
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff8f1;
+}
+
+.oftalmo-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.oftalmo-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7d6958;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.oftalmo-view-value {
+  color: var(--oftalmo-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .oftalmo-page {
+    padding: 20px;
+  }
+
+  .oftalmo-actions {
+    width: 100%;
+  }
+
+  .oftalmo-actions .btn,
+  .oftalmo-actions button {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
+  .oftalmo-grid,
+  .oftalmo-referral-row,
+  .oftalmo-view-grid,
+  .oftalmo-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .oftalmo-modal-header,
+  .oftalmo-form-body,
+  .oftalmo-form-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .oftalmo-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .oftalmo-form-actions .btn,
+  .oftalmo-form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Especialidade: psicologia --- */
+.psicologia-page {
+  --psico-accent: #9d6658;
+  --psico-title: #3b211d;
+  --psico-band: #f6b9a8;
+  --psico-soft: #fff0eb;
+  --psico-border: #f0c7bc;
+  padding: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(157, 102, 88, 0.11), transparent 28%),
+    linear-gradient(180deg, #fff8f5, #eef3f5);
+}
+
+body[data-page="cadh-psicologia"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.psicologia-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.psicologia-title {
+  margin: 14px 0 0;
+  color: var(--psico-title);
+  font-size: 1.85rem;
+  line-height: 1.25;
+}
+
+.psicologia-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.psicologia-page .btn,
+.psicologia-page button,
+.psicologia-modal .btn,
+.psicologia-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.psicologia-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--psico-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.psicologia-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.psicologia-col-date { width: 112px; }
+.psicologia-col-patient { width: 190px; }
+.psicologia-col-consult { width: 140px; }
+.psicologia-col-literacy { width: 170px; }
+.psicologia-col-adherence { width: 200px; }
+.psicologia-col-stage { width: 170px; }
+.psicologia-col-selfcare { width: 150px; }
+.psicologia-col-plan { width: auto; }
+.psicologia-col-actions { width: 210px; }
+
+.psicologia-table th,
+.psicologia-table td {
+  border-color: #efe4df;
+  padding: 14px 12px;
+  color: var(--psico-title);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.psicologia-table tbody tr {
+  background: #fff;
+}
+
+.psicologia-table-group th {
+  border-top: 0;
+  color: var(--psico-title);
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.psicologia-table-group .is-transition {
+  background: var(--psico-band);
+  color: var(--psico-title);
+  text-align: left;
+}
+
+.psicologia-table-group .is-specialty,
+.psicologia-table-fields th {
+  background: var(--psico-soft);
+  color: var(--psico-title);
+}
+
+.psicologia-table-group .is-actions,
+.psicologia-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--psico-border);
+}
+
+.psicologia-table-fields th {
+  font-size: 1rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.psicologia-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.psicologia-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.psicologia-table td:nth-child(2) {
+  font-weight: 800;
+  color: #26120e;
+}
+
+.psicologia-table th:last-child,
+.psicologia-table td:last-child {
+  border-left: 1px solid var(--psico-border);
+  text-align: center;
+}
+
+.psicologia-table td:last-child {
+  padding: 10px 8px;
+  background: #fbfcfd;
+}
+
+.psicologia-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 44px;
+}
+
+.psicologia-table .icon-btn {
+  inline-size: 38px;
+  block-size: 38px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #eadbd5;
+  background: #fffaf8;
+  color: #8b6e65;
+}
+
+.psicologia-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.psicologia-table .icon-btn:hover,
+.psicologia-table .icon-btn:focus-visible {
+  background: #fff0eb;
+  color: var(--psico-accent);
+  box-shadow: 0 0 0 3px rgba(157, 102, 88, 0.12);
+  transform: none;
+}
+
+.psicologia-empty {
+  min-height: 126px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 24px;
+  color: #846a62;
+  text-align: center;
+}
+
+.psicologia-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.psicologia-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.psicologia-modal-overlay[hidden] {
+  display: none;
+}
+
+.psicologia-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(157, 102, 88, 0.24);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 26px 70px rgba(58, 26, 18, 0.24);
+}
+
+.psicologia-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #f0dfd9;
+  background: linear-gradient(180deg, #fff7f4, #ffffff);
+}
+
+.psicologia-modal-title {
+  margin: 0;
+  color: var(--psico-title);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.psicologia-close {
+  --clinical-close-border: var(--psico-border);
+  --clinical-close-color: var(--psico-title);
+  --clinical-close-hover-bg: #fff0eb;
+  --clinical-close-hover-color: var(--psico-accent);
+}
+
+.psicologia-form-body {
+  overflow-y: auto;
+  padding: 28px 32px 30px;
+  background: #fffdfc;
+}
+
+.psicologia-form-section {
+  margin-bottom: 20px;
+}
+
+.psicologia-form-section[hidden] {
+  display: none;
+}
+
+.psicologia-section-title {
+  margin: 0 0 14px;
+  color: var(--psico-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.psicologia-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.psicologia-grid .field,
+.psicologia-grid .field-full {
+  min-width: 0;
+}
+
+.psicologia-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.psicologia-grid .field label,
+.psicologia-grid .field-full label {
+  color: #6a453b;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.psicologia-modal input,
+.psicologia-modal select,
+.psicologia-modal textarea {
+  min-height: 56px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.psicologia-modal textarea {
+  min-height: 118px;
+}
+
+.psicologia-field-guidance,
+.psicologia-age-guidance {
+  margin: 6px 0 0;
+  color: #7a625b;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.psicologia-age-guidance {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.psicologia-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--psico-border);
+  border-radius: 12px;
+  background: #fff0eb;
+}
+
+.psicologia-patient-summary[hidden] {
+  display: none;
+}
+
+.psicologia-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #7a554c;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.psicologia-patient-summary strong {
+  overflow: hidden;
+  color: var(--psico-title);
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.psicologia-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #f0dfd9;
+  background: #fff;
+}
+
+.psicologia-form-actions .btn,
+.psicologia-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.psicologia-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: currentColor;
+  vertical-align: -3px;
+}
+
+.psicologia-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.psicologia-view-section {
+  padding: 14px;
+  border: 1px solid #f0dfd9;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.psicologia-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.psicologia-view-item {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff7f4;
+}
+
+.psicologia-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.psicologia-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7a625b;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.psicologia-view-value {
+  color: var(--psico-title);
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .psicologia-page {
+    padding: 20px;
+  }
+
+  .psicologia-actions {
+    width: 100%;
+  }
+
+  .psicologia-actions .btn,
+  .psicologia-actions button {
+    flex: 1 1 180px;
+  }
+
+  .psicologia-grid,
+  .psicologia-view-grid,
+  .psicologia-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .psicologia-modal-header,
+  .psicologia-form-body,
+  .psicologia-form-actions {
+    padding-inline: 16px;
+  }
+
+  .psicologia-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .psicologia-form-actions .btn,
+  .psicologia-form-actions button {
+    width: 100%;
+  }
+}
+
+/* --- Especialidade: servico-social --- */
+.social-page {
+  --social-accent: #7d7351;
+  --social-title: #352f1b;
+  --social-band: #d6caa8;
+  --social-soft: #f7f3e5;
+  --social-border: #e4dac0;
+  padding: 26px;
+  background:
+    radial-gradient(circle at top right, rgba(125, 115, 81, 0.12), transparent 28%),
+    linear-gradient(180deg, #fbf8ee, #eef5f3);
+}
+
+body[data-page="cadh-servico-social"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.social-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.social-title {
+  margin: 14px 0 0;
+  color: var(--social-title);
+  font-size: 1.65rem;
+  line-height: 1.25;
+}
+
+.social-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.social-page .btn,
+.social-page button,
+.social-modal .btn,
+.social-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 0.96rem;
+  font-weight: 800;
+}
+
+.social-table-shell {
+  width: 100%;
+  overflow-x: hidden;
+  border: 1px solid var(--social-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.social-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border: 0;
+}
+
+.social-col-date { width: 8%; }
+.social-col-patient { width: 13%; }
+.social-col-consult { width: 10%; }
+.social-col-education { width: 12%; }
+.social-col-support { width: 14%; }
+.social-col-income { width: 14%; }
+.social-col-assistance { width: 13%; }
+.social-col-plan { width: auto; }
+.social-col-actions { width: 210px; }
+
+.social-table th,
+.social-table td {
+  border-color: #efe1d5;
+  padding: 12px 9px;
+  color: var(--social-title);
+  font-size: 0.92rem;
+  line-height: 1.34;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.social-table tbody tr {
+  background: #fff;
+}
+
+.social-table-group th {
+  border-top: 0;
+  color: var(--social-title);
+  font-size: 0.92rem;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.social-table-group .is-specialist {
+  background: var(--social-band);
+  text-align: left;
+}
+
+.social-table-group .is-assessment,
+.social-table-fields th {
+  background: var(--social-soft);
+}
+
+.social-table-group .is-plan {
+  background: #fbf8ee;
+}
+
+.social-table-group .is-actions,
+.social-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--social-border);
+}
+
+.social-table-fields th {
+  font-size: 0.84rem;
+  font-weight: 900;
+  text-align: left;
+}
+
+.social-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.social-table td:nth-child(1) {
+  white-space: nowrap;
+}
+
+.social-table td:nth-child(2) {
+  font-weight: 800;
+  color: #2b1708;
+}
+
+.social-table th:last-child,
+.social-table td:last-child {
+  width: 142px;
+  border-left: 1px solid var(--social-border);
+  text-align: center;
+}
+
+.social-table td:last-child {
+  padding: 12px 8px;
+  background: #fbfcfd;
+}
+
+.social-table .table-actions {
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 34px;
+}
+
+.social-table .icon-btn {
+  inline-size: 34px;
+  block-size: 34px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #ead9ca;
+  background: #fbf8ee;
+  color: #756c50;
+}
+
+.social-table .icon-btn svg {
+  inline-size: 18px;
+  block-size: 18px;
+  display: block;
+}
+
+.social-table .icon-btn:hover,
+.social-table .icon-btn:focus-visible {
+  background: #f7f3e5;
+  color: var(--social-accent);
+  box-shadow: 0 0 0 3px rgba(125, 115, 81, 0.12);
+  transform: none;
+}
+
+.social-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #756c50;
+  text-align: center;
+}
+
+.social-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.social-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.social-modal-overlay[hidden] {
+  display: none;
+}
+
+.social-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(150, 105, 67, 0.24);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 26px 70px rgba(63, 37, 16, 0.22);
+}
+
+.social-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #efd9c5;
+  background: linear-gradient(180deg, #fff8f1, #ffffff);
+}
+
+.social-modal-title {
+  margin: 0;
+  color: var(--social-title);
+  font-size: 1.22rem;
+  line-height: 1.3;
+}
+
+.social-close {
+  --clinical-close-border: var(--social-border);
+  --clinical-close-color: var(--social-title);
+  --clinical-close-hover-bg: #fff1e5;
+  --clinical-close-hover-color: var(--social-accent);
+}
+
+.social-form-body {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 22px 24px 26px;
+  background: #fffdfb;
+}
+
+.social-form-section {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 22px;
+  padding-top: 2px;
+  border-top: 1px solid #efd9c5;
+}
+
+.social-form-section:first-of-type {
+  border-top: 0;
+}
+
+.social-section-title {
+  margin: 0;
+  color: var(--social-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.social-grid .field,
+.social-grid .field-full {
+  position: relative;
+  min-width: 0;
+}
+
+.social-grid .field {
+  display: grid;
+  grid-template-rows: minmax(40px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.social-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.social-grid .field label,
+.social-grid .field-full label {
+  display: block;
+  color: #18324d;
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.social-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+}
+
+.social-modal input,
+.social-modal select,
+.social-modal textarea {
+  min-height: 48px;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.social-modal textarea {
+  min-height: 124px;
+  resize: none;
+}
+
+.social-field-guidance {
+  display: none;
+}
+
+.social-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #53657a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.social-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--social-border);
+  border-radius: 12px;
+  background: #fff1e5;
+}
+
+.social-patient-summary[hidden] {
+  display: none;
+}
+
+.social-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #7d5b40;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.social-patient-summary strong {
+  overflow: hidden;
+  color: var(--social-title);
+  font-size: 0.98rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.social-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #efd9c5;
+  background: #ffffff;
+}
+
+.social-form-actions .btn,
+.social-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.social-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.social-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.social-view-section {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #efd9c5;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.social-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.social-view-item {
+  min-width: 0;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff8f1;
+}
+
+.social-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.social-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #7d6958;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.social-view-value {
+  color: var(--social-title);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .social-page {
+    padding: 20px;
+  }
+
+  .social-actions {
+    width: 100%;
+  }
+
+  .social-actions .btn,
+  .social-actions button {
+    flex: 1 1 160px;
+    justify-content: center;
+  }
+
+  .social-grid,
+  .social-view-grid,
+  .social-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .social-modal-header,
+  .social-form-body,
+  .social-form-actions {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .social-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .social-form-actions .btn,
+  .social-form-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* --- Especialidade: tecnico --- */
+.tecnico-page {
+  --tecnico-accent: #5d789f;
+  --tecnico-title: #1a2f44;
+  --tecnico-band: #bfd2ef;
+  --tecnico-soft: #eaf1f9;
+  --tecnico-border: #d1e2f2;
+  padding: 34px;
+  background:
+    radial-gradient(circle at top right, rgba(93, 120, 159, 0.1), transparent 28%),
+    linear-gradient(180deg, #f3f7fc, #edf2f7);
+}
+
+body[data-page="cadh-tecnico"] .container {
+  width: min(var(--app-shell-max), calc(100vw - 32px));
+  max-width: var(--app-shell-max);
+  margin: 20px auto;
+  padding: 0;
+}
+
+.tecnico-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tecnico-title {
+  margin: 14px 0 0;
+  color: var(--tecnico-title);
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+.tecnico-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tecnico-page .btn,
+.tecnico-page button,
+.tecnico-modal .btn,
+.tecnico-modal button {
+  min-height: 46px;
+  padding: 11px 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+/* ── shell e estrutura ── */
+body[data-page="cadh-tecnico"] {
+  overflow-x: hidden;
+  --clinical-table-min-width: 0;
+}
+
+body[data-page="cadh-tecnico"] .tecnico-page {
+  overflow-x: visible;
+}
+
+.tecnico-table-shell {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden !important;
+  scrollbar-width: none;
+  border: 1px solid var(--tecnico-border);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 18px 30px rgba(15, 37, 65, 0.06);
+}
+
+.tecnico-table-shell::-webkit-scrollbar {
+  display: none;
+}
+
+.tecnico-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0 !important;
+  table-layout: fixed;
+  border: 0;
+}
+
+/* colunas em % — igual ao app.css para cardiologia */
+.tecnico-col-date    { width: 8% !important; }
+.tecnico-col-patient { width: 13% !important; }
+.tecnico-col-consult { width: 10% !important; }
+.tecnico-col-peso    { width: auto !important; }
+.tecnico-col-altura  { width: auto !important; }
+.tecnico-col-imc     { width: auto !important; }
+.tecnico-col-ca      { width: auto !important; }
+.tecnico-col-intern  { width: auto !important; }
+.tecnico-col-actions { width: 210px !important; }
+
+/* padding, font e line-height idênticos ao app.css */
+body[data-page="cadh-tecnico"] .tecnico-table th,
+body[data-page="cadh-tecnico"] .tecnico-table td {
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: auto;
+  padding: 12px 9px !important;
+  font-size: 0.92rem !important;
+  line-height: 1.34 !important;
+  vertical-align: middle;
+  border-color: #e7eef3;
+  color: var(--tecnico-title);
+}
+
+.tecnico-table tbody tr {
+  background: #fff;
+}
+
+/* cabeçalhos de grupo */
+.tecnico-table-group th {
+  border-top: 0;
+  color: var(--tecnico-title);
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tecnico-table-group .is-transition {
+  background: var(--tecnico-band);
+  color: #102a3c;
+  text-align: left;
+}
+
+.tecnico-table-group .is-specialty,
+.tecnico-table-fields th {
+  background: var(--tecnico-soft);
+  color: var(--tecnico-title);
+}
+
+.tecnico-table-group .is-actions,
+.tecnico-table-fields .is-actions-subhead {
+  background: #fbfcfd;
+  color: #405163;
+  border-left: 1px solid var(--tecnico-border);
+}
+
+.tecnico-table-fields th {
+  font-weight: 900;
+  text-align: left;
+}
+
+.tecnico-table-fields .is-actions-subhead {
+  text-align: center;
+}
+
+.tecnico-table td:nth-child(1) { white-space: nowrap; }
+
+.tecnico-table td:nth-child(2) {
+  font-weight: 800;
+  color: #0e2435;
+}
+
+.tecnico-table th:last-child,
+.tecnico-table td:last-child {
+  width: 142px !important;
+  border-left: 1px solid var(--tecnico-border);
+  text-align: center;
+}
+
+.tecnico-table td:last-child {
+  padding-inline: 8px !important;
+  background: #fbfcfd;
+}
+
+/* botões de ação — idênticos ao app.css */
+body[data-page="cadh-tecnico"] .tecnico-table .table-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+  width: 100%;
+  min-height: 34px;
+  margin: 0 auto;
+}
+
+body[data-page="cadh-tecnico"] .tecnico-table .icon-btn {
+  inline-size: 34px !important;
+  block-size: 34px !important;
+  min-inline-size: 34px !important;
+  min-block-size: 34px !important;
+  min-height: 34px !important;
+  padding: 0 !important;
+  flex: 0 0 34px;
+  line-height: 1 !important;
+}
+
+/* estado vazio */
+body[data-page="cadh-tecnico"] .tecnico-empty {
+  min-height: 120px !important;
+  font-size: 1rem;
+}
+
+.tecnico-empty {
+  min-height: 170px;
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  padding: 32px;
+  color: #61798a;
+  text-align: center;
+}
+
+.tecnico-empty p {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Modal */
+.tecnico-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: start center;
+  overflow-y: auto;
+  padding: 12px 8px 28px;
+  background: rgba(9, 17, 25, 0.62);
+}
+
+.tecnico-modal-overlay[hidden] {
+  display: none;
+}
+
+.tecnico-modal {
+  width: min(980px, calc(100vw - 28px));
+  max-height: calc(100vh - 24px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid rgba(93, 120, 159, 0.22);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 26px 70px rgba(15, 37, 65, 0.24);
+}
+
+.tecnico-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  border-bottom: 1px solid #e6eef4;
+  background: linear-gradient(180deg, #f4f8fd, #ffffff);
+}
+
+.tecnico-modal-title {
+  margin: 0;
+  color: var(--tecnico-title);
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.tecnico-close {
+  --clinical-close-border: #d1e2f2;
+  --clinical-close-color: var(--tecnico-title);
+  --clinical-close-hover-bg: #eef4fb;
+  --clinical-close-hover-color: var(--tecnico-accent);
+}
+
+.tecnico-form-body {
+  overflow-y: auto;
+  padding: 28px 32px 30px;
+  background: #fbfdfe;
+}
+
+.tecnico-form-section {
+  margin-bottom: 20px;
+}
+
+.tecnico-form-section[hidden],
+.tecnico-event-detail[hidden] {
+  display: none;
+}
+
+.tecnico-section-title {
+  margin: 0 0 14px;
+  color: var(--tecnico-title);
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tecnico-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tecnico-grid .field,
+.tecnico-grid .field-full {
+  min-width: 0;
+}
+
+.tecnico-grid .field {
+  display: grid;
+  grid-template-rows: minmax(48px, auto) auto;
+  align-content: start;
+  gap: 8px;
+}
+
+.tecnico-grid .field-full {
+  grid-column: 1 / -1;
+}
+
+.tecnico-grid .field label,
+.tecnico-grid .field-full label {
+  display: block;
+  color: #33556b;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.tecnico-grid .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 48px;
+}
+
+.tecnico-modal input,
+.tecnico-modal select,
+.tecnico-modal textarea {
+  min-height: 56px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.tecnico-modal textarea {
+  min-height: 118px;
+}
+
+.tecnico-field-guidance {
+  margin: 6px 0 0;
+  color: #64798a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.tecnico-imc-display {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 16px;
+  border: 1px solid #c9dff0;
+  border-radius: 8px;
+  background: #eaf1f9;
+  color: var(--tecnico-title);
+  font-size: 1.18rem;
+  font-weight: 900;
+}
+
+.tecnico-imc-display[data-status="alerta"] {
+  border-color: #f0c95c;
+  background: #fff8df;
+  color: #563b08;
+}
+
+.tecnico-imc-display[data-status="critico"] {
+  border-color: #f87171;
+  background: #fff1f2;
+  color: #9f1239;
+}
+
+.tecnico-range-hint {
+  margin-top: 12px;
+  padding: 14px 18px;
+  border: 2px solid #f0c95c;
+  border-left: 8px solid #b48716;
+  border-radius: 12px;
+  background: #fff8df;
+  color: #563b08;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.tecnico-age-guidance {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  color: #536b7a;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.tecnico-patient-summary {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #bfd2ef;
+  border-radius: 12px;
+  background: #eaf1f9;
+}
+
+.tecnico-patient-summary[hidden] {
+  display: none;
+}
+
+.tecnico-patient-summary span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  color: #456f87;
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tecnico-patient-summary strong {
+  overflow: hidden;
+  color: var(--tecnico-title);
+  font-size: 1.08rem;
+  letter-spacing: 0;
+  text-overflow: ellipsis;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.tecnico-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 22px;
+  border-top: 1px solid #e6eef4;
+  background: #fff;
+}
+
+.tecnico-form-actions .btn,
+.tecnico-form-actions button {
+  min-width: 150px;
+  justify-content: center;
+}
+
+.tecnico-save-icon {
+  inline-size: 18px;
+  block-size: 18px;
+  margin-right: 8px;
+  fill: currentColor;
+  vertical-align: -3px;
+}
+
+/* View modal */
+.tecnico-view-content {
+  display: grid;
+  gap: 16px;
+}
+
+.tecnico-view-section {
+  padding: 14px;
+  border: 1px solid #d1e2f2;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.tecnico-view-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tecnico-view-item {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f4f8fc;
+}
+
+.tecnico-view-item.is-wide {
+  grid-column: 1 / -1;
+}
+
+.tecnico-view-label {
+  display: block;
+  margin-bottom: 5px;
+  color: #64798a;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tecnico-view-value {
+  color: var(--tecnico-title);
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 760px) {
+  .tecnico-page {
+    padding: 20px;
+  }
+
+  .tecnico-actions {
+    width: 100%;
+  }
+
+  .tecnico-actions .btn,
+  .tecnico-actions button {
+    flex: 1 1 180px;
+  }
+
+  .tecnico-grid,
+  .tecnico-view-grid,
+  .tecnico-patient-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .tecnico-modal-header,
+  .tecnico-form-body,
+  .tecnico-form-actions {
+    padding-inline: 16px;
+  }
+
+  .tecnico-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .tecnico-form-actions .btn,
+  .tecnico-form-actions button {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Padronização Visual Compartilhada — Especialidades CADH
+   ========================================================================== */
+:is(
+  .cardiologia-page,
+  .endocrino-page,
+  .enfermagem-page,
+  .farmacia-page,
+  .fisioterapia-page,
+  .nutricao-page,
+  .oftalmo-page,
+  .psicologia-page,
+  .social-page,
+  .tecnico-page
+) {
+  padding: 28px;
+  border-radius: var(--siselo-radius-lg, 12px);
+}
+
+:is(
+  .cardiologia-title,
+  .endocrino-title,
+  .enfermagem-title,
+  .farmacia-title,
+  .fisioterapia-title,
+  .nutricao-title,
+  .oftalmo-title,
+  .psicologia-title,
+  .social-title,
+  .tecnico-title
+) {
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+  :is(
+    .cardiologia-page,
+    .endocrino-page,
+    .enfermagem-page,
+    .farmacia-page,
+    .fisioterapia-page,
+    .nutricao-page,
+    .oftalmo-page,
+    .psicologia-page,
+    .social-page,
+    .tecnico-page
+  ) {
+    padding: 16px;
+  }
+
+  :is(
+    .cardiologia-title,
+    .endocrino-title,
+    .enfermagem-title,
+    .farmacia-title,
+    .fisioterapia-title,
+    .nutricao-title,
+    .oftalmo-title,
+    .psicologia-title,
+    .social-title,
+    .tecnico-title
+  ) {
+    font-size: 1.45rem;
+  }
+}

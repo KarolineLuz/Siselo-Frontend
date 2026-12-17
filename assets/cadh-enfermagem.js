@@ -46,7 +46,7 @@ async function setupEnfermagemPage() {
     container: "enfermagem_patient_search",
     rows: enfermagemState.patients,
     currentValue: enfermagemState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (enfermagemState.activePatientId) {
         const scopedPatient = getActiveEnfermagemPatient();
@@ -210,7 +210,7 @@ function applyEnfermagemPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -547,7 +547,7 @@ function saveEnfermagemRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("enfermagem-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("enfermagem-alert", "Selecione o usuário.", "error");
     if (enfermagemState.patientPicker) {
       enfermagemState.patientPicker.focus();
     }
@@ -566,7 +566,7 @@ function saveEnfermagemRecord() {
   }
 
   if (hasDuplicateInitialEnfermagemConsultation(patientId, payload.record_id || "", consultationNumber)) {
-    SISELO.showAlert("enfermagem-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("enfermagem-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateEnfermagemConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -830,7 +830,7 @@ function renderEnfermagemViewRecord(record) {
 
   return `
     ${renderEnfermagemViewSection("Identificação", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatEnfermagemRace(item.race)],
@@ -912,7 +912,7 @@ function renderEnfermagemTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Enfermagem encontrado para este paciente."
+      ? "Nenhum registro de Enfermagem encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Enfermagem.";
     tbody.innerHTML = `
       <tr>

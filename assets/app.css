@@ -1,10 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('./tokens.css');
 
 :root {
   --bg: #eef2f4;
   --card: #fcfdfd;
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #475569;
   --border: #e5e7eb;
   --primary: #0f766e;
   --primary-dark: #0b5c56;
@@ -4590,7 +4591,7 @@ html.is-embedded .site-endbar {
   body[data-page^="cadh-"] main table tbody td[data-label]::before {
     content: attr(data-label);
     color: var(--muted);
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.06em;
     line-height: 1.35;
@@ -4792,7 +4793,7 @@ body[data-page="home"] .home-pillar-icon svg {
 
 :is(body[data-page="home"], body[data-page="cadh"]) .home-sidebar-brand-copy small {
   color: #83afd2;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -4807,7 +4808,7 @@ body[data-page="home"] .home-pillar-icon svg {
 :is(body[data-page="home"], body[data-page="cadh"]) .home-sidebar-label {
   margin: 0 8px 12px;
   color: #5e91ba;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -4897,7 +4898,7 @@ body[data-page="home"] .home-pillar-icon svg {
 
 :is(body[data-page="home"], body[data-page="cadh"]) .home-sidebar-nav-copy small {
   color: #78a1c1;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -4999,13 +5000,13 @@ body[data-page="home"] .home-pillar-icon svg {
 }
 
 :is(body[data-page="home"], body[data-page="cadh"]) .home-sidebar-user-copy strong {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #fff;
 }
 
 :is(body[data-page="home"], body[data-page="cadh"]) .home-sidebar-user-copy small {
   color: #78a1c1;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 
 :is(body[data-page="home"], body[data-page="cadh"]) .home-sidebar-footer .topbar-logout {
@@ -5070,7 +5071,7 @@ body[data-page="home"] .home-page-header > div:first-child {
 
 body[data-page="home"] .home-page-header > div:first-child span {
   color: #4b5d70;
-  font-size: 0.58rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -5093,7 +5094,7 @@ body[data-page="home"] .home-page-header > div:first-child strong {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -5292,7 +5293,7 @@ body[data-page="home"] .home-hero-eyebrow {
   gap: 8px;
   margin: 0 0 12px;
   color: #83b9e5;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -5492,7 +5493,7 @@ body[data-page="home"] .home-environment-tag {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.68);
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -5535,7 +5536,7 @@ body[data-page="home"] .home-environment-action {
   margin-top: auto;
   padding-top: 16px;
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -5583,13 +5584,13 @@ body[data-page="home"] .home-pillar-icon svg {
 
 body[data-page="home"] .home-pillar-card strong {
   color: #142033;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="home"] .home-pillar-card p {
   margin: 6px 0 0;
   color: #5d7390;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -5783,7 +5784,7 @@ body[data-page="home"] .home-pillar-attention {
   }
 
   body[data-page="home"] .home-metric-card > span:last-child {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
 
   body[data-page="home"] .home-environment-card {
@@ -6049,7 +6050,7 @@ body[data-page="cadh"] .cadh-breadcrumb-heading {
 body[data-page="cadh"] .cadh-breadcrumb-heading p {
   margin: 0;
   color: #60758b;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -6277,7 +6278,7 @@ body[data-page="cadh"] .cadh-patient-card-header {
 }
 
 body[data-page="cadh"] .cadh-patient-card-kicker {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
@@ -6309,7 +6310,7 @@ body[data-page="cadh"] .cadh-patient-pill {
 }
 
 body[data-page="cadh"] .cadh-patient-pill-label {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
@@ -6676,7 +6677,7 @@ body[data-page="cadh"] .cadh-breadcrumb-heading p {
   align-items: center;
   gap: 8px;
   color: #60758b;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
 }
 
@@ -7151,7 +7152,7 @@ body[data-page="cadh"] .cadh-transition-cta svg {
 body[data-page="cadh"] .cadh-selected-patient-header span:not(.cadh-selected-patient-icon) {
   display: block;
   color: rgba(255, 255, 255, 0.78);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.1;
@@ -7282,7 +7283,7 @@ body[data-page="cadh"] .cadh-transition-cta strong {
 body[data-page="cadh"] .cadh-transition-cta small {
   margin-top: 2px;
   color: rgba(255, 255, 255, 0.72);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -7427,7 +7428,7 @@ body[data-page="cadh"] .cadh-form-section > header {
   border-bottom: 1px solid #c9d6e2;
   background: #eaf0f4;
   color: #526983;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.05em;
   line-height: 1.2;
@@ -7759,7 +7760,7 @@ body[data-page="cadh"] .cadh-transition-field {
 
 body[data-page="cadh"] .cadh-transition-field span {
   color: #526983;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -8150,7 +8151,7 @@ body[data-page="ubs"] .home-sidebar-brand-copy strong {
 
 body[data-page="ubs"] .home-sidebar-brand-copy small {
   color: #83afd2;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -8165,7 +8166,7 @@ body[data-page="ubs"] .home-sidebar-nav {
 body[data-page="ubs"] .home-sidebar-label {
   margin: 0 8px 12px;
   color: #5e91ba;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -8260,7 +8261,7 @@ body[data-page="ubs"] .home-sidebar-nav-copy strong {
 body[data-page="ubs"] .home-sidebar-nav-copy small,
 body[data-page="ubs"] .home-sidebar .menu a.is-active small {
   color: #b6cde0;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -8355,13 +8356,13 @@ body[data-page="ubs"] .home-sidebar-user-copy {
 }
 
 body[data-page="ubs"] .home-sidebar-user-copy strong {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #fff;
 }
 
 body[data-page="ubs"] .home-sidebar-user-copy small {
   color: #78a1c1;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs"] .home-sidebar-footer .topbar-logout {
@@ -8511,7 +8512,7 @@ body[data-page="ubs"] .home-sidebar-toggle svg {
   gap: 8px;
   margin: 0;
   color: #63768d;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -8663,7 +8664,7 @@ body[data-page="ubs"] .ubs-module-metrics div:nth-child(3) dt {
 body[data-page="ubs"] .ubs-module-metrics dd {
   margin: 0;
   color: #526983;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs"] .ubs-workspace {
@@ -8907,7 +8908,7 @@ body[data-page="ubs"] .ubs-followup-form label {
 body[data-page="ubs"] .ubs-filter-panel span,
 body[data-page="ubs"] .ubs-followup-form label span {
   color: #526983;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -8941,7 +8942,7 @@ body[data-page="ubs"] .ubs-table tr:last-child td {
 body[data-page="ubs"] .ubs-table th {
   background: #eaf0f4;
   color: #526983;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -8971,7 +8972,7 @@ body[data-page="ubs"] .ubs-table td small {
   margin-top: 4px;
   color: #526983;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs"] .ubs-table th:nth-child(1),
@@ -9005,7 +9006,7 @@ body[data-page="ubs"] .ubs-chip {
   border-radius: 999px;
   background: #eef2f6;
   color: #526983;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -9085,7 +9086,7 @@ body[data-page="ubs"] .ubs-followup-card {
 body[data-page="ubs"] .ubs-followup-card time {
   color: #436388;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs"] .ubs-followup-card strong,
@@ -9493,7 +9494,7 @@ body[data-page="home"] .home-operational-status {
   border-radius: 999px;
   background: #ecfff3;
   color: #087b3d;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -9632,7 +9633,7 @@ body[data-page="home"] .home-environment-icon {
 
 body[data-page="home"] .home-environment-tag {
   padding: 6px 14px;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="home"] .home-environment-copy {
@@ -9804,7 +9805,7 @@ body[data-page="care-plans-form"] .home-sidebar-brand-copy strong {
 
 body[data-page="care-plans-form"] .home-sidebar-brand-copy small {
   color: #83afd2;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -9819,7 +9820,7 @@ body[data-page="care-plans-form"] .home-sidebar-nav {
 body[data-page="care-plans-form"] .home-sidebar-label {
   margin: 0 8px 12px;
   color: #5e91ba;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -9905,7 +9906,7 @@ body[data-page="care-plans-form"] .home-sidebar-nav-copy strong {
 
 body[data-page="care-plans-form"] .home-sidebar-nav-copy small {
   color: #78a1c1;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
 }
 
@@ -9982,13 +9983,13 @@ body[data-page="care-plans-form"] .home-sidebar-user-icon svg {
 }
 
 body[data-page="care-plans-form"] .home-sidebar-user-copy strong {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: #fff;
 }
 
 body[data-page="care-plans-form"] .home-sidebar-user-copy small {
   color: #78a1c1;
-  font-size: 0.6rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="care-plans-form"] .home-sidebar-footer .topbar-logout {
@@ -10060,7 +10061,7 @@ body[data-page="care-plans-form"] .care-plan-page-header {
 body[data-page="care-plans-form"] .care-plan-page-header p {
   margin: 0;
   color: #334155;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -10137,7 +10138,7 @@ body[data-page="care-plans-form"] .care-plan-title-copy {
 body[data-page="care-plans-form"] .care-plan-title-copy p {
   margin: 0;
   color: var(--care-plan-blue);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -10199,7 +10200,7 @@ body[data-page="care-plans-form"] .care-plan-section > header {
   border-bottom: 1px solid var(--care-plan-border);
   background: #245a86;
   color: #fff;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.07em;
   text-align: center;
@@ -10241,7 +10242,7 @@ body[data-page="care-plans-form"] .care-plan-static-field span,
 body[data-page="care-plans-form"] .care-plan-section label span,
 body[data-page="care-plans-form"] .care-plan-matrix-head {
   color: var(--care-plan-muted);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -10505,7 +10506,7 @@ body[data-page="care-plans-form"] .date-picker-popover {
   }
 
   :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="care-plans-form"]) .home-sidebar-nav-copy small {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     line-height: 1.2;
   }
 
@@ -10650,7 +10651,7 @@ body[data-page="care-plans-form"] .care-plan-matrix-head {
 
   :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="care-plans-form"]) .home-sidebar-brand-copy small {
     color: #83afd2;
-    font-size: 0.56rem;
+    font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -10659,7 +10660,7 @@ body[data-page="care-plans-form"] .care-plan-matrix-head {
   :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="care-plans-form"]) .home-sidebar-label {
     margin: 0 8px 12px;
     color: #5e91ba;
-    font-size: 0.64rem;
+    font-size: 0.75rem;
     font-weight: 900;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -10849,7 +10850,7 @@ body[data-page="cadh-specialty-form"] .home-sidebar-brand-copy strong {
 
 body[data-page="cadh-specialty-form"] .home-sidebar-brand-copy small {
   color: #83afd2;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -10864,7 +10865,7 @@ body[data-page="cadh-specialty-form"] .home-sidebar-nav {
 body[data-page="cadh-specialty-form"] .home-sidebar-label {
   margin: 0 8px 12px;
   color: #5e91ba;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -10948,7 +10949,7 @@ body[data-page="cadh-specialty-form"] .home-sidebar-nav-copy strong {
 
 body[data-page="cadh-specialty-form"] .home-sidebar-nav-copy small {
   color: #78a1c1;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -11051,7 +11052,7 @@ body[data-page="cadh-specialty-form"] .home-sidebar-user-copy strong {
 
 body[data-page="cadh-specialty-form"] .home-sidebar-user-copy small {
   color: #83afd2;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh-specialty-form"] .home-sidebar-footer .topbar-logout {
@@ -11288,7 +11289,7 @@ body[data-page="cadh-specialty-form"] .clinical-specialty-records {
 
 body[data-page="cadh-specialty-form"] .clinical-specialty-records > header small {
   color: #60758b;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0;
   text-transform: none;
@@ -11319,7 +11320,7 @@ body[data-page="cadh-specialty-form"] .clinical-specialty-records-table td {
 
 body[data-page="cadh-specialty-form"] .clinical-specialty-records-table th {
   color: #526b86;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -11439,7 +11440,7 @@ body[data-page="cadh-specialty-form"] .clinical-specialty-record-actions .icon-b
   padding: 10px 14px;
   background: #e9eef3;
   color: #526b86;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -11460,7 +11461,7 @@ body[data-page="cadh-specialty-form"] .clinical-specialty-record-actions .icon-b
 .clinical-record-view-section dt {
   margin: 0 0 4px;
   color: #526b86;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -11487,7 +11488,7 @@ body[data-page="cadh-specialty-form"] .clinical-specialty-section > header {
   border-radius: 12px 12px 0 0;
   background: #e9eef3;
   color: #526b86;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-align: center;
@@ -11519,7 +11520,7 @@ body[data-page="cadh-specialty-form"] .clinical-specialty-field.is-wide {
 
 body[data-page="cadh-specialty-form"] .clinical-specialty-field > label {
   color: #526b86;
-  font-size: 0.73rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -11889,7 +11890,7 @@ body.siselo-auto-shell .home-sidebar-brand-copy strong {
 
 body.siselo-auto-shell .home-sidebar-brand-copy small {
   color: #83afd2;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -11904,7 +11905,7 @@ body.siselo-auto-shell .home-sidebar-nav {
 body.siselo-auto-shell .home-sidebar-label {
   margin: 0 8px 12px;
   color: #5e91ba;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -11992,7 +11993,7 @@ body.siselo-auto-shell .home-sidebar-nav-copy strong {
 
 body.siselo-auto-shell .home-sidebar-nav-copy small {
   color: #78a1c1;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -12080,7 +12081,7 @@ body.siselo-auto-shell .home-sidebar-user-copy strong {
 
 body.siselo-auto-shell .home-sidebar-user-copy small {
   color: #83afd2;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 body.siselo-auto-shell .home-sidebar-footer .topbar-logout {
@@ -12139,7 +12140,7 @@ body.siselo-auto-shell .siselo-page-heading {
 
 body.siselo-auto-shell .siselo-page-heading span {
   color: #526b86;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -12167,7 +12168,7 @@ body.siselo-auto-shell .home-current-date {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -12639,7 +12640,7 @@ body.siselo-auto-shell.home-sidebar-is-collapsed .home-sidebar-footer .topbar-se
 }
 
 .siselo-ui-ready :where(.ui-table th) {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -13221,7 +13222,7 @@ body[data-page="cadh"] .cadh-breadcrumb-heading p {
   align-items: center;
   gap: 8px;
   color: #63768d;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.12em;
 }
@@ -13252,7 +13253,7 @@ body[data-page="cadh"] .home-operational-status {
   border-radius: 999px;
   background: #ecfff3;
   color: #087b3d;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -13568,7 +13569,7 @@ body[data-page="ubs"] .cadh-breadcrumb-heading p {
   align-items: center;
   gap: 8px;
   color: #60758b;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.12em;
 }
@@ -13998,7 +13999,7 @@ body[data-page="patients-form"] .patient-form-heading-copy {
 
 body[data-page="patients-form"] .patient-form-heading-copy span {
   color: var(--patient-blue);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -14048,7 +14049,7 @@ body[data-page="patients-form"] .patient-form-panel .transition-panel-header {
 body[data-page="patients-form"] .patient-form-panel .transition-panel-title {
   margin: 0;
   color: #536b86;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-align: center;
@@ -14070,7 +14071,7 @@ body[data-page="patients-form"] .field {
 
 body[data-page="patients-form"] .field label {
   color: #536b86;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.25;
@@ -16182,7 +16183,7 @@ body[data-page="care-plans-list"] .care-plans-table th {
   border: 0 !important;
   background: #eaf4f1 !important;
   color: #17435c !important;
-  font-size: 0.74rem !important;
+  font-size: 0.75rem !important;
   font-weight: 900 !important;
   letter-spacing: 0.08em !important;
   text-align: left !important;
@@ -16881,7 +16882,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-flow-header p {
   color: #087f6a;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -16936,7 +16937,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   padding: 2px 6px;
   border-radius: 999px;
   background: #e8f0f8;
-  font-size: 10px;
+  font-size: 0.75rem;
   text-align: center;
 }
 
@@ -16968,7 +16969,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   display: grid;
   gap: 6px;
   color: #40566e;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 750;
 }
 
@@ -17038,7 +17039,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 .cadh-kanban-card > span,
 .cadh-kanban-card small {
   color: #66798e;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-risk-chip {
@@ -17047,7 +17048,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   width: fit-content;
   padding: 4px 8px;
   border-radius: 999px;
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -17101,7 +17102,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   height: 16px;
   border: 1.5px solid currentColor;
   border-radius: 50%;
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1;
 }
 
@@ -17170,7 +17171,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-referral-modal > header span {
   color: #087b68;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -17236,7 +17237,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 .cadh-referral-detail-grid dt {
   margin: 0 0 6px;
   color: #587089;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: .025em;
   text-transform: uppercase;
@@ -17275,7 +17276,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-flow-action-form header span {
   color: #52708d;
-  font-size: 10px;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
@@ -17293,7 +17294,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-kanban-toolbar > div span,
 .cadh-finalized-heading > div span {
-  font-size: 11px;
+  font-size: 0.75rem;
   color: #6d7f91;
 }
 
@@ -17322,7 +17323,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   border-bottom: 1px solid #d4dee8;
   background: #fff;
   color: #183b5d;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-kanban-column > header span {
@@ -17370,7 +17371,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   width: 100%;
   min-height: 34px;
   padding: 7px 8px;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-kanban-outcome {
@@ -17382,20 +17383,20 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-kanban-outcome strong {
   color: #244966;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-kanban-outcome span,
 .cadh-kanban-outcome time {
   color: #687d91;
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
 .cadh-kanban-empty {
   margin: auto;
   color: #8998a8;
-  font-size: 11px;
+  font-size: 0.75rem;
   text-align: center;
 }
 
@@ -17439,7 +17440,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-outcome-modal > header span {
   color: #087b68;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 850;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -17488,7 +17489,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 .cadh-outcome-appointment span,
 .cadh-outcome-modal form label > span {
   color: #587089;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -17530,7 +17531,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   border-radius: 8px;
   background: #edf6fb;
   color: #4d667d;
-  font-size: 11px;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -17556,7 +17557,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-sharing-layout aside p {
   color: #61758a;
-  font-size: 11px;
+  font-size: 0.75rem;
   line-height: 1.5;
 }
 
@@ -17567,7 +17568,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-sharing-detail-header span {
   color: #12836e;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -17588,7 +17589,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   border-radius: 8px;
   background: #eef5fb;
   color: #50667d;
-  font-size: 11px;
+  font-size: 0.75rem;
   text-align: center;
 }
 
@@ -17611,7 +17612,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   grid-column: 1 / -1;
   margin: 0;
   color: #60758a;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-finalized-list article {
@@ -17627,7 +17628,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 
 .cadh-finalized-list time {
   color: #6c7f92;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-flow-empty,
@@ -17645,7 +17646,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
 .cadh-flow-error p,
 .cadh-flow-context p {
   margin: 5px 0 0;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .cadh-flow-error {
@@ -17742,7 +17743,7 @@ body[data-page="cadh-specialty-form"].home-sidebar-is-collapsed .home-sidebar-fo
   padding: 4px 8px;
   border-radius: 6px;
   color: #a9c1d7;
-  font-size: 10px;
+  font-size: 0.75rem;
   line-height: 1.2;
   text-decoration: none;
 }
@@ -17788,7 +17789,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 .clinical-home-heading p,
 .clinical-home-section-label {
   color: #07589e;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .18em;
 }
@@ -17862,7 +17863,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 
 .clinical-home-metrics small {
   color: #5d7186;
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 .clinical-home-grid {
@@ -17901,7 +17902,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 
 .clinical-home-panel > header span {
   color: #75889c;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .clinical-home-panel > header > span.red {
@@ -17933,12 +17934,12 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 
 .clinical-home-list > a strong {
   color: #263a4e;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .clinical-home-list > a span {
   color: #718399;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .clinical-home-list > a i {
@@ -17960,11 +17961,11 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 
 .clinical-home-empty strong {
   color: #25394e;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .clinical-home-empty small {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 @media (max-width: 900px) {
@@ -17991,7 +17992,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 
 .ubs-patient-list-heading span {
   color: #07589e;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
 }
@@ -18016,7 +18017,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
   display: grid;
   gap: 5px;
   color: #435a72;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -18031,12 +18032,12 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 .ubs-patient-data-table thead th {
   background: #07589e;
   color: #fff;
-  font-size: 9px;
+  font-size: 0.75rem;
   text-transform: uppercase;
 }
 
 .ubs-patient-data-table td {
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 .cadh-patient-option-status {
   width: fit-content;
@@ -18045,7 +18046,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
   border-radius: 999px;
   background: #d9f9e6;
   color: #11804e;
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -18086,7 +18087,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-brand-copy small {
-  font-size: 7px !important;
+  font-size: 0.75rem !important;
   letter-spacing: .18em !important;
 }
 
@@ -18102,7 +18103,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-label {
   margin: 0 8px 10px !important;
-  font-size: 8px !important;
+  font-size: 0.75rem !important;
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar .menu {
@@ -18131,7 +18132,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-nav-copy small {
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
   line-height: 1.2 !important;
 }
 
@@ -18151,7 +18152,7 @@ body.home-sidebar-is-collapsed .siselo-module-subnav {
   gap: 7px !important;
   min-height: 27px !important;
   padding: 4px 6px !important;
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
   line-height: 1.15 !important;
 }
 
@@ -18173,7 +18174,7 @@ body[data-page="cadh"] .cadh-sidebar .topbar-actions.home-sidebar-footer,
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-footer .topbar-settings {
   min-height: 28px !important;
   padding: 3px 7px !important;
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-footer .topbar-account {
@@ -18187,11 +18188,11 @@ body[data-page="cadh"] .cadh-sidebar .topbar-actions.home-sidebar-footer,
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-user-copy strong {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-user-copy small {
-  font-size: 7px !important;
+  font-size: 0.75rem !important;
 }
 
 :is(body[data-page="home"], body[data-page="cadh"], body[data-page="ubs"], body[data-page="ubs-patient"]) .home-sidebar-toggle {
@@ -18280,7 +18281,7 @@ body[data-page="cadh"] .cadh-module-hero-copy {
 
 body[data-page="cadh"] .cadh-module-hero-copy p,
 body[data-page="ubs"] .ubs-module-hero-copy p {
-  font-size: 8px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-module-hero-copy h2,
@@ -18308,19 +18309,19 @@ body[data-page="cadh"] .cadh-patient-search {
 }
 
 body[data-page="cadh"] .cadh-patient-search .cadh-block-title {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-patient-search label {
   margin: 1px 0 0 !important;
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-patient-search input {
   height: 34px !important;
   padding: 6px 10px 6px 34px !important;
   border-radius: 7px !important;
-  font-size: 11px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-search-button {
@@ -18344,11 +18345,11 @@ body[data-page="cadh"] .cadh-patient-option {
 }
 
 body[data-page="cadh"] .cadh-patient-option-name {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-patient-option-meta {
-  font-size: 8px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-patient-option-status {
@@ -18378,7 +18379,7 @@ body[data-page="cadh"] .cadh-tab-link {
   justify-content: center;
   gap: 6px !important;
   padding: 0 9px !important;
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
   white-space: nowrap;
 }
 
@@ -18408,7 +18409,7 @@ body[data-page="cadh"] .cadh-empty-state strong {
 }
 
 body[data-page="cadh"] .cadh-empty-state p {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] > * .cadh-specialties-section {
@@ -18432,7 +18433,7 @@ body[data-page="cadh"] .cadh-guidance-alert {
   min-height: 34px;
   margin: 0 0 10px;
   padding: 9px 10px;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"] .cadh-specialty-grid-inline {
@@ -18462,7 +18463,7 @@ body[data-page="cadh"] .cadh-specialty-grid-inline .cadh-specialty-icon svg {
 }
 
 body[data-page="cadh"] .cadh-specialty-grid-inline .cadh-specialty-card span:last-child {
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] .cadh-specialty-label {
@@ -18475,7 +18476,7 @@ body[data-page="cadh"] .cadh-specialty-label {
 body[data-page="cadh"] .cadh-specialty-label strong {
   overflow: hidden;
   color: #10243b;
-  font-size: 8px;
+  font-size: 0.75rem;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -18499,7 +18500,7 @@ body[data-page="cadh"] .cadh-specialty-actions :is(a, button) {
   border-radius: 4px;
   background: #eaf0f5;
   color: #07589e;
-  font-size: 7px;
+  font-size: 0.75rem;
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
@@ -18540,7 +18541,7 @@ body[data-page="cadh"] .cadh-specialty-schedule-fields label {
 
 body[data-page="cadh"] .cadh-specialty-schedule-fields label > span {
   color: #62778c;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -18639,7 +18640,7 @@ body[data-page="cadh"] .cadh-specialty-schedule-form > footer {
 
 body[data-page="cadh"] .cadh-specialty-schedule-form > footer .btn {
   min-height: 36px;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"] .cadh-selected-patient-chip {
@@ -18647,7 +18648,7 @@ body[data-page="cadh"] .cadh-selected-patient-chip {
   border-radius: 999px;
   background: #07589e;
   color: #fff;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -18668,7 +18669,7 @@ body[data-page="cadh"] .cadh-flow-tabs {
 body[data-page="cadh"] .cadh-flow-tabs button {
   min-height: 38px;
   padding: 7px 12px;
-  font-size: 9px;
+  font-size: 0.75rem;
   white-space: nowrap;
 }
 
@@ -18676,15 +18677,18 @@ body[data-page="cadh"] .cadh-flow-panel {
   padding: 12px 14px;
 }
 
-/* UBS patient list: full-width, faithful to the reference table. */
+/* UBS patient list, next contacts and sharing: full-width without unused search sidebar. */
 body[data-page="ubs"][data-ubs-view="patients"] .ubs-search-column,
+body[data-page="ubs"][data-ubs-view="next"] .ubs-search-column,
 body[data-page="ubs"][data-ubs-view="sharing"] .ubs-search-column,
 body[data-page="ubs"][data-ubs-view="patients"] #ubs-management-title,
+body[data-page="ubs"][data-ubs-view="next"] #ubs-management-title,
 body[data-page="ubs"][data-ubs-view="sharing"] #ubs-management-title {
   display: none !important;
 }
 
 body[data-page="ubs"][data-ubs-view="patients"] .ubs-primary-grid,
+body[data-page="ubs"][data-ubs-view="next"] .ubs-primary-grid,
 body[data-page="ubs"][data-ubs-view="sharing"] .ubs-primary-grid {
   grid-template-columns: minmax(0, 1fr) !important;
 }
@@ -18698,7 +18702,7 @@ body[data-page="ubs"] .ubs-module-metrics dt {
 }
 
 body[data-page="ubs"] .ubs-module-metrics dd {
-  font-size: 7px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="ubs"] .ubs-workspace {
@@ -18713,7 +18717,7 @@ body[data-page="ubs"] .ubs-tabs {
 body[data-page="ubs"] .ubs-tab {
   min-height: 38px !important;
   padding: 7px 13px !important;
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
   white-space: nowrap;
 }
 
@@ -18749,7 +18753,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 }
 
 .ubs-patient-list-heading span {
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-list-heading strong {
@@ -18759,7 +18763,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 .ubs-patient-list-heading .btn {
   min-height: 28px;
   padding: 5px 10px;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-list-filter-card {
@@ -18792,12 +18796,12 @@ body[data-page="ubs"] .ubs-tab-panel {
 }
 
 .ubs-patient-list-filter-card header strong {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-list-filter-card header small {
   color: #6b7f94;
-  font-size: 7px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-list-filters {
@@ -18809,7 +18813,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 }
 
 .ubs-patient-list-filters label {
-  font-size: 7px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-list-filters input,
@@ -18820,7 +18824,7 @@ body[data-page="ubs"] .ubs-tab-panel {
   border: 1px solid #c4d2df;
   border-radius: 6px;
   background: #fff;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-table-shell {
@@ -18844,14 +18848,14 @@ body[data-page="ubs"] .ubs-tab-panel {
   z-index: 1;
   height: 31px;
   padding: 7px 9px;
-  font-size: 7px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-data-table td {
   height: 38px;
   padding: 8px 9px;
   border-right: 1px solid #d1dce6;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-data-table tbody tr {
@@ -18863,7 +18867,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 }
 
 .ubs-patient-data-table td strong {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .ubs-patient-table-shell > footer {
@@ -18871,7 +18875,7 @@ body[data-page="ubs"] .ubs-tab-panel {
   justify-content: space-between;
   padding: 7px 9px;
   color: #65798e;
-  font-size: 7px;
+  font-size: 0.75rem;
 }
 
 /* Shared plan area available in both UBS and CADH. */
@@ -18884,7 +18888,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 .ubs-sharing-screen > header span,
 .ubs-sharing-detail > header span {
   color: #078873;
-  font-size: 8px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
 }
@@ -18910,7 +18914,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 }
 
 .ubs-sharing-layout > label > span {
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -18918,12 +18922,12 @@ body[data-page="ubs"] .ubs-tab-panel {
   min-height: 34px;
   border: 1px solid #c5d2df;
   border-radius: 7px;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .ubs-sharing-layout > label small {
   color: #667a8e;
-  font-size: 8px;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
@@ -18943,7 +18947,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 
 .ubs-sharing-detail p {
   color: #687c90;
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 .ubs-sharing-summary {
@@ -18958,7 +18962,7 @@ body[data-page="ubs"] .ubs-tab-panel {
   border-radius: 7px;
   background: #eef5f7;
   color: #587086;
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 
 .ubs-sharing-records {
@@ -18979,7 +18983,7 @@ body[data-page="ubs"] .ubs-tab-panel {
 .ubs-sharing-records article strong,
 .ubs-sharing-records article span,
 .ubs-sharing-records article p {
-  font-size: 8px;
+  font-size: 0.75rem;
 }
 
 .ubs-sharing-records article p {
@@ -19247,7 +19251,7 @@ body[data-page="ubs-patient"] .ubs-patient-subview-heading p,
 body[data-page="ubs-patient"] .ubs-patient-record-header p {
   margin: 0 0 3px;
   color: var(--ubs-patient-teal);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -19369,7 +19373,7 @@ body[data-page="ubs-patient"] .ubs-patient-status {
   align-items: center;
   padding: 4px 9px;
   border-radius: 999px;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -19405,7 +19409,7 @@ body[data-page="ubs-patient"] .ubs-patient-meta-grid > div {
 body[data-page="ubs-patient"] .ubs-patient-meta-grid span,
 body[data-page="ubs-patient"] .ubs-patient-clinical-summary article > span {
   color: #667b91;
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -19497,7 +19501,7 @@ body[data-page="ubs-patient"] .ubs-patient-specialty-count {
   border-radius: 999px;
   background: #e9f0f7;
   color: #3f6689;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -19567,7 +19571,7 @@ body[data-page="ubs-patient"] .ubs-patient-history-content strong {
 body[data-page="ubs-patient"] .ubs-patient-history-content time,
 body[data-page="ubs-patient"] .ubs-patient-history-content small {
   color: #71869a;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs-patient"] .ubs-patient-history-content p {
@@ -19584,7 +19588,7 @@ body[data-page="ubs-patient"] .ubs-patient-record-type {
   border-radius: 999px;
   background: #dff7f2;
   color: #087a6d;
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -19616,7 +19620,7 @@ body[data-page="ubs-patient"] .ubs-patient-empty-state strong {
 
 body[data-page="ubs-patient"] .ubs-patient-empty-state p {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs-patient"] .ubs-patient-referral-section > form {
@@ -19646,7 +19650,7 @@ body[data-page="ubs-patient"] .ubs-patient-referral-person strong {
 
 body[data-page="ubs-patient"] .ubs-patient-referral-person span {
   color: #6b8195;
-  font-size: 0.69rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
@@ -19655,7 +19659,7 @@ body[data-page="ubs-patient"] .ubs-patient-referral-section label {
   display: grid;
   gap: 5px;
   color: #536b82;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -19681,7 +19685,7 @@ body[data-page="ubs-patient"] .ubs-patient-referral-action {
 body[data-page="ubs-patient"] .ubs-patient-referral-action > span {
   min-height: 14px;
   color: #708498;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 800;
   text-align: right;
 }
@@ -19716,7 +19720,7 @@ body[data-page="ubs-patient"] .ubs-patient-specialty-table-header {
   padding: 10px 14px;
   background: var(--ubs-patient-blue);
   color: #fff;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -19747,17 +19751,6 @@ body[data-page="ubs-patient"] .ubs-patient-specialty-row strong {
 body[data-page="ubs-patient"] .ubs-patient-specialty-icon {
   inline-size: 28px;
   block-size: 28px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 8px;
-  background: #dff7f2;
-  color: #08796c;
-  font-weight: 900;
-}
-
-body[data-page="ubs-patient"] .ubs-patient-specialty-icon.is-blue {
-  background: #e1effc;
   color: #236ca8;
 }
 
@@ -19776,7 +19769,7 @@ body[data-page="ubs-patient"] .ubs-patient-specialty-row .btn {
   padding: 6px 10px;
   border-color: #9bbada;
   color: var(--ubs-patient-blue);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -19802,7 +19795,7 @@ body[data-page="ubs-patient"] .ubs-patient-record-description > span {
   width: 100%;
   margin-bottom: 2px;
   color: #526b82;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -19828,7 +19821,7 @@ body[data-page="ubs-patient"] .ubs-patient-record-types label span {
   border-radius: 8px;
   background: #fff;
   color: #30485f;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 850;
 }
 
@@ -19879,7 +19872,7 @@ body[data-page="ubs-patient"] .ubs-patient-record-view form > footer {
 
 body[data-page="ubs-patient"] .ubs-patient-record-view form > footer small {
   color: #6b8094;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs-patient"] .ubs-patient-record-view form > footer > div {
@@ -20130,7 +20123,7 @@ body.siselo-auto-shell .home-sidebar-nav {
 
 body.siselo-auto-shell .home-sidebar-label {
   margin: 0 8px 10px !important;
-  font-size: 8px !important;
+  font-size: 0.75rem !important;
 }
 
 body.siselo-auto-shell .home-sidebar .menu {
@@ -20162,7 +20155,7 @@ body.siselo-auto-shell .home-sidebar-nav-copy strong {
 }
 
 body.siselo-auto-shell .home-sidebar-nav-copy small {
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
   line-height: 1.2 !important;
 }
 
@@ -20183,7 +20176,7 @@ body.siselo-auto-shell .home-sidebar-footer .topbar-settings {
   min-height: 28px !important;
   justify-content: flex-start !important;
   padding: 3px 7px !important;
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body.siselo-auto-shell .home-sidebar-footer .topbar-account {
@@ -20200,11 +20193,11 @@ body.siselo-auto-shell .home-sidebar-user-icon {
 }
 
 body.siselo-auto-shell .home-sidebar-user-copy strong {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body.siselo-auto-shell .home-sidebar-user-copy small {
-  font-size: 7px !important;
+  font-size: 0.75rem !important;
 }
 
 body.siselo-auto-shell .home-sidebar-footer .topbar-logout {
@@ -20501,7 +20494,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-heading p {
   gap: 7px;
   margin: 0;
   color: var(--ubs-patient-teal);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -20554,13 +20547,13 @@ body[data-page="ubs-patient"] .ubs-patient-context .ubs-patient-name-row h2 {
 
 body[data-page="ubs-patient"] .ubs-patient-context .ubs-patient-status {
   padding: 3px 6px;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs-patient"] .ubs-patient-context-cpf {
   display: block;
   color: #70869a;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
 
@@ -20574,7 +20567,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-selected {
   border-radius: 999px;
   background: #e3f5f1;
   color: #087b6d;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 850;
 }
 
@@ -20594,7 +20587,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-details summary {
   padding: 9px 10px;
   color: #37526c;
   cursor: pointer;
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   font-weight: 850;
 }
 
@@ -20616,7 +20609,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-meta > div {
 
 body[data-page="ubs-patient"] .ubs-patient-context-meta span {
   color: #6a8095;
-  font-size: 0.56rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -20624,7 +20617,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-meta span {
 
 body[data-page="ubs-patient"] .ubs-patient-context-meta strong {
   color: #2b4055;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 750;
   overflow-wrap: anywhere;
 }
@@ -20638,7 +20631,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-area {
 body[data-page="ubs-patient"] .ubs-patient-context-area p {
   margin: 0;
   color: #647b91;
-  font-size: 0.61rem;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -20682,7 +20675,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-group button {
   background: transparent;
   color: #63788d;
   cursor: pointer;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   line-height: 1.25;
   text-align: left;
@@ -20719,7 +20712,7 @@ body[data-page="ubs-patient"] .ubs-patient-context-exit {
   border: 1px solid #f1a8a8;
   border-radius: 9px;
   color: #dc3030;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 850;
   text-decoration: none;
 }
@@ -20837,7 +20830,7 @@ body[data-page="ubs-patient"] .ubs-patient-module-view .ubs-patient-referral-sec
 /* Medium typography shared by every UBS workspace tab. */
 body[data-page="ubs"] .siselo-module-subnav a,
 body[data-page="ubs"] .siselo-module-subnav-heading {
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs"] .ubs-module-metrics dd,
@@ -20848,7 +20841,7 @@ body[data-page="ubs"] .ubs-patient-table-shell > footer,
 body[data-page="ubs"] .ubs-sharing-screen > header span,
 body[data-page="ubs"] .ubs-sharing-detail > header span,
 body[data-page="ubs"] .ubs-sharing-layout > label small {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="ubs"] .ubs-tab,
@@ -20862,7 +20855,7 @@ body[data-page="ubs"] .ubs-sharing-summary span,
 body[data-page="ubs"] .ubs-sharing-records article strong,
 body[data-page="ubs"] .ubs-sharing-records article span,
 body[data-page="ubs"] .ubs-sharing-records article p {
-  font-size: 11px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="ubs"] .ubs-search-label,
@@ -20889,7 +20882,7 @@ body[data-page="ubs"] .ubs-empty-state strong {
 }
 
 body[data-page="ubs"] .ubs-table td small {
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 body[data-page="ubs"] .ubs-patient-list-heading strong,
@@ -20906,11 +20899,11 @@ body[data-page="cadh"] .cadh-modules-screen .cadh-screen-header h3 {
 }
 
 body[data-page="cadh"] .cadh-specialty-label strong {
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"] .cadh-specialty-actions :is(a, button) {
-  font-size: 9px;
+  font-size: 0.75rem;
 }
 
 /* CADH clinical workspace: readable sizing and complete specialty names. */
@@ -20919,7 +20912,7 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-search .cadh-block
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-search label {
-  font-size: 11px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-search input {
@@ -20937,11 +20930,11 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-option-name {
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-option-meta {
-  font-size: 10px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-option-status {
-  font-size: 9px !important;
+  font-size: 0.75rem !important;
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-module-tabs,
@@ -21001,7 +20994,7 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-specialty-label strong {
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-specialty-actions :is(a, button) {
   min-height: 30px;
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 @media (max-width: 1180px) {
@@ -21066,7 +21059,7 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-selected-patient-list > di
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-selected-patient-list dt {
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-selected-patient-list dd {
@@ -21095,7 +21088,7 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-transition-cta strong {
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-transition-cta small {
-  font-size: 10px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-overview {
@@ -21116,7 +21109,7 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-overview-heading {
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-overview-heading p {
   margin: 0 0 3px;
   color: #078573;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -21191,7 +21184,7 @@ body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-overview-grid > di
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-overview-grid dt,
 body[data-page="cadh"] #cadh-clinical-workspace .cadh-patient-overview-clinical span {
   color: #587087;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -21296,7 +21289,7 @@ body[data-page="cadh"][data-cadh-screen="history"] #cadh-history-back:hover {
 body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-heading p {
   margin: 0 0 3px;
   color: #078372;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -21364,7 +21357,7 @@ body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-patient div {
 
 body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-patient div > span {
   color: #078372;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -21404,7 +21397,7 @@ body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-filters label {
 
 body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-filters label > span {
   color: #4d667e;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -21466,7 +21459,7 @@ body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-card-tags small
   border-radius: 999px;
   background: #eaf2f8;
   color: #536c84;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
@@ -21500,7 +21493,7 @@ body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-card-meta {
 
 body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-card-meta span {
   color: #6a8094;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-card-meta a {
@@ -21547,7 +21540,7 @@ body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-details dl > di
 body[data-page="cadh"][data-cadh-screen="history"] .cadh-history-details dt {
   margin-bottom: 5px;
   color: #557088;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -21663,7 +21656,7 @@ body[data-page="care-plans-list"] .care-plans-module-hero .cadh-module-hero-copy
 body[data-page="care-plans-list"] .care-plans-module-hero .cadh-module-hero-copy p {
   margin: 0 0 3px;
   color: #075c9e;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -21718,7 +21711,7 @@ body[data-page="care-plans-list"] .care-plans-back-link:hover {
 body[data-page="care-plans-list"] .care-plans-overview-copy > p {
   margin: 0 0 3px;
   color: #078372;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -21825,7 +21818,7 @@ body[data-page="care-plans-list"] .care-plans-patient-identity > div {
 
 body[data-page="care-plans-list"] .care-plans-patient-identity div > span {
   color: #078372;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -21849,7 +21842,7 @@ body[data-page="care-plans-list"] .care-plan-record-status {
   border-radius: 999px;
   background: #dff8ea;
   color: #07814a;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -21878,7 +21871,7 @@ body[data-page="care-plans-list"] .care-plans-patient-details > div {
 body[data-page="care-plans-list"] .care-plans-patient-details dt {
   margin-bottom: 4px;
   color: #587087;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -21924,7 +21917,7 @@ body[data-page="care-plans-list"] .care-plan-record header div {
 
 body[data-page="care-plans-list"] .care-plan-record header div > span {
   color: #078372;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -21956,7 +21949,7 @@ body[data-page="care-plans-list"] .care-plan-record dl > div {
 body[data-page="care-plans-list"] .care-plan-record dt {
   margin-bottom: 5px;
   color: #5b7288;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -22105,7 +22098,7 @@ body[data-page="cadh"] .cadh-sharing-care-plans > header strong {
 
 body[data-page="cadh"] .cadh-sharing-care-plans > header span {
   color: #657b90;
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 body[data-page="cadh"] .cadh-sharing-care-plan {
@@ -22140,7 +22133,7 @@ body[data-page="cadh"] .cadh-sharing-care-plan > div {
 
 body[data-page="cadh"] .cadh-sharing-care-plan div > span {
   color: #078372;
-  font-size: 9px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -22155,14 +22148,14 @@ body[data-page="cadh"] .cadh-sharing-care-plan div > strong {
 body[data-page="cadh"] .cadh-sharing-care-plan p {
   margin: 0;
   color: #60768b;
-  font-size: 11px;
+  font-size: 0.75rem;
   line-height: 1.4;
 }
 
 body[data-page="cadh"] .cadh-sharing-care-plan > span {
   flex: 0 0 auto;
   color: #087f72;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 900;
   white-space: nowrap;
 }
@@ -22237,7 +22230,7 @@ body[data-page="care-plans-trash"] .care-plans-module-hero .cadh-module-hero-cop
 body[data-page="care-plans-trash"] .care-plans-module-hero .cadh-module-hero-copy p {
   margin: 0 0 3px;
   color: #075c9e;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -22288,7 +22281,7 @@ body[data-page="care-plans-trash"] .care-plans-back-link {
 body[data-page="care-plans-trash"] .care-plans-overview-copy > p {
   margin: 0 0 3px;
   color: #8b5e14;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -22366,7 +22359,7 @@ body[data-page="care-plans-trash"] .care-plans-patient-identity > div {
 
 body[data-page="care-plans-trash"] .care-plans-patient-identity div > span {
   color: #078372;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -22387,7 +22380,7 @@ body[data-page="care-plans-trash"] .care-plans-patient-status {
   border-radius: 999px;
   background: #dff8ea;
   color: #07814a;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -22411,7 +22404,7 @@ body[data-page="care-plans-trash"] .care-plans-patient-details dt,
 body[data-page="care-plans-trash"] .care-plan-record dt {
   margin-bottom: 4px;
   color: #587087;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -22454,7 +22447,7 @@ body[data-page="care-plans-trash"] .care-plan-record > header {
 
 body[data-page="care-plans-trash"] .care-plan-record header div > span {
   color: #7a5a26;
-  font-size: 10px;
+  font-size: 0.75rem;
   font-weight: 900;
   letter-spacing: .06em;
   text-transform: uppercase;
@@ -22471,7 +22464,7 @@ body[data-page="care-plans-trash"] .care-plan-record-status {
   border-radius: 999px;
   background: #eef1f4;
   color: #5e7182;
-  font-size: 11px;
+  font-size: 0.75rem;
   font-weight: 900;
 }
 
@@ -22610,4 +22603,651 @@ body[data-page="care-plans-trash"] .care-plans-empty p {
   body[data-page="care-plans-trash"] .care-plan-record-action {
     width: 100%;
   }
+}
+
+/* [VAL-05] Seletor local com busca por nome no Compartilhamento UBS/CADH */
+.ubs-sharing-selector {
+  display: grid;
+  align-content: start;
+  padding: 12px;
+  border: 1px solid #ccd8e3;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.cadh-sharing-selector {
+  margin-bottom: 10px;
+}
+
+.sharing-patient-picker {
+  display: grid;
+  gap: 8px;
+}
+
+.sharing-patient-picker-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1f3347;
+}
+
+.sharing-patient-picker-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sharing-patient-picker-icon {
+  position: absolute;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #667a8e;
+  pointer-events: none;
+}
+
+.sharing-patient-picker-icon svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sharing-patient-picker-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 34px 8px 32px;
+  border: 1px solid #c5d2df;
+  border-radius: 8px;
+  background: #fff;
+  color: #172b3a;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sharing-patient-picker-input:focus {
+  outline: none;
+  border-color: #12836e;
+  box-shadow: 0 0 0 3px rgba(18, 131, 110, 0.15);
+}
+
+.sharing-patient-picker-clear {
+  position: absolute;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #5b7085;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sharing-patient-picker-clear:hover,
+.sharing-patient-picker-clear:focus-visible {
+  background: #eef4f8;
+  color: #172b3a;
+}
+
+.sharing-patient-picker-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #5f7488;
+}
+
+.sharing-patient-picker-list[hidden],
+.sharing-patient-picker-status[hidden],
+.sharing-patient-picker-selected[hidden] {
+  display: none;
+}
+
+.sharing-patient-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid #d7e2ec;
+  border-radius: 8px;
+  background: #f8fbfd;
+}
+
+.sharing-patient-picker-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  height: auto;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #fff;
+  color: #172b3a;
+  text-align: left;
+  white-space: normal;
+  overflow: visible;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.sharing-patient-picker-option:hover,
+.sharing-patient-picker-option.is-active {
+  background: #eef7f5;
+  border-color: #b7ded5;
+}
+
+.sharing-patient-picker-option.is-selected {
+  background: #e6f5f1;
+  border-color: #12836e;
+}
+
+.sharing-patient-picker-option:focus-visible {
+  outline: 2px solid #12836e;
+  outline-offset: -2px;
+}
+
+.sharing-patient-picker-option-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #172b3a;
+  line-height: 1.3;
+}
+
+.sharing-patient-picker-option-meta {
+  font-size: 0.75rem;
+  color: #5f7488;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.sharing-patient-picker-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border: 1px solid #b7ded5;
+  border-radius: 8px;
+  background: #eef7f5;
+}
+
+.sharing-patient-picker-selected-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #12836e;
+}
+
+.sharing-patient-picker-selected-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: #172b3a;
+  line-height: 1.3;
+}
+
+.sharing-patient-picker-selected-meta {
+  font-size: 0.75rem;
+  color: #556a7e;
+  line-height: 1.35;
+}
+
+.sharing-patient-picker-empty {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 12px 10px;
+  color: #556a7e;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.sharing-patient-picker-empty p {
+  margin: 0;
+}
+
+.sharing-patient-picker-reset {
+  padding: 5px 10px;
+  border: 1px solid #c5d2df;
+  border-radius: 6px;
+  background: #fff;
+  color: #12836e;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sharing-patient-picker-reset:hover,
+.sharing-patient-picker-reset:focus-visible {
+  background: #eef7f5;
+  border-color: #12836e;
+}
+
+.sharing-patient-picker-helper {
+  color: #667a8e;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+:root[data-theme="dark"] .ubs-sharing-selector {
+  background: #16222e;
+  border-color: #2a3b4d;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-label,
+:root[data-theme="dark"] .sharing-patient-picker-option-name {
+  color: #e6eef5;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-input {
+  background: #0f1922;
+  border-color: #2c4054;
+  color: #edf4fa;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-list {
+  background: #0f1922;
+  border-color: #2a3b4d;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option {
+  background: #16222e;
+  color: #e6eef5;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option:hover,
+:root[data-theme="dark"] .sharing-patient-picker-option.is-active {
+  background: #1a3330;
+  border-color: #2a6a5e;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option.is-selected {
+  background: #163b34;
+  border-color: #27a58c;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-option-meta,
+:root[data-theme="dark"] .sharing-patient-picker-status,
+:root[data-theme="dark"] .sharing-patient-picker-empty,
+:root[data-theme="dark"] .sharing-patient-picker-helper {
+  color: #9cb0c3;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-reset {
+  background: #16222e;
+  border-color: #2c4054;
+  color: #4bd1b7;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected {
+  background: #163b34;
+  border-color: #27a58c;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected-kicker {
+  color: #4bd1b7;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected-name {
+  color: #e6eef5;
+}
+
+:root[data-theme="dark"] .sharing-patient-picker-selected-meta {
+  color: #9cb0c3;
+}
+
+/* ==========================================================================
+   1. WCAG 2.1 AA — Tipografia legível (>= 0.75rem/12px) e contraste (>= 4.5:1)
+   ========================================================================== */
+:is(body[data-page="ubs"], body[data-page="cadh"]) .ubs-tab,
+body[data-page="cadh"] .cadh-flow-tabs button,
+body[data-page="cadh"] .cadh-tab-link {
+  font-size: 0.8125rem !important;
+  min-height: 44px !important;
+  line-height: 1.3;
+}
+
+body[data-page="ubs"] .ubs-patient-list-filters input,
+body[data-page="ubs"] .ubs-patient-list-filters select,
+body[data-page="cadh"] .cadh-flow-filters input,
+body[data-page="cadh"] .cadh-flow-filters select {
+  font-size: 0.875rem !important;
+  min-height: 38px;
+  line-height: 1.4;
+}
+
+body[data-page="ubs"] .ubs-patient-list-filter-card header strong,
+body[data-page="ubs"] .ubs-patient-list-heading .btn,
+body[data-page="cadh"] .cadh-received-actions .btn {
+  font-size: 0.8125rem !important;
+  line-height: 1.35;
+}
+
+body[data-page="ubs"] .ubs-patient-list-filter-card header small,
+body[data-page="ubs"] .ubs-patient-list-filters label,
+body[data-page="ubs"] .ubs-patient-list-heading span,
+body[data-page="ubs"] .ubs-module-metrics dd,
+body[data-page="ubs"] .ubs-patient-table-shell > footer,
+body[data-page="ubs"] .ubs-sharing-screen > header span,
+body[data-page="ubs"] .ubs-sharing-detail > header span,
+body[data-page="ubs"] .ubs-sharing-layout > label small,
+body[data-page="cadh"] .cadh-module-hero-copy p,
+body[data-page="ubs"] .ubs-module-hero-copy p,
+.sharing-patient-picker-status,
+.sharing-patient-picker-option-meta,
+.sharing-patient-picker-helper {
+  font-size: 0.75rem !important;
+  line-height: 1.45;
+  color: #475569;
+}
+
+body[data-page="cadh"] .cadh-module-hero-copy p {
+  color: #07589e;
+}
+
+body[data-page="ubs"] .ubs-module-hero-copy p {
+  color: #0b6b5b;
+}
+
+body[data-page="ubs"] .ubs-patient-data-table thead th,
+body[data-page="ubs"] .ubs-table th {
+  font-size: 0.75rem !important;
+  color: #334155;
+}
+
+body[data-page="ubs"] .ubs-patient-data-table thead th {
+  color: #fff;
+}
+
+body[data-page="ubs"] .ubs-table td small,
+body[data-page="ubs"] .ubs-sharing-detail p,
+body[data-page="cadh"] .cadh-sharing-layout aside p {
+  font-size: 0.8125rem !important;
+  line-height: 1.45;
+  color: #475569;
+}
+
+:root[data-theme="dark"] :is(
+  .ubs-patient-list-filter-card header small,
+  .ubs-patient-list-filters label,
+  .ubs-module-metrics dd,
+  .ubs-table td small,
+  .ubs-sharing-detail p,
+  .cadh-sharing-layout aside p,
+  .sharing-patient-picker-status,
+  .sharing-patient-picker-option-meta,
+  .sharing-patient-picker-helper
+) {
+  color: #b6c8da;
+}
+
+/* ==========================================================================
+   2. Visual das abas do CADH padronizado com as abas da UBS
+   ========================================================================== */
+body[data-page="cadh"] .cadh-flow-workspace {
+  border: 1px solid #c8d7e6;
+  border-radius: 10px !important;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(15 52 86 / 6%);
+}
+
+body[data-page="cadh"] .cadh-flow-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e6eef5;
+}
+
+body[data-page="cadh"] .cadh-flow-header p {
+  font-size: 0.75rem;
+  color: #07589e;
+}
+
+body[data-page="cadh"] .cadh-flow-tabs {
+  display: flex;
+  min-height: 44px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  background: #f5f9fc;
+  border-top: 0;
+  border-bottom: 1px solid #d5e0ea;
+  overflow-x: auto;
+}
+
+body[data-page="cadh"] .cadh-flow-tabs button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px !important;
+  padding: 8px 16px !important;
+  border: 0;
+  border-right: 1px solid #e3ebf3;
+  border-bottom: 0 !important;
+  background: transparent;
+  color: #42566b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+body[data-page="cadh"] .cadh-flow-tabs button:hover,
+body[data-page="cadh"] .cadh-flow-tabs button:focus-visible {
+  background: #eef5fb;
+  color: #07589e;
+}
+
+body[data-page="cadh"] .cadh-flow-tabs button.active {
+  background: #fff !important;
+  color: #07589e !important;
+  box-shadow: inset 0 -2px 0 #07589e !important;
+}
+
+body[data-page="cadh"] .cadh-flow-tabs button.active::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #07589e;
+}
+
+body[data-page="cadh"] .cadh-flow-tabs button span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e6f0fa;
+  color: #07589e;
+}
+
+body[data-page="cadh"] .cadh-flow-panel {
+  padding: 14px 16px !important;
+  background: #fff !important;
+}
+
+:root[data-theme="dark"] body[data-page="cadh"] .cadh-flow-workspace,
+:root[data-theme="dark"] body[data-page="cadh"] .cadh-flow-panel {
+  background: #131f2b !important;
+  border-color: #283a4d;
+}
+
+:root[data-theme="dark"] body[data-page="cadh"] .cadh-flow-tabs {
+  background: #0f1922;
+  border-color: #283a4d;
+}
+
+:root[data-theme="dark"] body[data-page="cadh"] .cadh-flow-tabs button {
+  color: #b6c8da;
+  border-right-color: #223447;
+}
+
+:root[data-theme="dark"] body[data-page="cadh"] .cadh-flow-tabs button.active {
+  background: #131f2b !important;
+  color: #6ab7ff !important;
+  box-shadow: inset 0 -2px 0 #6ab7ff !important;
+}
+
+:root[data-theme="dark"] body[data-page="cadh"] .cadh-flow-tabs button.active::after {
+  background: #6ab7ff;
+}
+
+/* ==========================================================================
+   3. Fix: coluna COMPARTILHAMENTO sem corte na tabela da UBS
+   ========================================================================== */
+body[data-page="ubs"] .ubs-table-card {
+  overflow-x: auto;
+}
+
+body[data-page="ubs"] .ubs-table {
+  width: 100%;
+  min-width: 0 !important;
+  table-layout: fixed;
+}
+
+body[data-page="ubs"] .ubs-table th,
+body[data-page="ubs"] .ubs-table td {
+  padding: 12px 14px;
+}
+
+body[data-page="ubs"] .ubs-table th:nth-child(1),
+body[data-page="ubs"] .ubs-table td:nth-child(1) {
+  width: 33%;
+}
+
+body[data-page="ubs"] .ubs-table th:nth-child(2),
+body[data-page="ubs"] .ubs-table td:nth-child(2) {
+  width: 39%;
+}
+
+body[data-page="ubs"] .ubs-table th:nth-child(3),
+body[data-page="ubs"] .ubs-table td:nth-child(3) {
+  width: 28%;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  body[data-page="ubs"] .ubs-table {
+    min-width: 520px !important;
+  }
+}
+
+/* ==========================================================================
+   Fase 2 & 3 — Padronização de componentes, cabeçalhos e telas secundárias
+   ========================================================================== */
+body.siselo-auto-shell .siselo-page-header,
+body[data-page="care-plans-form"] .care-plan-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 10px 24px;
+  background: var(--siselo-surface);
+  border-bottom: 1px solid var(--siselo-border-subtle);
+}
+
+body.siselo-auto-shell .siselo-page-heading,
+body[data-page="care-plans-form"] .care-plan-page-header .cadh-breadcrumb-heading {
+  display: grid;
+  gap: 2px;
+}
+
+body.siselo-auto-shell .siselo-page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--siselo-text-xs);
+  color: var(--siselo-text-muted);
+}
+
+body.siselo-auto-shell .siselo-page-breadcrumb a {
+  color: var(--siselo-brand-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.siselo-auto-shell .siselo-page-breadcrumb a:hover,
+body.siselo-auto-shell .siselo-page-breadcrumb a:focus-visible {
+  text-decoration: underline;
+}
+
+body.siselo-auto-shell .siselo-page-heading strong {
+  font-size: var(--siselo-text-md);
+  font-weight: 800;
+  color: var(--siselo-text-primary);
+  line-height: 1.25;
+}
+
+body.siselo-auto-shell main.container > section.card {
+  border: 1px solid var(--siselo-border);
+  border-radius: var(--siselo-radius-md);
+  background: var(--siselo-surface);
+  box-shadow: var(--siselo-shadow-card);
+}
+
+body.siselo-auto-shell .toolbar.search-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--siselo-border-subtle);
+  border-radius: var(--siselo-radius-md);
+  background: var(--siselo-surface-subtle);
+}
+
+body.siselo-auto-shell .toolbar.search-toolbar input {
+  flex: 1 1 260px;
+  min-height: var(--siselo-control-min-h);
+  font-size: var(--siselo-text-base);
+}
+
+body.siselo-auto-shell .toolbar.search-toolbar .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+body.siselo-auto-shell .btn,
+body[data-page="cadh"] .cadh-flow-filters .btn {
+  min-height: var(--siselo-control-min-h);
+  font-size: var(--siselo-text-sm);
+  border-radius: var(--siselo-radius-sm);
+}
+
+body.siselo-auto-shell .data-table th {
+  font-size: var(--siselo-text-xs);
+  color: var(--siselo-text-secondary);
+}
+
+body.siselo-auto-shell .data-table td {
+  font-size: var(--siselo-text-base);
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--siselo-brand-blue);
+  outline-offset: 2px;
+}
+
+/* Evita flash da topbar antiga antes da montagem do shell lateral */
+body:not(.siselo-sidebar-shell) > header.topbar:not(.home-sidebar) {
+  visibility: hidden;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
 }

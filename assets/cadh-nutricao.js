@@ -43,7 +43,7 @@ async function setupNutricaoPage() {
     container: "nutricao_patient_search",
     rows: nutricaoState.patients,
     currentValue: nutricaoState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (nutricaoState.activePatientId) {
         const scopedPatient = getActiveNutricaoPatient();
@@ -283,7 +283,7 @@ function applyNutricaoPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -488,7 +488,7 @@ function saveNutricaoRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("nutricao-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("nutricao-alert", "Selecione o usuário.", "error");
     if (nutricaoState.patientPicker) {
       nutricaoState.patientPicker.focus();
     }
@@ -504,7 +504,7 @@ function saveNutricaoRecord() {
   }
 
   if (hasDuplicateInitialNutricaoConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("nutricao-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("nutricao-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateNutricaoConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -813,7 +813,7 @@ function renderNutricaoViewRecord(record) {
 
   return `
     ${renderNutricaoViewSection("Identificação da consulta", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatNutricaoRace(item.race)],
@@ -902,7 +902,7 @@ function renderNutricaoTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Nutrição encontrado para este paciente."
+      ? "Nenhum registro de Nutrição encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Nutrição.";
     tbody.innerHTML = `
       <tr>

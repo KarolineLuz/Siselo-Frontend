@@ -32,6 +32,7 @@ let ubsActiveTab = 'patients';
 let ubsFiltersOpen = false;
 let ubsFollowupFormOpen = false;
 let ubsSelectedTransitionId = '';
+let ubsSharingPatientId = '';
 let ubsFilterState = {
   query: '',
   ubs: '',
@@ -185,6 +186,7 @@ function activateUbsTab(tabKey) {
     url.searchParams.set('tab', ubsActiveTab);
   }
   window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  SISELO.syncSidebarSubnavActiveState?.();
 
   document.querySelectorAll('[data-ubs-tab]').forEach((button) => {
     const isActive = button.dataset.ubsTab === ubsActiveTab;
@@ -221,11 +223,11 @@ function renderUbsPatientsTab() {
   const teamOptions = [...new Set(ubsPatients.map((row) => String(row.team_ref || '').trim()).filter(Boolean))].sort();
   panel.innerHTML = `
     <div class="ubs-patient-list-heading">
-      <div><span>DADOS DO PACIENTE</span><strong>Lista de usuários</strong></div>
+      <div><span>DADOS DO USUÁRIO</span><strong>Lista de usuários</strong></div>
       <button id="ubs-patient-list-clear" class="btn" type="button">×&nbsp; Limpar</button>
     </div>
     <section class="ubs-patient-list-filter-card">
-      <header><span aria-hidden="true">▽</span><div><strong>Filtros da lista</strong><small>Escolha os dados antes de consultar os pacientes.</small></div></header>
+      <header><span aria-hidden="true">▽</span><div><strong>Filtros da lista</strong><small>Escolha os dados antes de consultar os usuários.</small></div></header>
       <div class="ubs-patient-list-filters">
         <label><span>Nome ou CPF</span><input id="ubs-patient-list-search" placeholder="Digite para buscar..."></label>
         <label><span>Idade mínima</span><input id="ubs-patient-min-age" type="number" min="0"></label>
@@ -237,7 +239,7 @@ function renderUbsPatientsTab() {
     <div class="ubs-patient-table-shell">
       <div class="table-scroll">
         <table class="data-table ubs-patient-data-table">
-          <thead><tr><th>Nº</th><th>Nome do paciente</th><th>CPF</th><th>Idade</th><th>UBS</th><th>Equipe</th></tr></thead>
+          <thead><tr><th>Nº</th><th>Nome do usuário</th><th>CPF</th><th>Idade</th><th>UBS</th><th>Equipe</th></tr></thead>
           <tbody id="ubs-patient-list-body"></tbody>
         </table>
       </div>
@@ -261,7 +263,7 @@ function renderUbsPatientsTab() {
     if (count) count.textContent = `Mostrando 1-${rows.length} de ${rows.length}`;
     document.getElementById('ubs-patient-list-body').innerHTML = rows.length
       ? rows.map((row, index) => `
-          <tr data-ubs-patient-row="${row.id}" tabindex="0" title="Abrir prontuário de ${SISELO.escapeHtml(row.full_name || 'paciente')}">
+          <tr data-ubs-patient-row="${row.id}" tabindex="0" title="Abrir prontuário de ${SISELO.escapeHtml(row.full_name || 'usuário')}">
             <td>${index + 1}</td><td><strong>${SISELO.escapeHtml(row.full_name || '-')}</strong></td>
             <td>${SISELO.escapeHtml(row.cpf || '-')}</td><td>${SISELO.escapeHtml(row.age_label || '-')}</td>
             <td>${SISELO.escapeHtml(row.ubs_ref || '-')}</td><td>${SISELO.escapeHtml(SISELO.formatTeamName(row.team_ref) || '-')}</td>
@@ -299,55 +301,74 @@ function renderUbsSharingTab() {
         <div><span>COMPARTILHAMENTOS UBS/CADH</span><strong>Plano de Cuidado compartilhado</strong></div>
       </header>
       <div class="ubs-sharing-layout">
-        <label>
-          <span>Paciente</span>
-          <select id="ubs-sharing-patient">
-            <option value="">Selecione um paciente...</option>
-            ${ubsPatients.map((row) => `<option value="${row.id}">${SISELO.escapeHtml(row.full_name || '-')}</option>`).join('')}
-          </select>
-          <small>Consulte o Plano de Cuidado e os registros compartilhados entre UBS e CADH.</small>
-        </label>
+        <div id="ubs-sharing-selector" class="ubs-sharing-selector"></div>
         <div id="ubs-sharing-detail" class="ubs-sharing-detail">
-          <strong>Nenhum paciente selecionado</strong>
-          <p>Selecione um paciente para visualizar o Plano de Cuidado.</p>
+          <strong>Nenhum usuário selecionado</strong>
+          <p>Selecione um usuário para visualizar o Plano de Cuidado.</p>
         </div>
       </div>
     </section>
   `;
 
-  document.getElementById('ubs-sharing-patient')?.addEventListener('change', async (event) => {
-    const patientId = event.currentTarget.value;
-    const patient = ubsPatients.find((row) => String(row.id) === String(patientId));
-    const target = document.getElementById('ubs-sharing-detail');
-    if (!target) return;
-    if (!patient) {
-      target.innerHTML = '<strong>Nenhum paciente selecionado</strong><p>Selecione um paciente para visualizar o Plano de Cuidado.</p>';
+  const selectedPatient = ubsPatients.find((row) => String(row.id) === String(ubsSharingPatientId)) || null;
+  if (!selectedPatient) {
+    ubsSharingPatientId = '';
+  }
+
+  SISELO.setupLocalPatientSelector({
+    container: document.getElementById('ubs-sharing-selector'),
+    selectId: 'ubs-sharing-patient',
+    label: 'Usuário',
+    placeholder: 'Buscar usuário por nome...',
+    helperText: 'Consulte o Plano de Cuidado e os registros compartilhados entre UBS e CADH.',
+    rows: ubsPatients,
+    selectedId: ubsSharingPatientId,
+    onSelect: (patient) => {
+      ubsSharingPatientId = patient ? SISELO.normalizeEntityId(patient.id) : '';
+      loadUbsSharingDetail(patient);
+    },
+  });
+
+  if (selectedPatient) {
+    loadUbsSharingDetail(selectedPatient);
+  }
+}
+
+async function loadUbsSharingDetail(patient) {
+  const target = document.getElementById('ubs-sharing-detail');
+  if (!target) return;
+  if (!patient) {
+    target.innerHTML = '<strong>Nenhum usuário selecionado</strong><p>Selecione um usuário para visualizar o Plano de Cuidado.</p>';
+    return;
+  }
+
+  const patientId = SISELO.normalizeEntityId(patient.id);
+  target.innerHTML = '<p>Carregando Plano de Cuidado...</p>';
+  try {
+    const data = await SISELO.apiRequest(`/patients/show.php?id=${encodeURIComponent(patientId)}`);
+    if (String(ubsSharingPatientId) !== String(patientId)) {
       return;
     }
-    target.innerHTML = '<p>Carregando Plano de Cuidado...</p>';
-    try {
-      const data = await SISELO.apiRequest(`/patients/show.php?id=${encodeURIComponent(patientId)}`);
-      const plans = Array.isArray(data.care_plans) ? data.care_plans : [];
-      const encounters = Array.isArray(data.encounters) ? data.encounters : [];
-      const plan = plans[0] || null;
-      target.innerHTML = `
-        <header><div><span>PLANO DE CUIDADO</span><strong>${SISELO.escapeHtml(patient.full_name || '-')}</strong></div>
-          <a class="btn btn-primary" href="/care-plans/form.html?patient_id=${encodeURIComponent(patientId)}${plan ? `&id=${encodeURIComponent(plan.id)}` : ''}">
-            ${plan ? 'Abrir Plano de Cuidado' : 'Iniciar Plano de Cuidado'}
-          </a>
-        </header>
-        <div class="ubs-sharing-summary">
-          <span><strong>${plans.length}</strong> plano(s) de cuidado</span>
-          <span><strong>${encounters.length}</strong> registro(s) clínico(s)</span>
-        </div>
-        ${encounters.length
-          ? `<div class="ubs-sharing-records">${encounters.slice(0, 6).map((row) => `<article><strong>${SISELO.escapeHtml(row.specialty || 'Acompanhamento')}</strong><span>${SISELO.escapeHtml(formatUbsDate(row.encounter_date))}</span><p>${SISELO.escapeHtml(row.summary || 'Registro compartilhado.')}</p></article>`).join('')}</div>`
-          : '<p>Ainda não há registros clínicos compartilhados para este paciente.</p>'}
-      `;
-    } catch (error) {
-      target.innerHTML = `<strong>Não foi possível carregar o compartilhamento.</strong><p>${SISELO.escapeHtml(error.message || '')}</p>`;
-    }
-  });
+    const plans = Array.isArray(data.care_plans) ? data.care_plans : [];
+    const encounters = Array.isArray(data.encounters) ? data.encounters : [];
+    const plan = plans[0] || null;
+    target.innerHTML = `
+      <header><div><span>PLANO DE CUIDADO</span><strong>${SISELO.escapeHtml(patient.full_name || '-')}</strong></div>
+        <a class="btn btn-primary" href="/care-plans/form.html?patient_id=${encodeURIComponent(patientId)}${plan ? `&id=${encodeURIComponent(plan.id)}` : ''}">
+          ${plan ? 'Abrir Plano de Cuidado' : 'Iniciar Plano de Cuidado'}
+        </a>
+      </header>
+      <div class="ubs-sharing-summary">
+        <span><strong>${plans.length}</strong> plano(s) de cuidado</span>
+        <span><strong>${encounters.length}</strong> registro(s) clínico(s)</span>
+      </div>
+      ${encounters.length
+        ? `<div class="ubs-sharing-records">${encounters.slice(0, 6).map((row) => `<article><strong>${SISELO.escapeHtml(row.specialty || 'Acompanhamento')}</strong><span>${SISELO.escapeHtml(formatUbsDate(row.encounter_date))}</span><p>${SISELO.escapeHtml(row.summary || 'Registro compartilhado.')}</p></article>`).join('')}</div>`
+        : '<p>Ainda não há registros clínicos compartilhados para este usuário.</p>'}
+    `;
+  } catch (error) {
+    target.innerHTML = `<strong>Não foi possível carregar o compartilhamento.</strong><p>${SISELO.escapeHtml(error.message || '')}</p>`;
+  }
 }
 
 function renderUbsTransitionedTab() {
@@ -359,7 +380,7 @@ function renderUbsTransitionedTab() {
 
   panel.innerHTML = `
     <div class="ubs-table-card">
-      ${rows.length ? renderUbsTransitionedTable(rows) : renderUbsEmptyState('transition', 'Nenhum compartilhamento com o CADH registrado.', 'Ajuste os filtros ou compartilhe o cuidado de um paciente com o CADH.')}
+      ${rows.length ? renderUbsTransitionedTable(rows) : renderUbsEmptyState('transition', 'Nenhum compartilhamento com o CADH registrado.', 'Ajuste os filtros ou compartilhe o cuidado de um usuário com o CADH.')}
     </div>
   `;
 
@@ -370,7 +391,7 @@ function renderUbsTransitionedTable(rows) {
     <table class="ubs-table">
       <thead>
         <tr>
-          <th>Paciente</th>
+          <th>Usuário</th>
           <th>Destino</th>
           <th>Compartilhamento</th>
         </tr>

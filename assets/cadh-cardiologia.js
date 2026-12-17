@@ -50,7 +50,7 @@ async function setupCardiologiaPage() {
     container: "cardiologia_patient_search",
     rows: cardiologiaState.patients,
     currentValue: cardiologiaState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (cardiologiaState.activePatientId) {
         const scopedPatient = getActiveCardiologiaPatient();
@@ -241,7 +241,7 @@ function applyCardiologiaPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -753,7 +753,7 @@ function saveCardiologiaRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("cardiologia-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("cardiologia-alert", "Selecione o usuário.", "error");
     if (cardiologiaState.patientPicker) {
       cardiologiaState.patientPicker.focus();
     }
@@ -774,7 +774,7 @@ function saveCardiologiaRecord() {
   }
 
   if (hasDuplicateInitialCardiologiaConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("cardiologia-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("cardiologia-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateCardiologiaConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -1075,7 +1075,7 @@ function renderCardiologiaViewRecord(record) {
 
   return `
     ${renderCardiologiaViewSection("Identificação", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatCardiologiaRace(item.race)],
@@ -1168,7 +1168,7 @@ function renderCardiologiaTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Cardiologia encontrado para este paciente."
+      ? "Nenhum registro de Cardiologia encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Cardiologia.";
     tbody.innerHTML = `
       <tr>

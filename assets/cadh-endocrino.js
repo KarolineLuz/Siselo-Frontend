@@ -58,7 +58,7 @@ async function setupEndocrinoPage() {
     container: "endocrino_patient_search",
     rows: endocrinoState.patients,
     currentValue: endocrinoState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (endocrinoState.activePatientId) {
         const scopedPatient = getActiveEndocrinoPatient();
@@ -218,7 +218,7 @@ function applyEndocrinoPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -1086,7 +1086,7 @@ function saveEndocrinoRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("endocrino-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("endocrino-alert", "Selecione o usuário.", "error");
     if (endocrinoState.patientPicker) {
       endocrinoState.patientPicker.focus();
     }
@@ -1108,7 +1108,7 @@ function saveEndocrinoRecord() {
   }
 
   if (hasDuplicateInitialConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("endocrino-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("endocrino-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateEndocrinoConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -1162,12 +1162,12 @@ function validateEndocrinoRequiredFields(payload, numericValues, targetMet) {
     ["consultation_date", "Data da consulta"],
     ["hba1c", "Valor hemoglobina glicada"],
     ["fragility", "Análise da fragilidade"],
-    ["clinical_target", "Meta de HbA1c do paciente"],
+    ["clinical_target", "Meta de HbA1c do usuário"],
     ["neuropathy", "Neuropatia"],
     ["nephropathy", "Nefropatia"],
     ["renal_function", "Função renal"],
     ["interventions", "Conduta"],
-    ["barriers", "Dificuldades do paciente"],
+    ["barriers", "Dificuldades do usuário"],
     ["recommendations", "Orientação e retorno"],
   ];
   const fieldValues = {
@@ -1191,13 +1191,13 @@ function focusFirstMissingEndocrinoField(label) {
     "Data da consulta": "endocrino_consultation_date",
     "Valor hemoglobina glicada": "endocrino_hba1c",
     "Análise da fragilidade": "endocrino_fragility",
-    "Meta de HbA1c do paciente": "endocrino_clinical_target",
+    "Meta de HbA1c do usuário": "endocrino_clinical_target",
     "Cumprimento da meta terapêutica": "endocrino_target_met",
     Neuropatia: "endocrino_neuropathy",
     Nefropatia: "endocrino_nephropathy",
     "Função renal": "endocrino_renal_function",
     Conduta: "endocrino_interventions",
-    "Dificuldades do paciente": "endocrino_barriers",
+    "Dificuldades do usuário": "endocrino_barriers",
     "Orientação e retorno": "endocrino_recommendations",
   };
   const field = document.getElementById(fieldMap[label] || "");
@@ -1372,7 +1372,7 @@ function renderEndocrinoViewRecord(record) {
 
   return `
     ${renderEndocrinoViewSection("Identificação da consulta", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatEndocrinoRace(item.race)],
@@ -1385,7 +1385,7 @@ function renderEndocrinoViewRecord(record) {
     ${renderEndocrinoViewSection("Dados clínicos", [
       ["Valor hemoglobina glicada", item.hba1c || "-"],
       ["Análise da fragilidade", item.fragility || "-"],
-      ["Meta de HbA1c do paciente", item.clinical_target || "-"],
+      ["Meta de HbA1c do usuário", item.clinical_target || "-"],
       ["Meta de HbA1c para acompanhamento", item.transition_target || "-"],
       ["Cumprimento da meta terapêutica", item.target_met || "-"],
       ["Neuropatia", item.neuropathy || "-"],
@@ -1394,7 +1394,7 @@ function renderEndocrinoViewRecord(record) {
     ])}
     ${renderEndocrinoViewSection("Plano de cuidado", [
       ["Conduta", item.interventions || "-", true],
-      ["Dificuldades do paciente", item.barriers || "-", true],
+      ["Dificuldades do usuário", item.barriers || "-", true],
       ["Orientação e retorno", item.recommendations || "-", true],
     ])}
   `;
@@ -1442,7 +1442,7 @@ function renderEndocrinoTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Endocrinologia encontrado para este paciente."
+      ? "Nenhum registro de Endocrinologia encontrado para este usuário."
       : "Selecione um usuario no CADH para visualizar os registros de Endocrinologia.";
     tbody.innerHTML = `
       <tr>

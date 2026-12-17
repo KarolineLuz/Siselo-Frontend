@@ -139,7 +139,7 @@ export default function CarePanel({
               <CardTitle className="mt-1 text-2xl font-black">Gestao do Cuidado</CardTitle>
             </div>
             <Badge variant="outline" className="border-white/30 bg-white/10 text-white">
-              {unlocked ? "Paciente selecionado" : "Aguardando busca"}
+              {unlocked ? "Usuário selecionado" : "Aguardando busca"}
             </Badge>
           </div>
         </CardHeader>
@@ -179,7 +179,7 @@ export default function CarePanel({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle className="text-base font-black text-slate-900">Especialidades CADH</CardTitle>
-              <p className="mt-1 text-sm text-slate-500">As especialidades usam o paciente selecionado no painel acima.</p>
+              <p className="mt-1 text-sm text-slate-500">As especialidades usam o usuário selecionado no painel acima.</p>
             </div>
             <Badge variant={unlocked ? "success" : "secondary"}>{unlocked ? "Liberadas" : "Bloqueadas"}</Badge>
           </div>

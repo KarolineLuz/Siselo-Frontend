@@ -270,7 +270,7 @@ async function bindCadhPatientSearch(permissions) {
     ).slice(0, 20);
 
     if (!matching.length) {
-      result.innerHTML = '<div class="cadh-patient-message is-error">Nenhum paciente compartilhado pela UBS encontrado.</div>';
+      result.innerHTML = '<div class="cadh-patient-message is-error">Nenhum usuário compartilhado pela UBS encontrado.</div>';
       return;
     }
 
@@ -465,8 +465,8 @@ function renderCadhEmptyManagementState(tabKey = 'users') {
   detail.innerHTML = `
     <div class="cadh-empty-state">
       <span class="cadh-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#${isTransition ? 'cadh-icon-transition' : 'cadh-icon-users'}"></use></svg></span>
-      <strong>Nenhum paciente selecionado</strong>
-      <p>Selecione um paciente na lista ao lado para ${isTransition ? 'registrar a transição do cuidado' : 'acessar o prontuário'}.</p>
+      <strong>Nenhum usuário selecionado</strong>
+      <p>Selecione um usuário na lista ao lado para ${isTransition ? 'registrar a transição do cuidado' : 'acessar o prontuário'}.</p>
     </div>
   `;
   SISELO.applyUiComponents(detail);
@@ -483,10 +483,10 @@ function renderCadhSelectedPatientSummary(patient) {
           <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
         </span>
         <div>
-        <span>Paciente selecionado</span>
+        <span>Usuário selecionado</span>
           <strong>${SISELO.escapeHtml(patient.full_name || '-')}</strong>
         </div>
-        <button type="button" class="cadh-selected-patient-clear" aria-label="Remover paciente selecionado">
+        <button type="button" class="cadh-selected-patient-clear" aria-label="Remover usuário selecionado">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </header>
@@ -521,7 +521,7 @@ function renderCadhUserDetailsTab(patient) {
 
   const status = String(patient.status_label || patient.status || 'Ativo');
   const statusClass = normalizeCadhText(status).includes('inativo') ? 'is-inactive' : 'is-active';
-  const patientName = String(patient.full_name || 'Paciente');
+  const patientName = String(patient.full_name || 'Usuário');
   const initials = patientName
     .trim()
     .split(/\s+/)
@@ -535,7 +535,7 @@ function renderCadhUserDetailsTab(patient) {
       <header class="cadh-patient-overview-heading">
         <div>
           <p>Prontuário CADH</p>
-          <h3>Informações do paciente</h3>
+          <h3>Informações do usuário</h3>
         </div>
         <span class="cadh-user-status ${statusClass}">${SISELO.escapeHtml(status)}</span>
       </header>
@@ -635,7 +635,7 @@ async function renderCadhCarePlanTab(patient, options = {}) {
           <li>Cada especialidade preenche seus campos durante o atendimento do usuário.</li>
           <li>Ao final do ciclo, o Gestor do Cuidado convoca reunião interdisciplinar.</li>
           <li>Na reunião, o plano é reaberto para discussão e pactuação das metas terapêuticas.</li>
-          <li>Com o paciente estabilizado, o Plano subsidia a decisão de transição do cuidado para a APS.</li>
+          <li>Com o usuário estabilizado, o Plano subsidia a decisão de transição do cuidado para a APS.</li>
         </ol>
       </div>
 
@@ -919,7 +919,7 @@ function renderCadhEncountersTab(patient) {
       </div>
       ${patient
         ? ''
-        : '<p class="cadh-guidance-alert">Selecione um paciente na lista ao lado para agendar consultas.</p>'}
+        : '<p class="cadh-guidance-alert">Selecione um usuário na lista ao lado para agendar consultas.</p>'}
       <div class="cadh-specialty-grid cadh-specialty-grid-inline">${specialtyMarkup}</div>
       ${patientId && cadhSchedulingSpecialty
         ? renderCadhSpecialtyScheduleForm(patient, cadhSchedulingSpecialty)
@@ -1146,7 +1146,7 @@ function renderCadhTransitionTab(patient, options = {}) {
       <div id="cadh-transition-alert" class="alert ${options.success ? 'alert-success' : ''}" ${options.success ? '' : 'hidden'}>${options.success ? SISELO.escapeHtml(options.success) : ''}</div>
       ${options.warning ? `<p class="cadh-inline-empty is-warning">${SISELO.escapeHtml(options.warning)}</p>` : ''}
 
-      <p class="cadh-info-alert">A transição do cuidado ocorre quando o paciente está estabilizado no CADH, retornando o acompanhamento regular para a Atenção Primária à Saúde (APS/UBS). A origem é o <strong>CADH</strong> e o cuidado terá continuidade na UBS de referência.</p>
+      <p class="cadh-info-alert">A transição do cuidado ocorre quando o usuário está estabilizado no CADH, retornando o acompanhamento regular para a Atenção Primária à Saúde (APS/UBS). A origem é o <strong>CADH</strong> e o cuidado terá continuidade na UBS de referência.</p>
 
       <form id="cadh-transition-form" class="cadh-transition-form">
         <input type="hidden" name="patient_id" value="${SISELO.escapeHtml(patientId)}">
@@ -1321,7 +1321,7 @@ async function updateCadhPatientAfterTransition(patient, transitionData) {
   if (!cadhPermissions.has('patients.update')) {
     return {
       updated: false,
-      warning: 'Transição do cuidado salva. O cadastro do paciente não foi alterado porque este perfil não possui permissão de edição.',
+      warning: 'Transição do cuidado salva. O cadastro do usuário não foi alterado porque este perfil não possui permissão de edição.',
     };
   }
 
@@ -1337,7 +1337,7 @@ async function updateCadhPatientAfterTransition(patient, transitionData) {
   } catch (error) {
     return {
       updated: false,
-      warning: error.message || 'Transição do cuidado salva, mas não foi possível atualizar o cadastro do paciente automaticamente.',
+      warning: error.message || 'Transição do cuidado salva, mas não foi possível atualizar o cadastro do usuário automaticamente.',
     };
   }
 }

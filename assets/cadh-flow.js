@@ -23,7 +23,7 @@ const CADH_SPECIALTY_RECORD_ROUTES = {
 };
 
 const CADH_DEFAULT_OUTCOME_REASONS = {
-  patient_absent: 'Ausência do paciente',
+  patient_absent: 'Ausência do usuário',
   professional_absent: 'Ausência do profissional',
   internal_cancellation: 'Cancelamento interno',
   unit_impediment: 'Impedimento da unidade',
@@ -85,6 +85,7 @@ function activateCadhFlowTab(tab) {
     url.searchParams.set('flow', cadhFlowTab);
   }
   window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  SISELO.syncSidebarSubnavActiveState?.();
 
   const clinicalWorkspace = document.getElementById('cadh-clinical-workspace');
   const flowWorkspace = document.getElementById('cadh-flow-workspace');
@@ -136,7 +137,7 @@ function renderCadhFlowPanel() {
     panel.innerHTML = `
       <div class="cadh-flow-context">
         <strong>Acompanhamentos e prontuário</strong>
-        <p>Selecione o paciente abaixo para acessar histórico, registros clínicos e módulos por especialidade.</p>
+        <p>Selecione o usuário abaixo para acessar histórico, registros clínicos e módulos por especialidade.</p>
       </div>
     `;
   }
@@ -148,7 +149,7 @@ function renderCadhReceived(panel) {
   panel.innerHTML = `
     <form id="cadh-received-filters" class="cadh-flow-filters">
       <label>
-        <span>Nome do paciente</span>
+        <span>Nome do usuário</span>
         <input name="query" value="${SISELO.escapeHtml(cadhFlowQuery)}" placeholder="Buscar por nome ou CPF..." autocomplete="off">
       </label>
       <label>
@@ -159,11 +160,11 @@ function renderCadhReceived(panel) {
           <option value="muito_alto_risco" ${cadhFlowRisk === 'muito_alto_risco' ? 'selected' : ''}>Muito Alto Risco</option>
         </select>
       </label>
-      <button class="btn" type="button" data-cadh-clear-filters>Limpar</button>
+      <button class="btn" type="button" data-cadh-clear-filters>&times;&nbsp; Limpar</button>
     </form>
 
     <div class="cadh-received-list">
-      ${rows.length ? rows.map(renderCadhReceivedCard).join('') : renderCadhFlowEmpty('Nenhum paciente corresponde aos filtros informados.')}
+      ${rows.length ? rows.map(renderCadhReceivedCard).join('') : renderCadhFlowEmpty('Nenhum usuário corresponde aos filtros informados.')}
     </div>
     ${cadhFlowReferralDetailPatientId
       ? renderCadhReferralDetail(findCadhFlowPatient(cadhFlowReferralDetailPatientId))
@@ -192,7 +193,7 @@ function renderCadhReceivedCard(row) {
           : canCadhFlow('careflow.update')
             ? `<button class="btn btn-primary cadh-confirm-receipt" type="button" data-cadh-confirm-receipt="${row.id}">Confirmar recebimento</button>`
             : '<span class="cadh-receipt-pending">Aguardando confirmação</span>'}
-        <button class="btn cadh-referral-view" type="button" data-cadh-referral-detail="${row.id}" aria-label="Visualizar informações do compartilhamento de ${SISELO.escapeHtml(row.full_name || 'paciente')}">
+        <button class="btn cadh-referral-view" type="button" data-cadh-referral-detail="${row.id}" aria-label="Visualizar informações do compartilhamento de ${SISELO.escapeHtml(row.full_name || 'usuário')}">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
             <circle cx="12" cy="12" r="3"/>
@@ -220,7 +221,7 @@ function renderCadhReferralDetail(row) {
         <header>
           <div>
             <span>Compartilhamento UBS → CADH</span>
-            <h3 id="cadh-referral-modal-title">${SISELO.escapeHtml(row.full_name || 'Paciente')}</h3>
+            <h3 id="cadh-referral-modal-title">${SISELO.escapeHtml(row.full_name || 'Usuário')}</h3>
           </div>
           <button type="button" data-cadh-close-referral aria-label="Fechar detalhes do compartilhamento">×</button>
         </header>
@@ -332,7 +333,7 @@ function renderCadhKanban(panel) {
   panel.innerHTML = `
     <div class="cadh-kanban-toolbar">
       <div>
-        <strong>Agenda de pacientes</strong>
+        <strong>Agenda de usuários</strong>
         <span>Fluxo operacional sem duplicar o registro clínico.</span>
       </div>
       <label>
@@ -395,7 +396,7 @@ function renderCadhKanbanColumn(column, rows) {
     <section class="cadh-kanban-column" data-kanban-column="${column.key}">
       <header><strong>${column.label}</strong><span>${columnRows.length}</span></header>
       <div>
-        ${columnRows.length ? columnRows.map((row) => renderCadhKanbanCard(row, column.key)).join('') : '<p class="cadh-kanban-empty">Nenhum paciente</p>'}
+        ${columnRows.length ? columnRows.map((row) => renderCadhKanbanCard(row, column.key)).join('') : '<p class="cadh-kanban-empty">Nenhum usuário</p>'}
       </div>
     </section>
   `;
@@ -444,7 +445,7 @@ function renderCadhKanbanCard(row, status) {
 function openCadhClinicalScheduling(patientId, specialty = '') {
   const patient = findCadhFlowPatient(patientId);
   if (!patient) {
-    showCadhFlowAlert('Paciente não encontrado para agendamento.', 'error');
+    showCadhFlowAlert('Usuário não encontrado para agendamento.', 'error');
     return;
   }
 
@@ -488,7 +489,7 @@ function renderCadhAppointmentOutcomeModal(row) {
         <header>
           <div>
             <span>Desfecho do agendamento</span>
-            <h3 id="cadh-outcome-title">${SISELO.escapeHtml(row.full_name || 'Paciente')}</h3>
+            <h3 id="cadh-outcome-title">${SISELO.escapeHtml(row.full_name || 'Usuário')}</h3>
           </div>
           <button type="button" data-cadh-close-outcome aria-label="Fechar">×</button>
         </header>
@@ -519,7 +520,7 @@ function renderCadhAppointmentOutcomeModal(row) {
             <textarea name="notes" rows="3" placeholder="Informe detalhes relevantes para o histórico."></textarea>
           </label>
           <p class="cadh-outcome-hint">
-            Ausência do paciente será classificada como <strong>Ausente</strong>. Os demais impedimentos serão classificados como <strong>Pendente</strong>.
+            Ausência do usuário será classificada como <strong>Ausente</strong>. Os demais impedimentos serão classificados como <strong>Pendente</strong>.
           </p>
           <div id="cadh-outcome-alert" class="alert" hidden></div>
           <footer>
@@ -592,31 +593,48 @@ function renderCadhSharing(panel) {
   panel.innerHTML = `
     <div class="cadh-sharing-layout">
       <aside>
-        <label>
-          <span>Paciente</span>
-          <select id="cadh-sharing-patient">
-            <option value="">Selecione um paciente...</option>
-            ${cadhFlowRows.map((row) => `<option value="${row.id}" ${selected && String(selected.id) === String(row.id) ? 'selected' : ''}>${SISELO.escapeHtml(row.full_name || '-')}</option>`).join('')}
-          </select>
-        </label>
+        <div id="cadh-sharing-selector" class="cadh-sharing-selector"></div>
         <p>Toda informação registrada no CADH compõe o histórico compartilhado e o Plano de Cuidado.</p>
       </aside>
       <div id="cadh-sharing-detail">
-        ${selected ? '<div class="cadh-inline-loading">Carregando compartilhamento...</div>' : renderCadhFlowEmpty('Selecione um paciente para consultar o Plano de Cuidado e o histórico CADH/UBS.')}
+        ${selected ? '<div class="cadh-inline-loading">Carregando compartilhamento...</div>' : renderCadhFlowEmpty('Selecione um usuário para consultar o Plano de Cuidado e o histórico CADH/UBS.')}
       </div>
     </div>
   `;
-  panel.querySelector('#cadh-sharing-patient')?.addEventListener('change', (event) => {
-    cadhFlowSharingPatientId = event.currentTarget.value;
-    const url = new URL(window.location.href);
-    if (cadhFlowSharingPatientId) {
-      url.searchParams.set('patient_id', cadhFlowSharingPatientId);
-    } else {
-      url.searchParams.delete('patient_id');
-    }
-    window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-    renderCadhSharing(panel);
+
+  SISELO.setupLocalPatientSelector({
+    container: panel.querySelector('#cadh-sharing-selector'),
+    selectId: 'cadh-sharing-patient',
+    label: 'Usuário',
+    placeholder: 'Buscar usuário por nome...',
+    rows: cadhFlowRows,
+    selectedId: selected ? selected.id : '',
+    onSelect: (patient) => {
+      cadhFlowSharingPatientId = patient ? SISELO.normalizeEntityId(patient.id) : '';
+      const url = new URL(window.location.href);
+      if (cadhFlowSharingPatientId) {
+        url.searchParams.set('patient_id', cadhFlowSharingPatientId);
+      } else {
+        url.searchParams.delete('patient_id');
+      }
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  SISELO.syncSidebarSubnavActiveState?.();
+
+      const target = document.getElementById('cadh-sharing-detail');
+      if (!patient) {
+        if (target) {
+          target.innerHTML = renderCadhFlowEmpty('Selecione um usuário para consultar o Plano de Cuidado e o histórico CADH/UBS.');
+        }
+        return;
+      }
+
+      if (target) {
+        target.innerHTML = '<div class="cadh-inline-loading">Carregando compartilhamento...</div>';
+      }
+      loadCadhSharingDetail(patient);
+    },
   });
+
   if (selected) {
     loadCadhSharingDetail(selected);
   }
@@ -664,7 +682,7 @@ async function loadCadhSharingDetail(patient) {
             </div>
             <span>Visualizar plano →</span>
           </a>
-        `).join('') : renderCadhFlowEmpty('Este paciente ainda não possui Plano de Cuidado ativo.')}
+        `).join('') : renderCadhFlowEmpty('Este usuário ainda não possui Plano de Cuidado ativo.')}
       </section>
     `;
   } catch (error) {
@@ -675,7 +693,7 @@ async function loadCadhSharingDetail(patient) {
 function renderCadhFinalized(panel) {
   panel.innerHTML = `
     <div class="cadh-finalized-heading">
-      <div><strong>Pacientes finalizados</strong><span>Históricos preservados para consulta.</span></div>
+      <div><strong>Usuários finalizados</strong><span>Históricos preservados para consulta.</span></div>
     </div>
     <div class="cadh-finalized-list">
       ${cadhFinalizedRows.length ? cadhFinalizedRows.map((row) => `
@@ -688,7 +706,7 @@ function renderCadhFinalized(panel) {
           <a class="btn" href="/patients/show.html?id=${encodeURIComponent(row.id)}">Consultar prontuário</a>
           ${canCadhFlow('careflow.finalize') ? `<button class="btn" type="button" data-cadh-reopen="${row.id}">Reabrir acompanhamento</button>` : ''}
         </article>
-      `).join('') : renderCadhFlowEmpty('Nenhum paciente finalizado.')}
+      `).join('') : renderCadhFlowEmpty('Nenhum usuário finalizado.')}
     </div>
   `;
   panel.querySelectorAll('[data-cadh-reopen]').forEach((button) => {
@@ -699,7 +717,7 @@ function renderCadhFinalized(panel) {
 async function reopenCadhPatient(patientId) {
   const confirmed = await SISELO.ui.confirm({
     title: 'Reabrir acompanhamento',
-    message: 'O paciente voltará para Recebidos UBS. Deseja continuar?',
+    message: 'O usuário voltará para Recebidos UBS. Deseja continuar?',
     confirmLabel: 'Reabrir',
   });
   if (!confirmed) return;
@@ -726,7 +744,7 @@ function updateCadhFlowIndicators() {
   if (summary) {
     summary.hidden = criticalRows.length === 0;
     summary.innerHTML = criticalRows.length
-      ? `<span aria-hidden="true">⚠</span><strong>${criticalRows.length}</strong> paciente(s) de Muito Alto Risco`
+      ? `<span aria-hidden="true">⚠</span><strong>${criticalRows.length}</strong> usuário(s) de Muito Alto Risco`
       : '';
   }
 }
