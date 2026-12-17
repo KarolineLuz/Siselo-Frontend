@@ -1,0 +1,60 @@
+/* ==========================================================================
+   SISELO — Design Tokens (WCAG 2.1 AA)
+   Base única de tipografia, cores acessíveis, raios, espaçamentos e foco.
+   ========================================================================== */
+:root {
+  /* Escala tipográfica acessível (mínimo 12px / 0.75rem) */
+  --siselo-text-xs: 0.75rem;      /* 12px - kickers, legendas, badges */
+  --siselo-text-sm: 0.8125rem;    /* 13px - abas, botões compactos, metadados */
+  --siselo-text-base: 0.875rem;   /* 14px - corpo padrão, inputs, tabelas */
+  --siselo-text-md: 1rem;         /* 16px - subtítulos de seção */
+  --siselo-text-lg: 1.125rem;     /* 18px - títulos de painel */
+  --siselo-text-xl: 1.375rem;     /* 22px - títulos principais */
+
+  /* Cores institucionais e contraste WCAG AA (>= 4.5:1 em superfícies claras) */
+  --siselo-brand-blue: #07589e;
+  --siselo-brand-blue-dark: #054278;
+  --siselo-brand-blue-soft: #e6f1fb;
+  --siselo-brand-green: #0d7a67;
+  --siselo-brand-green-dark: #095e4f;
+  --siselo-brand-green-soft: #e6f5f1;
+
+  --siselo-surface: #ffffff;
+  --siselo-surface-subtle: #f5f9fc;
+  --siselo-surface-canvas: #eef4f8;
+  --siselo-border: #c8d7e6;
+  --siselo-border-subtle: #dde7f0;
+
+  --siselo-text-primary: #0f2438;
+  --siselo-text-secondary: #334155;
+  --siselo-text-muted: #475569;
+
+  /* Geometria e espaçamento */
+  --siselo-radius-sm: 6px;
+  --siselo-radius-md: 10px;
+  --siselo-radius-lg: 12px;
+  --siselo-control-min-h: 40px;
+  --siselo-tab-min-h: 44px;
+  --siselo-shadow-card: 0 8px 22px rgb(15 52 86 / 6%);
+  --siselo-focus-ring: 0 0 0 3px rgba(7, 88, 158, 0.22);
+}
+
+:root[data-theme="dark"] {
+  --siselo-brand-blue: #6ab7ff;
+  --siselo-brand-blue-dark: #4a9ce8;
+  --siselo-brand-blue-soft: #172b3e;
+  --siselo-brand-green: #4bd1b7;
+  --siselo-brand-green-dark: #2ea991;
+  --siselo-brand-green-soft: #153530;
+
+  --siselo-surface: #131f2b;
+  --siselo-surface-subtle: #0f1922;
+  --siselo-surface-canvas: #0b141c;
+  --siselo-border: #283a4d;
+  --siselo-border-subtle: #203142;
+
+  --siselo-text-primary: #edf4fa;
+  --siselo-text-secondary: #d0deeb;
+  --siselo-text-muted: #b6c8da;
+  --siselo-focus-ring: 0 0 0 3px rgba(106, 183, 255, 0.28);
+}

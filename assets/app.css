@@ -1,10 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('./tokens.css');
 
 :root {
   --bg: #eef2f4;
   --card: #fcfdfd;
   --text: #1f2937;
-  --muted: #6b7280;
+  --muted: #475569;
   --border: #e5e7eb;
   --primary: #0f766e;
   --primary-dark: #0b5c56;
@@ -18676,15 +18677,18 @@ body[data-page="cadh"] .cadh-flow-panel {
   padding: 12px 14px;
 }
 
-/* UBS patient list: full-width, faithful to the reference table. */
+/* UBS patient list, next contacts and sharing: full-width without unused search sidebar. */
 body[data-page="ubs"][data-ubs-view="patients"] .ubs-search-column,
+body[data-page="ubs"][data-ubs-view="next"] .ubs-search-column,
 body[data-page="ubs"][data-ubs-view="sharing"] .ubs-search-column,
 body[data-page="ubs"][data-ubs-view="patients"] #ubs-management-title,
+body[data-page="ubs"][data-ubs-view="next"] #ubs-management-title,
 body[data-page="ubs"][data-ubs-view="sharing"] #ubs-management-title {
   display: none !important;
 }
 
 body[data-page="ubs"][data-ubs-view="patients"] .ubs-primary-grid,
+body[data-page="ubs"][data-ubs-view="next"] .ubs-primary-grid,
 body[data-page="ubs"][data-ubs-view="sharing"] .ubs-primary-grid {
   grid-template-columns: minmax(0, 1fr) !important;
 }
@@ -19747,17 +19751,6 @@ body[data-page="ubs-patient"] .ubs-patient-specialty-row strong {
 body[data-page="ubs-patient"] .ubs-patient-specialty-icon {
   inline-size: 28px;
   block-size: 28px;
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  border-radius: 8px;
-  background: #dff7f2;
-  color: #08796c;
-  font-weight: 900;
-}
-
-body[data-page="ubs-patient"] .ubs-patient-specialty-icon.is-blue {
-  background: #e1effc;
   color: #236ca8;
 }
 
@@ -23147,4 +23140,114 @@ body[data-page="ubs"] .ubs-table td:nth-child(3) {
   body[data-page="ubs"] .ubs-table {
     min-width: 520px !important;
   }
+}
+
+/* ==========================================================================
+   Fase 2 & 3 — Padronização de componentes, cabeçalhos e telas secundárias
+   ========================================================================== */
+body.siselo-auto-shell .siselo-page-header,
+body[data-page="care-plans-form"] .care-plan-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 58px;
+  padding: 10px 24px;
+  background: var(--siselo-surface);
+  border-bottom: 1px solid var(--siselo-border-subtle);
+}
+
+body.siselo-auto-shell .siselo-page-heading,
+body[data-page="care-plans-form"] .care-plan-page-header .cadh-breadcrumb-heading {
+  display: grid;
+  gap: 2px;
+}
+
+body.siselo-auto-shell .siselo-page-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: var(--siselo-text-xs);
+  color: var(--siselo-text-muted);
+}
+
+body.siselo-auto-shell .siselo-page-breadcrumb a {
+  color: var(--siselo-brand-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+body.siselo-auto-shell .siselo-page-breadcrumb a:hover,
+body.siselo-auto-shell .siselo-page-breadcrumb a:focus-visible {
+  text-decoration: underline;
+}
+
+body.siselo-auto-shell .siselo-page-heading strong {
+  font-size: var(--siselo-text-md);
+  font-weight: 800;
+  color: var(--siselo-text-primary);
+  line-height: 1.25;
+}
+
+body.siselo-auto-shell main.container > section.card {
+  border: 1px solid var(--siselo-border);
+  border-radius: var(--siselo-radius-md);
+  background: var(--siselo-surface);
+  box-shadow: var(--siselo-shadow-card);
+}
+
+body.siselo-auto-shell .toolbar.search-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 14px;
+  border: 1px solid var(--siselo-border-subtle);
+  border-radius: var(--siselo-radius-md);
+  background: var(--siselo-surface-subtle);
+}
+
+body.siselo-auto-shell .toolbar.search-toolbar input {
+  flex: 1 1 260px;
+  min-height: var(--siselo-control-min-h);
+  font-size: var(--siselo-text-base);
+}
+
+body.siselo-auto-shell .toolbar.search-toolbar .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+body.siselo-auto-shell .btn,
+body[data-page="cadh"] .cadh-flow-filters .btn {
+  min-height: var(--siselo-control-min-h);
+  font-size: var(--siselo-text-sm);
+  border-radius: var(--siselo-radius-sm);
+}
+
+body.siselo-auto-shell .data-table th {
+  font-size: var(--siselo-text-xs);
+  color: var(--siselo-text-secondary);
+}
+
+body.siselo-auto-shell .data-table td {
+  font-size: var(--siselo-text-base);
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--siselo-brand-blue);
+  outline-offset: 2px;
+}
+
+/* Evita flash da topbar antiga antes da montagem do shell lateral */
+body:not(.siselo-sidebar-shell) > header.topbar:not(.home-sidebar) {
+  visibility: hidden;
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
 }

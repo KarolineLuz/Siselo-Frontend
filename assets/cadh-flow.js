@@ -159,7 +159,7 @@ function renderCadhReceived(panel) {
           <option value="muito_alto_risco" ${cadhFlowRisk === 'muito_alto_risco' ? 'selected' : ''}>Muito Alto Risco</option>
         </select>
       </label>
-      <button class="btn" type="button" data-cadh-clear-filters>Limpar</button>
+      <button class="btn" type="button" data-cadh-clear-filters>&times;&nbsp; Limpar</button>
     </form>
 
     <div class="cadh-received-list">

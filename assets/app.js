@@ -3056,11 +3056,14 @@
       ? [
           { label: 'Dados do Usuário', heading: true },
           { label: 'Lista de usuários', href: '/ubs/index.html?tab=patients' },
-          { label: 'Cadastrar usuário', href: '/patients/form.html', ubsCreateOnly: true },
+          { label: 'Usuários Compartilhados', href: '/ubs/index.html?tab=transitioned' },
+          { label: 'Próximos Contatos', href: '/ubs/index.html?tab=next' },
           { label: 'Compartilhamentos UBS/CADH', href: '/ubs/index.html?tab=sharing' },
+          { label: 'Cadastrar usuário', href: '/patients/form.html', ubsCreateOnly: true },
         ]
       : [
           { label: 'Recebidos UBS', href: '/cadh/index.html?flow=received' },
+          { label: 'Agendamentos', href: '/cadh/index.html?flow=schedule' },
           { label: 'Acompanhamento', href: '/cadh/index.html?flow=followup' },
           { label: 'Compartilhamentos UBS/CADH', href: '/cadh/index.html?flow=sharing' },
           { label: 'Finalizados', href: '/cadh/index.html?flow=finalized' },
@@ -3196,11 +3199,20 @@
 
   function createUnifiedPageHeader(activeKey) {
     const meta = getShellPageMeta(activeKey);
+    const sectionHref = meta.section === 'UBS'
+      ? '/ubs/index.html'
+      : meta.section === 'CADH'
+        ? '/cadh/index.html'
+        : '/index.html';
     const header = document.createElement('header');
     header.className = 'home-page-header siselo-page-header';
     header.innerHTML = `
       <div class="siselo-page-heading">
-        <span data-shell-section>${escapeHtml(meta.section)}</span>
+        <p class="siselo-page-breadcrumb">
+          <a href="/index.html">Módulos</a>
+          <span aria-hidden="true">›</span>
+          <a href="${escapeHtml(sectionHref)}" data-shell-section>${escapeHtml(meta.section)}</a>
+        </p>
         <strong data-shell-title>${escapeHtml(getCurrentPageTitle(activeKey) || meta.title)}</strong>
       </div>
       <div class="home-page-status">
