@@ -71,7 +71,7 @@ async function setupCarePlansListPage() {
       : getCarePlansCachedPatient(patientId);
 
     if (!patient) {
-      throw new Error("Não foi possível localizar o paciente selecionado.");
+      throw new Error("Não foi possível localizar o usuário selecionado.");
     }
 
     renderCarePlansPatientSummary(patient);
@@ -109,7 +109,7 @@ function renderCarePlansPatientSummary(patient) {
   const container = document.getElementById("care-plans-patient-summary");
   if (!container) return;
 
-  const name = String(patient.full_name || "Paciente");
+  const name = String(patient.full_name || "Usuário");
   const initials = name
     .split(/\s+/)
     .slice(0, 2)
@@ -123,7 +123,7 @@ function renderCarePlansPatientSummary(patient) {
     <div class="care-plans-patient-identity">
       <span class="care-plans-patient-avatar" aria-hidden="true">${SISELO.escapeHtml(initials)}</span>
       <div>
-        <span>Paciente selecionado</span>
+        <span>Usuário selecionado</span>
         <strong>${SISELO.escapeHtml(name)}</strong>
         <small>CPF ${SISELO.escapeHtml(patient.cpf || "-")}</small>
       </div>
@@ -154,7 +154,7 @@ function renderCarePlansOverview(container, rows, permissions, patientId, newPla
       <div class="care-plans-empty">
         <span class="care-plans-empty-icon" aria-hidden="true">✓</span>
         <strong>Plano de Cuidado ainda não iniciado</strong>
-        <p>Este paciente ainda não possui um plano ativo cadastrado.</p>
+        <p>Este usuário ainda não possui um plano ativo cadastrado.</p>
         ${permissions.has("careplans.create") ? `<a class="btn btn-primary" href="${SISELO.escapeHtml(newPlanHref)}">Iniciar Plano de Cuidado</a>` : ""}
       </div>
     `;
@@ -200,8 +200,8 @@ function renderCarePlansPatientRequired() {
   if (list) {
     list.innerHTML = `
       <div class="care-plans-empty">
-        <strong>Nenhum paciente selecionado</strong>
-        <p>Retorne aos Compartilhamentos UBS/CADH e selecione um paciente antes de abrir o Plano de Cuidado.</p>
+        <strong>Nenhum usuário selecionado</strong>
+        <p>Retorne aos Compartilhamentos UBS/CADH e selecione um usuário antes de abrir o Plano de Cuidado.</p>
         <a class="btn" href="/cadh/index.html?flow=sharing">Voltar para Compartilhamentos UBS/CADH</a>
       </div>
     `;
@@ -782,7 +782,7 @@ async function setupCarePlansTrashPage() {
       : getCarePlansCachedPatient(patientId);
 
     if (!patient) {
-      throw new Error("Não foi possível localizar o paciente selecionado.");
+      throw new Error("Não foi possível localizar o usuário selecionado.");
     }
 
     renderCarePlansPatientSummary(patient);
@@ -803,7 +803,7 @@ function renderCarePlansTrashOverview(container, rows, permissions, patientId) {
       <div class="care-plans-empty">
         <span class="care-plans-empty-icon" aria-hidden="true">✓</span>
         <strong>Nenhum Plano de Cuidado inativo</strong>
-        <p>Este paciente não possui planos na lixeira.</p>
+        <p>Este usuário não possui planos na lixeira.</p>
         <a class="btn" href="/care-plans/list.html?patient_id=${encodeURIComponent(patientId)}">Voltar para planos ativos</a>
       </div>
     `;
@@ -850,7 +850,7 @@ function renderCarePlansTrashPatientRequired() {
   if (list) {
     list.innerHTML = `
       <div class="care-plans-empty">
-        <strong>Nenhum paciente selecionado</strong>
+        <strong>Nenhum usuário selecionado</strong>
         <p>Retorne aos Planos de Cuidado ativos antes de consultar a lixeira.</p>
         <a class="btn" href="/care-plans/list.html">Voltar para Planos de Cuidado</a>
       </div>

@@ -1055,7 +1055,7 @@
       },
       transitions: {
         singular: 'transição do cuidado',
-        emptyTitle: 'Paciente sem transição do cuidado registrada.',
+        emptyTitle: 'Usuário sem transição do cuidado registrada.',
         emptyDescription: '',
       },
     };
@@ -1750,13 +1750,13 @@
       ? options.container
       : document.getElementById(String(options.container || ''));
     const selectId = String(options.selectId || 'sharing-patient-select');
-    const labelText = String(options.label || 'Paciente');
-    const placeholder = String(options.placeholder || 'Buscar paciente por nome...');
+    const labelText = String(options.label || 'Usuário');
+    const placeholder = String(options.placeholder || 'Buscar usuário por nome...');
     const helperText = String(options.helperText || '');
-    const emptyListMessage = String(options.emptyListMessage || 'Nenhum paciente disponível para compartilhamento.');
+    const emptyListMessage = String(options.emptyListMessage || 'Nenhum usuário disponível para compartilhamento.');
     const emptySearchMessage = typeof options.emptySearchMessage === 'function'
       ? options.emptySearchMessage
-      : (query) => `Nenhum paciente encontrado para "${query}".`;
+      : (query) => `Nenhum usuário encontrado para "${query}".`;
     const onSelect = typeof options.onSelect === 'function' ? options.onSelect : () => {};
 
     let rows = Array.isArray(options.rows) ? options.rows.slice() : [];
@@ -1894,7 +1894,7 @@
 
     const syncHiddenSelect = () => {
       if (!(selectEl instanceof HTMLSelectElement)) return;
-      selectEl.innerHTML = '<option value="">Selecione um paciente...</option>' + rows.map((row) => `
+      selectEl.innerHTML = '<option value="">Selecione um usuário...</option>' + rows.map((row) => `
         <option value="${escapeHtml(row.id)}" ${String(row.id) === String(selectedId) ? 'selected' : ''}>
           ${escapeHtml(row.full_name || '-')}
         </option>
@@ -1928,7 +1928,7 @@
       const meta = formatMeta(selectedPatient, duplicateNames);
       selectedEl.hidden = false;
       selectedEl.innerHTML = `
-        <span class="sharing-patient-picker-selected-kicker">Paciente selecionado</span>
+        <span class="sharing-patient-picker-selected-kicker">Usuário selecionado</span>
         <strong class="sharing-patient-picker-selected-name">${escapeHtml(selectedPatient.full_name || '-')}</strong>
         ${meta ? `<span class="sharing-patient-picker-selected-meta">${escapeHtml(meta)}</span>` : ''}
       `;
@@ -1983,7 +1983,7 @@
       if (!rows.length) {
         activeIndex = -1;
         inputEl.removeAttribute('aria-activedescendant');
-        statusEl.textContent = '0 pacientes';
+        statusEl.textContent = '0 usuários';
         listEl.innerHTML = `<div class="sharing-patient-picker-empty"><p>${escapeHtml(emptyListMessage)}</p></div>`;
         return;
       }
@@ -3054,7 +3054,7 @@
 
     const items = key === 'ubs'
       ? [
-          { label: 'Dados do Paciente', heading: true },
+          { label: 'Dados do Usuário', heading: true },
           { label: 'Lista de usuários', href: '/ubs/index.html?tab=patients' },
           { label: 'Cadastrar usuário', href: '/patients/form.html', ubsCreateOnly: true },
           { label: 'Compartilhamentos UBS/CADH', href: '/ubs/index.html?tab=sharing' },

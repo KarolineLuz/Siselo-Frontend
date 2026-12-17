@@ -61,7 +61,7 @@ async function setupUbsPatientPage() {
   bindUbsPatientActions();
 
   if (!ubsPatientId) {
-    showUbsPatientError('Paciente inválido. Volte para a Lista de Pacientes e selecione um registro.');
+    showUbsPatientError('Usuário inválido. Volte para a Lista de Usuários e selecione um registro.');
     disableUbsPatientActions();
     return;
   }
@@ -120,7 +120,7 @@ async function loadUbsPatient() {
     ubsPatientData = await SISELO.apiRequest(`/patients/show.php?id=${encodeURIComponent(ubsPatientId)}`);
     renderUbsPatientPage();
   } catch (error) {
-    showUbsPatientError(error.message || 'Não foi possível carregar as informações do paciente.');
+    showUbsPatientError(error.message || 'Não foi possível carregar as informações do usuário.');
     disableUbsPatientActions();
   }
 }
@@ -165,14 +165,14 @@ function renderUbsPatientSummary(patient) {
     ['Contato de emergência', [patient.emergency_contact_name, patient.emergency_contact].filter(Boolean).join(' · ') || '—'],
   ];
   const active = normalizeUbsPatientText(patient.status || 'ativo') !== 'inativo';
-  document.title = `${patient.full_name || 'Paciente'} | SISELO`;
+  document.title = `${patient.full_name || 'Usuário'} | SISELO`;
 
   target.innerHTML = `
     <div class="ubs-patient-context-profile">
       <span class="ubs-patient-avatar" aria-hidden="true">${SISELO.escapeHtml(getUbsPatientInitials(patient.full_name))}</span>
       <div>
         <div class="ubs-patient-name-row">
-          <h2>${SISELO.escapeHtml(patient.full_name || 'Paciente')}</h2>
+          <h2>${SISELO.escapeHtml(patient.full_name || 'Usuário')}</h2>
           <span class="ubs-patient-status ${active ? 'is-active' : 'is-inactive'}">${active ? 'Ativo' : 'Inativo'}</span>
         </div>
         <span class="ubs-patient-context-cpf">${SISELO.escapeHtml(patient.cpf || 'CPF não informado')}</span>
@@ -180,7 +180,7 @@ function renderUbsPatientSummary(patient) {
     </div>
     <span class="ubs-patient-context-selected">Perfil selecionado</span>
     <details class="ubs-patient-context-details">
-      <summary>Informações do paciente</summary>
+      <summary>Informações do usuário</summary>
       <div class="ubs-patient-context-meta">
         ${meta.map(([label, value]) => `
           <div>
@@ -276,7 +276,7 @@ function renderUbsPatientReferral(patient, transitions) {
 
   const referral = transitions.find(isActiveUbsPatientReferral);
   person.innerHTML = `
-    <strong>${SISELO.escapeHtml(patient.full_name || 'Paciente')}</strong>
+    <strong>${SISELO.escapeHtml(patient.full_name || 'Usuário')}</strong>
     <span>${SISELO.escapeHtml(patient.ubs_ref || 'UBS')} · ${SISELO.escapeHtml(SISELO.formatTeamName(patient.team_ref) || 'Sem equipe')}</span>
   `;
   risk.value = patient.risk_classification === 'muito_alto_risco' ? 'muito_alto_risco' : 'alto_risco';
@@ -418,7 +418,7 @@ async function referUbsPatientToCadh(event) {
   } catch (error) {
     submit.disabled = false;
     submit.textContent = 'Compartilhar Cuidado';
-    SISELO.showAlert('ubs-patient-alert', error.message || 'Não foi possível compartilhar o cuidado do paciente.', 'error');
+    SISELO.showAlert('ubs-patient-alert', error.message || 'Não foi possível compartilhar o cuidado do usuário.', 'error');
   }
 }
 
@@ -461,7 +461,7 @@ function showUbsPatientError(message) {
   SISELO.showAlert('ubs-patient-alert', message, 'error');
   const target = document.getElementById('ubs-patient-summary');
   if (target) {
-    target.innerHTML = '<div class="ubs-patient-empty-state"><strong>Paciente não encontrado</strong><p>Volte para a Lista de Pacientes e selecione outro registro.</p></div>';
+    target.innerHTML = '<div class="ubs-patient-empty-state"><strong>Usuário não encontrado</strong><p>Volte para a Lista de Usuários e selecione outro registro.</p></div>';
   }
 }
 

@@ -43,7 +43,7 @@ async function setupFarmaciaPage() {
     container: "farmacia_patient_search",
     rows: farmaciaState.patients,
     currentValue: farmaciaState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (farmaciaState.activePatientId) {
         const scopedPatient = getActiveFarmaciaPatient();
@@ -200,7 +200,7 @@ function applyFarmaciaPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -396,7 +396,7 @@ function saveFarmaciaRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("farmacia-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("farmacia-alert", "Selecione o usuário.", "error");
     if (farmaciaState.patientPicker) {
       farmaciaState.patientPicker.focus();
     }
@@ -412,7 +412,7 @@ function saveFarmaciaRecord() {
   }
 
   if (hasDuplicateInitialFarmaciaConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("farmacia-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("farmacia-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateFarmaciaConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -705,7 +705,7 @@ function renderFarmaciaViewRecord(record) {
 
   return `
     ${renderFarmaciaViewSection("Identificação da consulta", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatFarmaciaRace(item.race)],
@@ -768,7 +768,7 @@ function renderFarmaciaTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Farmácia Clínica encontrado para este paciente."
+      ? "Nenhum registro de Farmácia Clínica encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Farmácia Clínica.";
     tbody.innerHTML = `
       <tr>

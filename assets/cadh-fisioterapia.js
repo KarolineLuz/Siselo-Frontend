@@ -43,7 +43,7 @@ async function setupFisioterapiaPage() {
     container: "fisioterapia_patient_search",
     rows: fisioterapiaState.patients,
     currentValue: fisioterapiaState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (fisioterapiaState.activePatientId) {
         const scopedPatient = getActiveFisioterapiaPatient();
@@ -200,7 +200,7 @@ function applyFisioterapiaPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -400,7 +400,7 @@ function saveFisioterapiaRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("fisioterapia-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("fisioterapia-alert", "Selecione o usuário.", "error");
     if (fisioterapiaState.patientPicker) {
       fisioterapiaState.patientPicker.focus();
     }
@@ -416,7 +416,7 @@ function saveFisioterapiaRecord() {
   }
 
   if (hasDuplicateInitialFisioterapiaConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("fisioterapia-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("fisioterapia-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateFisioterapiaConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -721,7 +721,7 @@ function renderFisioterapiaViewRecord(record) {
 
   return `
     ${renderFisioterapiaViewSection("Identificação da consulta", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatFisioterapiaRace(item.race)],
@@ -790,7 +790,7 @@ function renderFisioterapiaTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Fisioterapia encontrado para este paciente."
+      ? "Nenhum registro de Fisioterapia encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Fisioterapia.";
     tbody.innerHTML = `
       <tr>

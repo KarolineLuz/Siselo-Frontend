@@ -91,7 +91,7 @@
 
         <section class="clinical-home-grid">
           <article class="clinical-home-panel">
-            <header><div><strong>Agenda de hoje</strong><span>Pacientes em ordem de horário</span></div><span>▣</span></header>
+            <header><div><strong>Agenda de hoje</strong><span>Usuários em ordem de horário</span></div><span>▣</span></header>
             <div id="home-today-agenda" class="clinical-home-list"></div>
           </article>
           <article class="clinical-home-panel">
@@ -185,16 +185,16 @@
                 <div><strong>${SISELO.escapeHtml(row.full_name || '-')}</strong><span>${SISELO.escapeHtml(row.appointment_specialty || 'Atendimento CADH')}</span></div>
               </a>
             `).join('')
-          : '<div class="clinical-home-empty"><span>▣</span><strong>Nenhum paciente agendado hoje</strong><small>A agenda do dia está livre.</small></div>';
+          : '<div class="clinical-home-empty"><span>▣</span><strong>Nenhum usuário agendado hoje</strong><small>A agenda do dia está livre.</small></div>';
 
         const alertList = document.getElementById('home-risk-alerts');
         alertList.innerHTML = alerts.length
           ? alerts.map((row) => `
               <a href="/cadh/index.html?flow=received">
-                <i></i><div><strong>${SISELO.escapeHtml(row.full_name || '-')}</strong><span>Paciente classificado como Muito Alto Risco</span></div>
+                <i></i><div><strong>${SISELO.escapeHtml(row.full_name || '-')}</strong><span>Usuário classificado como Muito Alto Risco</span></div>
               </a>
             `).join('')
-          : '<div class="clinical-home-empty"><span>✓</span><strong>Nenhum alerta pendente</strong><small>Não há pacientes de Muito Alto Risco aguardando atenção.</small></div>';
+          : '<div class="clinical-home-empty"><span>✓</span><strong>Nenhum alerta pendente</strong><small>Não há usuários de Muito Alto Risco aguardando atenção.</small></div>';
       } catch (error) {
         document.getElementById('home-today-agenda').innerHTML = '<div class="clinical-home-empty"><strong>Agenda indisponível</strong></div>';
         document.getElementById('home-risk-alerts').innerHTML = '<div class="clinical-home-empty"><strong>Alertas indisponíveis</strong></div>';

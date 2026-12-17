@@ -46,7 +46,7 @@ async function setupPsicologiaPage() {
     container: "psicologia_patient_search",
     rows: psicologiaState.patients,
     currentValue: psicologiaState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (psicologiaState.activePatientId) {
         const scopedPatient = getActivePsicologiaPatient();
@@ -210,7 +210,7 @@ function applyPsicologiaPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -533,7 +533,7 @@ function savePsicologiaRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("psicologia-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("psicologia-alert", "Selecione o usuário.", "error");
     if (psicologiaState.patientPicker) {
       psicologiaState.patientPicker.focus();
     }
@@ -545,7 +545,7 @@ function savePsicologiaRecord() {
   const isInitial = isInitialPsicologiaConsultation(consultationNumber);
 
   if (hasDuplicateInitialPsicologiaConsultation(patientId, payload.record_id || "", consultationNumber)) {
-    SISELO.showAlert("psicologia-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("psicologia-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updatePsicologiaConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -731,7 +731,7 @@ function renderPsicologiaViewRecord(record) {
 
   return `
     ${renderPsicologiaViewSection("Identificação", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatPsicologiaRace(item.race)],
@@ -804,7 +804,7 @@ function renderPsicologiaTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Psicologia encontrado para este paciente."
+      ? "Nenhum registro de Psicologia encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Psicologia.";
     tbody.innerHTML = `
       <tr>

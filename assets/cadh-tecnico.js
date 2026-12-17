@@ -56,7 +56,7 @@ async function setupTecnicoPage() {
     container: "tecnico_patient_search",
     rows: tecnicoState.patients,
     currentValue: tecnicoState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (tecnicoState.activePatientId) {
         const scopedPatient = getActiveTecnicoPatient();
@@ -132,7 +132,7 @@ function applyTecnicoPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -578,7 +578,7 @@ function saveTecnicoRecord() {
 
   const patientId = tecnicoState.activePatientId || (tecnicoState.patientPicker ? tecnicoState.patientPicker.getValue() : "");
   if (!patientId) {
-    SISELO.showAlert("tecnico-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("tecnico-alert", "Selecione o usuário.", "error");
     if (tecnicoState.patientPicker) tecnicoState.patientPicker.focus();
     return;
   }
@@ -625,7 +625,7 @@ function saveTecnicoRecord() {
   }
 
   if (hasDuplicateInitialConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("tecnico-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("tecnico-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateTecnicoConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -688,7 +688,7 @@ function renderTecnicoTable() {
 
   if (!records.length) {
     const msg = activeId
-      ? "Nenhum registro encontrado para este paciente."
+      ? "Nenhum registro encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros.";
     tbody.innerHTML = `<tr><td colspan="4"><div class="tecnico-empty"><p>${SISELO.escapeHtml(msg)}</p></div></td></tr>`;
     bindTecnicoTableActions();
@@ -755,7 +755,7 @@ function renderTecnicoViewRecord(record) {
   const r = record || {};
   return `
     ${renderViewSection("Identificação", [
-      ["Paciente", r.full_name || "-"],
+      ["Usuário", r.full_name || "-"],
       ["CPF", r.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(r.team_ref)],
       ["Cor/Raça", formatTecnicoRace(r.race)],

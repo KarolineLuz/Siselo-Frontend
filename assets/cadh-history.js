@@ -100,7 +100,7 @@ async function setupCadhHistoryPage() {
 
   const patientId = getCadhHistoryPatientId();
   if (!patientId) {
-    renderCadhHistoryError('Selecione um paciente no Acompanhamento do CADH para consultar o histórico.');
+    renderCadhHistoryError('Selecione um usuário no Acompanhamento do CADH para consultar o histórico.');
     return;
   }
 
@@ -111,7 +111,7 @@ async function setupCadhHistoryPage() {
     ]);
     cadhHistoryPatient = context && context.patient ? context.patient : null;
     if (!cadhHistoryPatient) {
-      throw new Error('Paciente não encontrado.');
+      throw new Error('Usuário não encontrado.');
     }
 
     const specialtyRecords = collectCadhSpecialtyRecords(patientId, fieldLabels);
@@ -269,12 +269,12 @@ function renderCadhHistoryPatient(patient) {
   const container = document.getElementById('cadh-history-patient');
   if (!container) return;
 
-  const name = String(patient.full_name || 'Paciente');
+  const name = String(patient.full_name || 'Usuário');
   const initials = name.split(/\s+/).slice(0, 2).map((part) => part.charAt(0)).join('').toUpperCase() || 'P';
   container.innerHTML = `
     <span class="cadh-history-avatar" aria-hidden="true">${SISELO.escapeHtml(initials)}</span>
     <div>
-      <span>Paciente selecionado</span>
+      <span>Usuário selecionado</span>
       <strong>${SISELO.escapeHtml(name)}</strong>
       <small>CPF ${SISELO.escapeHtml(patient.cpf || '-')} · ${SISELO.escapeHtml(patient.ubs_ref || 'UBS não informada')} · ${SISELO.escapeHtml(SISELO.formatTeamName(patient.team_ref))}</small>
     </div>
@@ -327,7 +327,7 @@ function renderCadhHistoryRecords() {
     list.innerHTML = `
       <div class="cadh-history-empty">
         <strong>Nenhum atendimento encontrado</strong>
-        <p>${cadhHistoryRecords.length ? 'Ajuste os filtros para consultar outros registros.' : 'Ainda não existem registros clínicos para este paciente.'}</p>
+        <p>${cadhHistoryRecords.length ? 'Ajuste os filtros para consultar outros registros.' : 'Ainda não existem registros clínicos para este usuário.'}</p>
       </div>
     `;
     return;

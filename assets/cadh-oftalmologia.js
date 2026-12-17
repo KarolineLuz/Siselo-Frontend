@@ -54,7 +54,7 @@ async function setupOftalmoPage() {
     container: "oftalmo_patient_search",
     rows: oftalmoState.patients,
     currentValue: oftalmoState.activePatientId,
-    placeholder: "Selecione o paciente...",
+    placeholder: "Selecione o usuário...",
     onChange: (patient) => {
       if (oftalmoState.activePatientId) {
         const scopedPatient = getActiveOftalmoPatient();
@@ -211,7 +211,7 @@ function applyOftalmoPatientScope() {
   if (input instanceof HTMLInputElement) {
     input.readOnly = true;
     input.setAttribute("aria-readonly", "true");
-    input.title = "Paciente definido pela busca do CADH";
+    input.title = "Usuário definido pela busca do CADH";
   }
 }
 
@@ -504,7 +504,7 @@ function saveOftalmoRecord() {
     : "");
 
   if (!patientId) {
-    SISELO.showAlert("oftalmo-alert", "Selecione o paciente.", "error");
+    SISELO.showAlert("oftalmo-alert", "Selecione o usuário.", "error");
     if (oftalmoState.patientPicker) {
       oftalmoState.patientPicker.focus();
     }
@@ -520,7 +520,7 @@ function saveOftalmoRecord() {
   }
 
   if (hasDuplicateInitialOftalmoConsultation(patientId, payload.record_id || "", payload.consultation_number)) {
-    SISELO.showAlert("oftalmo-alert", "Este paciente já tem 1ª consulta. Escolha consulta subsequente.", "error");
+    SISELO.showAlert("oftalmo-alert", "Este usuário já tem 1ª consulta. Escolha consulta subsequente.", "error");
     updateOftalmoConsultationOptions(patientId, payload.record_id || "");
     return;
   }
@@ -832,7 +832,7 @@ function renderOftalmoViewRecord(record) {
 
   return `
     ${renderOftalmoViewSection("Identificação da consulta", [
-      ["Paciente", item.full_name || "-"],
+      ["Usuário", item.full_name || "-"],
       ["CPF", item.cpf || "-"],
       ["Equipe", SISELO.formatTeamName(item.team_ref)],
       ["Cor/Raça", formatOftalmoRace(item.race)],
@@ -982,7 +982,7 @@ function renderOftalmoTable() {
 
   if (!records.length) {
     const emptyMessage = activePatientId
-      ? "Nenhum registro de Oftalmologia encontrado para este paciente."
+      ? "Nenhum registro de Oftalmologia encontrado para este usuário."
       : "Selecione um usuário no CADH para visualizar os registros de Oftalmologia.";
     tbody.innerHTML = `
       <tr>
