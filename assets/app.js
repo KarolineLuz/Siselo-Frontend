@@ -3086,9 +3086,9 @@
       const hasMatchingParams = Array.from(itemUrl.searchParams)
         .every(([name, value]) => currentParams.get(name) === value);
       const isCadhReceivedArea = item.href.includes('flow=received') &&
-        ['received', 'schedule'].includes(currentFlow);
+        currentFlow === 'received';
       const isUbsPatientArea = item.href.includes('tab=patients') &&
-        ['patients', 'transitioned', 'followup', 'next'].includes(currentUbsTab);
+        ['patients', 'followup'].includes(currentUbsTab);
       const isUbsPatientDetails = key === 'ubs' &&
         item.href.includes('tab=patients') &&
         location.pathname === '/ubs/patient.html';
@@ -3145,6 +3145,35 @@
         }
       });
     }
+  }
+
+  function syncSidebarSubnavActiveState() {
+    const currentParams = new URLSearchParams(location.search);
+    const currentFlow = currentParams.get('flow') || 'received';
+    const currentUbsTab = currentParams.get('tab') || 'patients';
+
+    document.querySelectorAll('.siselo-module-subnav a[href]').forEach((anchor) => {
+      const href = anchor.getAttribute('href') || '';
+      const itemUrl = new URL(href, window.location.origin);
+      const samePath = location.pathname === itemUrl.pathname;
+      const hasMatchingParams = Array.from(itemUrl.searchParams)
+        .every(([name, value]) => currentParams.get(name) === value);
+      const isCadhReceivedArea = href.includes('flow=received') && currentFlow === 'received';
+      const isUbsPatientArea = href.includes('tab=patients') && ['patients', 'followup'].includes(currentUbsTab);
+      const isUbsPatientDetails = href.includes('tab=patients') && location.pathname === '/ubs/patient.html';
+      const isCadhClinicalPage = href.includes('flow=followup') &&
+        location.pathname.startsWith('/cadh/') &&
+        !['/cadh/', '/cadh/index.html'].includes(location.pathname);
+
+      const active = (samePath && (
+        itemUrl.searchParams.size === 0 ||
+        hasMatchingParams ||
+        isCadhReceivedArea ||
+        isUbsPatientArea
+      )) || isCadhClinicalPage || isUbsPatientDetails;
+
+      anchor.classList.toggle('active', active);
+    });
   }
 
   function ensureSidebarActionsContainer(topbar) {
@@ -4826,6 +4855,7 @@
     shiftDateInputValue,
     showToast,
     syncCurrentDate: syncCurrentDateElements,
+    syncSidebarSubnavActiveState,
     syncEnhancedDateInput,
     syncSearchUrl,
     showActionError,

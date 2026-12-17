@@ -186,6 +186,7 @@ function activateUbsTab(tabKey) {
     url.searchParams.set('tab', ubsActiveTab);
   }
   window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  SISELO.syncSidebarSubnavActiveState?.();
 
   document.querySelectorAll('[data-ubs-tab]').forEach((button) => {
     const isActive = button.dataset.ubsTab === ubsActiveTab;

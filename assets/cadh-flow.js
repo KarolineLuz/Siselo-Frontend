@@ -85,6 +85,7 @@ function activateCadhFlowTab(tab) {
     url.searchParams.set('flow', cadhFlowTab);
   }
   window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  SISELO.syncSidebarSubnavActiveState?.();
 
   const clinicalWorkspace = document.getElementById('cadh-clinical-workspace');
   const flowWorkspace = document.getElementById('cadh-flow-workspace');
@@ -617,6 +618,7 @@ function renderCadhSharing(panel) {
         url.searchParams.delete('patient_id');
       }
       window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+  SISELO.syncSidebarSubnavActiveState?.();
 
       const target = document.getElementById('cadh-sharing-detail');
       if (!patient) {
